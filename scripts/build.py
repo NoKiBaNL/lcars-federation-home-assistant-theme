@@ -1,0 +1,257 @@
+#!/usr/bin/env python3
+"""Build themes/enterprise-1701.yaml from the files in src/.
+
+Usage:
+    python scripts/build.py           write the theme file
+    python scripts/build.py --check   fail if the theme file is out of date
+
+The script reads local files only and makes no network connection.
+"""
+
+from __future__ import annotations
+
+import argparse
+import base64
+import json
+from pathlib import Path
+import re
+import sys
+
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+OUTPUT = Path("themes/enterprise-1701.yaml")
+FONT = Path("assets/fonts/antonio-latin-500-normal.woff2")
+
+HEX = re.compile(r"#[0-9A-Fa-f]{6}")
+ROLE = re.compile(r"\{([a-z-]+)\}")
+SAFE_NAME = re.compile(r"[a-z0-9-]+")
+THEME_NAME = re.compile(r"[\w .+-]+")
+ROLES = (
+    "background", "on-color", "text", "frame", "block", "aux", "deep", "active",
+    "current", "muted", "accent", "success", "warning", "error", "unavailable", "off",
+)  # fmt: skip
+
+# Selectors that replace BAR, ROW and TITLE in the `header` part of a shape file
+HEADERS = {
+    "uix-root": {"BAR": ".header", "ROW": ".toolbar", "TITLE": ".main-title"},
+    "uix-top-app-bar-fixed": {"BAR": ".top-app-bar", "ROW": ".row", "TITLE": ".title"},
+}
+
+
+class BuildError(Exception):
+    """A problem in one of the source files."""
+
+
+def load(path: Path) -> dict:
+    """Read a YAML file that must hold a mapping."""
+    try:
+        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, yaml.YAMLError) as err:
+        raise BuildError(f"{path.name}: {err}") from err
+    if not isinstance(data, dict):
+        raise BuildError(f"{path.name}: expected a mapping")
+    return data
+
+
+def check_names(path: Path, data: dict) -> None:
+    """Check the theme name and the shape name of a colour file."""
+    for key in ("theme", "shape"):
+        if not isinstance(data.get(key), str) or not data[key].strip():
+            raise BuildError(f"{path.name}: '{key}' must be a text value")
+    if not SAFE_NAME.fullmatch(data["shape"]):
+        raise BuildError(f"{path.name}: '{data['shape']}' is not a valid shape name")
+    if not THEME_NAME.fullmatch(data["theme"]):
+        raise BuildError(f"{path.name}: the theme name has characters that are not allowed")
+
+
+def check_colors(path: Path, colors: object) -> None:
+    """Check that every colour role has a valid colour value."""
+    if not isinstance(colors, dict):
+        raise BuildError(f"{path.name}: 'colors' must be a mapping")
+    if missing := sorted(set(ROLES) - set(colors)):
+        raise BuildError(f"{path.name}: missing colours: {', '.join(missing)}")
+    if unknown := sorted(str(key) for key in set(colors) - set(ROLES)):
+        raise BuildError(f"{path.name}: unknown colours: {', '.join(unknown)}")
+    for role, value in colors.items():
+        if not isinstance(value, str) or not HEX.fullmatch(value):
+            raise BuildError(f'{path.name}: {role} must look like "#AABBCC", with quotes')
+
+
+def load_colors(path: Path) -> dict:
+    """Read and check a colour file."""
+    data = load(path)
+    check_names(path, data)
+    check_colors(path, data.get("colors"))
+    return data
+
+
+def load_shape(source: Path, colors_file: Path, name: str) -> dict:
+    """Read the shape for a colour file.
+
+    A colour file with a shape of its own must use that shape. An extra colour
+    file, for example a copy with your own colours, can use any shape.
+    """
+    shapes = {path.stem for path in (source / "shapes").glob("*.yaml")}
+    if name not in shapes:
+        raise BuildError(f"{colors_file.name}: there is no shape named '{name}'")
+    if colors_file.stem in shapes and name != colors_file.stem:
+        raise BuildError(
+            f"{colors_file.name}: uses shape '{name}', but must use '{colors_file.stem}'"
+        )
+    shape = load(source / "shapes" / f"{name}.yaml")
+    if shape.get("name") != name:
+        raise BuildError(f"shapes/{name}.yaml: 'name' must be '{name}'")
+    return shape
+
+
+def check_no_colors(path: Path) -> None:
+    """The template and the shapes must use colour roles, not colour values."""
+    for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        if re.search(r"#[0-9A-Fa-f]{3,8}\b", line):
+            raise BuildError(f"{path.name}:{number}: use a colour role, not a colour value")
+
+
+def block(key: str, text: str) -> list[str]:
+    """Write a multi-line value."""
+    return [f"  {key}: |", *(f"    {line}" if line else "" for line in text.strip().splitlines())]
+
+
+def anchor(prefix: str, role: str) -> str:
+    """Return the YAML anchor name of a colour role."""
+    return f"{prefix}_{role.replace('-', '_')}"
+
+
+def render_variables(template: dict, shape: dict) -> list[str]:
+    """Write the theme variables that hold no colours."""
+    lines = []
+    for title, values in (("Shared base", template["base"]), ("Shape", shape["variables"])):
+        lines.append(f"  # {title}")
+        lines += [f"  {key}: {json.dumps(str(value))}" for key, value in values.items()]
+    return lines
+
+
+def render_header(shape: dict, selectors: dict[str, str]) -> str:
+    """Return the header styles of a shape for one of the Home Assistant headers."""
+    css = shape["header"]
+    for word, selector in selectors.items():
+        css = re.sub(rf"\b{word}\b", selector, css)
+    return css
+
+
+def render_styles(template: dict, shape: dict, theme: str, font: str) -> list[str]:
+    """Write the font and the styles for UIX."""
+    lines = ["", "  # Optional layer: only used when UI eXtension (UIX) is installed"]
+    lines.append(f"  uix-theme: {json.dumps(theme)}")
+    lines += block(
+        "uix-fonts",
+        "Antonio:\n"
+        f'  source: url("data:font/woff2;base64,{font}") format("woff2")\n'
+        '  descriptors:\n    weight: "100 900"\n    display: swap',
+    )
+    styles = dict(template["uix"])
+    for key, selectors in HEADERS.items():
+        styles[key] = render_header(shape, selectors)
+    styles["uix-root"] += shape.get("root", "")
+    for key, value in shape["uix"].items():
+        styles[key] = styles.get(key, "") + value
+    for key, value in styles.items():
+        lines += block(key, value)
+    return lines
+
+
+def render_color(key: str, value: str, prefix: str) -> str:
+    """Write one theme colour: a reference to a colour role, or plain text."""
+    if match := ROLE.fullmatch(value):
+        if match[1] not in ROLES:
+            raise BuildError(f"template.yaml: {key} uses unknown colour '{match[1]}'")
+        return f"      {key}: *{anchor(prefix, match[1])}"
+    if "{" in value:
+        raise BuildError(f"template.yaml: {key} must be one role or plain text")
+    return f"      {key}: {json.dumps(value)}"
+
+
+def render_colors(template: dict, colors: dict, prefix: str) -> list[str]:
+    """Write the dark mode with the colours."""
+    return [
+        "",
+        "  # LCARS is a dark design, so only a dark mode is defined",
+        "  modes:",
+        "    dark:",
+        "      # ---- YOUR COLOURS: change the values between the quotes ----",
+        *(
+            f'      lcars-{role}: &{anchor(prefix, role)} "{colors[role].upper()}"'
+            for role in ROLES
+        ),
+        "      # ---- end of your colours, everything below follows them ----",
+        *(render_color(key, str(value), prefix) for key, value in template["colors"].items()),
+    ]
+
+
+def render_theme(data: dict, shape: dict, template: dict, font: str, prefix: str) -> list[str]:
+    """Write one theme."""
+    return [
+        f"{json.dumps(data['theme'])}:",
+        *render_variables(template, shape),
+        *render_styles(template, shape, data["theme"], font),
+        *render_colors(template, data["colors"], prefix),
+    ]
+
+
+def build(root: Path = ROOT) -> str:
+    """Return the content of the theme file."""
+    source = root / "src"
+    for path in (source / "template.yaml", *sorted((source / "shapes").glob("*.yaml"))):
+        check_no_colors(path)
+    template = load(source / "template.yaml")
+    font = base64.b64encode((root / FONT).read_bytes()).decode("ascii")
+    color_files = sorted((source / "colors").glob("*.yaml"), reverse=True)
+    if not color_files:
+        raise BuildError("no colour files found in src/colors")
+
+    lines = [
+        "# LCARS 1701 themes for Home Assistant. MIT License.",
+        "# Unofficial fan project, not affiliated with Paramount or CBS.",
+        "# Includes the Antonio font, SIL Open Font License 1.1.",
+        "#",
+        "# This file is generated from src/ by scripts/build.py.",
+        "# To change colours by hand, look for YOUR COLOURS and see the README.",
+    ]
+    names: set[str] = set()
+    for index, path in enumerate(color_files):
+        data = load_colors(path)
+        if data["theme"] in names:
+            raise BuildError(f"{path.name}: the theme name '{data['theme']}' is used twice")
+        names.add(data["theme"])
+        shape = load_shape(source, path, data["shape"])
+        lines += ["", *render_theme(data, shape, template, font, f"t{index + 1}")]
+    text = "\n".join(lines) + "\n"
+    yaml.safe_load(text)  # Fails when the result is not valid YAML
+    return text
+
+
+def main(arguments: list[str] | None = None) -> int:
+    """Run the script."""
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--check", action="store_true", help="only check the theme file")
+    args = parser.parse_args(arguments)
+    try:
+        text = build()
+    except (BuildError, KeyError, OSError) as err:
+        print(f"Error: {err}", file=sys.stderr)
+        return 1
+    target = ROOT / OUTPUT
+    if args.check:
+        if not target.exists() or target.read_text(encoding="utf-8") != text:
+            print(f"{OUTPUT} is out of date. Run: python scripts/build.py", file=sys.stderr)
+            return 1
+        print(f"{OUTPUT} is up to date")
+        return 0
+    target.parent.mkdir(exist_ok=True)
+    target.write_text(text, encoding="utf-8")
+    print(f"Wrote {OUTPUT}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

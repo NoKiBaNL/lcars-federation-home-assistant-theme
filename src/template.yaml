@@ -1,0 +1,311 @@
+# Shared base for both themes.
+#
+# No colour values here. Write {role} to use a colour role from the files in
+# src/colors. In CSS, use the matching variable, for example var(--lcars-frame).
+
+# Variables that do not depend on the colours
+base:
+  lcars-font: "'Antonio', 'Roboto Condensed', 'Arial Narrow', 'Helvetica Neue Condensed', sans-serif"
+  header-height: 72px
+  ha-font-family-body: var(--lcars-font)
+  ha-font-family-heading: var(--lcars-font)
+  ha-font-weight-body: "500"
+  ha-font-weight-normal: "500"
+  ha-font-weight-heading: "500"
+  ha-font-weight-bold: "500"
+  ha-font-size-scale: "1.14"   # Condensed letters need a little more size
+  ha-card-border-width: 0px
+  ha-card-box-shadow: none
+  ha-card-backdrop-filter: none
+  ha-dialog-surface-backdrop-filter: none
+  app-header-backdrop-filter: none
+  bar-box-shadow: none
+  ha-heading-card-title-font-size: 23px
+  ha-heading-card-subtitle-font-size: 18px
+  ha-card-header-font-family: var(--lcars-font)
+  ha-badge-border-radius: 18px
+  ha-tooltip-border-radius: 4px
+
+# Variables that use the colours
+colors:
+  # Text and surfaces
+  primary-color: "{active}"
+  accent-color: "{block}"
+  primary-text-color: "{text}"
+  secondary-text-color: "{aux}"
+  text-primary-color: "{on-color}"
+  text-light-primary-color: "{on-color}"
+  text-accent-color: "{on-color}"
+  disabled-text-color: "{unavailable}"
+  primary-background-color: "{background}"
+  secondary-background-color: "{off}"
+  clear-background-color: "{background}"
+  card-background-color: "{off}"
+  ha-card-background: "{off}"
+  ha-card-border-color: "{off}"
+  ha-card-header-color: "{active}"
+  lovelace-background: "{background}"
+  divider-color: "{deep}"
+  outline-color: "{deep}"
+  outline-hover-color: "{active}"
+  scrollbar-thumb-color: "{deep}"
+  ha-heading-card-title-color: "{active}"
+  ha-heading-card-subtitle-color: "{block}"
+  ha-color-focus: "{current}"
+  ha-color-text-primary: "{text}"
+  ha-color-text-secondary: "{aux}"
+  ha-color-text-disabled: "{unavailable}"
+  ha-color-text-link: "{active}"
+  ha-color-surface-default: "{off}"
+  ha-color-surface-low: "{background}"
+  ha-color-surface-lower: "{background}"
+  ha-color-on-surface-default: "{text}"
+
+  # Borders
+  ha-color-border-primary-quiet: "{muted}"
+  ha-color-border-primary-normal: "{active}"
+  ha-color-border-primary-loud: "{active}"
+  ha-color-border-neutral-quiet: "{deep}"
+  ha-color-border-neutral-normal: "{deep}"
+  ha-color-border-neutral-loud: "{aux}"
+
+  # Solid buttons: a coloured block with dark text
+  ha-color-fill-primary-loud-resting: "{active}"
+  ha-color-fill-primary-loud-hover: "{current}"
+  ha-color-fill-primary-loud-active: "{active}"
+  ha-color-on-primary-loud: "{on-color}"
+  ha-color-fill-neutral-loud-resting: "{aux}"
+  ha-color-fill-neutral-loud-hover: "{block}"
+  ha-color-fill-neutral-loud-active: "{aux}"
+  ha-color-on-neutral-loud: "{on-color}"
+  ha-color-fill-danger-loud-resting: "{error}"
+  ha-color-fill-danger-loud-hover: "{error}"
+  ha-color-fill-danger-loud-active: "{error}"
+  ha-color-on-danger-loud: "{on-color}"
+  ha-color-fill-warning-loud-resting: "{warning}"
+  ha-color-fill-warning-loud-hover: "{warning}"
+  ha-color-fill-warning-loud-active: "{warning}"
+  ha-color-on-warning-loud: "{on-color}"
+  ha-color-fill-success-loud-resting: "{success}"
+  ha-color-fill-success-loud-hover: "{success}"
+  ha-color-fill-success-loud-active: "{success}"
+  ha-color-on-success-loud: "{on-color}"
+
+  # Tonal buttons: a dark surface with coloured text
+  ha-color-fill-primary-quiet-resting: "{off}"
+  ha-color-fill-primary-quiet-hover: "{off}"
+  ha-color-fill-primary-quiet-active: "{off}"
+  ha-color-fill-primary-normal-resting: "{off}"
+  ha-color-fill-primary-normal-hover: "{off}"
+  ha-color-fill-primary-normal-active: "{off}"
+  ha-color-on-primary-quiet: "{active}"
+  ha-color-on-primary-normal: "{active}"
+  ha-color-on-neutral-quiet: "{aux}"
+  ha-color-on-neutral-normal: "{text}"
+  ha-color-on-danger-quiet: "{error}"
+  ha-color-on-danger-normal: "{error}"
+  ha-color-on-warning-quiet: "{warning}"
+  ha-color-on-warning-normal: "{warning}"
+  ha-color-on-success-quiet: "{success}"
+  ha-color-on-success-normal: "{success}"
+
+  # Header and sidebar
+  app-header-background-color: "{background}"
+  app-header-text-color: "{active}"
+  app-header-selection-bar-color: "{current}"
+  app-header-border-bottom: 8px solid var(--lcars-frame)
+  app-header-edit-background-color: "{background}"
+  app-header-edit-text-color: "{warning}"
+  app-theme-color: "{background}"
+  sidebar-background-color: "{background}"
+  sidebar-menu-button-background-color: "{background}"
+  sidebar-menu-button-text-color: "{active}"
+  sidebar-text-color: "{text}"
+  sidebar-icon-color: "{block}"
+  sidebar-selected-text-color: "{current}"
+  sidebar-selected-icon-color: "{current}"
+
+  # Forms and controls
+  ha-color-form-background: "{off}"
+  ha-color-form-background-hover: "{off}"
+  ha-color-form-background-disabled: "{background}"
+  input-fill-color: "{off}"
+  input-ink-color: "{text}"
+  input-label-ink-color: "{aux}"
+  input-idle-line-color: "{deep}"
+  input-hover-line-color: "{active}"
+  input-dropdown-icon-color: "{block}"
+  input-disabled-ink-color: "{unavailable}"
+  slider-color: "{active}"
+  slider-track-color: "{deep}"
+  ha-slider-thumb-color: "{active}"
+  ha-switch-background-color: "{background}"
+  ha-switch-border-color: "{aux}"
+  ha-switch-thumb-background-color: "{aux}"
+  ha-switch-thumb-border-color: "{aux}"
+  ha-switch-checked-background-color: "{active}"
+  ha-switch-checked-border-color: "{active}"
+  ha-switch-checked-thumb-background-color: "{on-color}"
+  ha-switch-checked-thumb-border-color: "{on-color}"
+  ha-tooltip-background-color: "{block}"
+  ha-tooltip-text-color: "{on-color}"
+  ha-dialog-surface-background: "{off}"
+  ha-bottom-sheet-surface-background: "{off}"
+  data-table-background-color: "{background}"
+  table-header-background-color: "{off}"
+  table-row-background-color: "{background}"
+  table-row-alternative-background-color: "{off}"
+  markdown-code-background-color: "{background}"
+  mdc-checkbox-unchecked-color: "{aux}"
+  mdc-radio-unchecked-color: "{aux}"
+
+  # Status
+  error-color: "{error}"
+  warning-color: "{warning}"
+  success-color: "{success}"
+  info-color: "{accent}"
+  state-icon-color: "{active}"
+  state-active-color: "{active}"
+  state-inactive-color: "{aux}"
+  state-unavailable-color: "{unavailable}"
+  state-light-active-color: "{active}"
+  state-switch-active-color: "{active}"
+  state-fan-active-color: "{accent}"
+  state-media_player-active-color: "{accent}"
+  state-climate-heat-color: "{active}"
+  state-climate-heat-cool-color: "{active}"
+  state-climate-auto-color: "{success}"
+  state-climate-cool-color: "{deep}"
+  state-climate-dry-color: "{warning}"
+  state-climate-fan_only-color: "{accent}"
+  state-cover-active-color: "{warning}"
+  state-lock-locked-color: "{success}"
+  state-lock-unlocked-color: "{warning}"
+  state-lock-open-color: "{warning}"
+  state-lock-jammed-color: "{error}"
+  state-person-home-color: "{success}"
+  state-person-active-color: "{accent}"
+  state-device_tracker-home-color: "{success}"
+  state-humidifier-on-color: "{accent}"
+  state-vacuum-active-color: "{accent}"
+  state-sun-above_horizon-color: "{active}"
+  state-sun-below_horizon-color: "{deep}"
+  state-update-active-color: "{warning}"
+  state-binary_sensor-active-color: "{warning}"
+  state-siren-active-color: "{error}"
+  state-alarm_control_panel-armed_away-color: "{success}"
+  state-alarm_control_panel-armed_home-color: "{success}"
+  state-alarm_control_panel-armed_night-color: "{success}"
+  state-alarm_control_panel-armed_vacation-color: "{success}"
+  state-alarm_control_panel-armed_custom_bypass-color: "{success}"
+  state-alarm_control_panel-disarmed-color: "{muted}"
+  state-alarm_control_panel-triggered-color: "{error}"
+
+  # Colours that Home Assistant uses for icons, charts and calendars
+  red-color: "{error}"
+  orange-color: "{warning}"
+  amber-color: "{active}"
+  yellow-color: "{warning}"
+  green-color: "{success}"
+  blue-color: "{accent}"
+  light-blue-color: "{accent}"
+  cyan-color: "{accent}"
+  purple-color: "{block}"
+  color-1: "{active}"
+  color-2: "{block}"
+  color-3: "{deep}"
+  color-4: "{accent}"
+  color-5: "{aux}"
+  color-6: "{warning}"
+  color-7: "{success}"
+  color-8: "{error}"
+  energy-grid-consumption-color: "{block}"
+  energy-grid-return-color: "{deep}"
+  energy-solar-color: "{active}"
+  energy-non-fossil-color: "{success}"
+  energy-battery-in-color: "{aux}"
+  energy-battery-out-color: "{accent}"
+
+# Optional layer. Only used when UI eXtension (UIX) is installed.
+# The shape files add the frame, the menu and the cards.
+uix:
+  uix-drawer: |
+    :host {
+      font-family: var(--lcars-font);
+    }
+    .sidebar-shell {
+      border: 0 !important;
+    }
+  uix-dialog: |
+    :host {
+      font-family: var(--lcars-font);
+    }
+  uix-badge: |
+    ha-badge {
+      --ha-badge-size: 36px;
+    }
+  # Tiles are a coloured block with a cap for the icon. The shape files set the
+  # look with the lcars-tile-* variables. Without lcars-tile-cap or
+  # lcars-tile-icon, that part follows the state colour.
+  uix-card-yaml: |
+    .: |
+      :host(.type-tile) ha-card {
+        overflow: hidden;
+        --lcars-tile-cap-color: var(--lcars-tile-cap, var(--tile-color));
+        --lcars-tile-body-color: var(--lcars-off);
+      }
+      :host(.type-tile) ha-card.active {
+        --lcars-tile-cap-color: var(--lcars-tile-cap-active);
+        --lcars-tile-body-color: var(--tile-color);
+        --ha-tile-info-primary-color: var(--lcars-on-color);
+        --ha-tile-info-secondary-color: var(--lcars-on-color);
+      }
+      :host(.type-tile) ha-card[style*="--tile-color:#"],
+      :host(.type-tile) ha-card[style*="--tile-color: #"],
+      :host(.type-tile) ha-card[style*="--tile-color:rgb"],
+      :host(.type-tile) ha-card[style*="--tile-color: rgb"] {
+        --tile-color: var(--lcars-active) !important;
+      }
+      :host(.type-tile) ha-card.active ha-tile-icon,
+      :host(.type-tile) ha-card ha-tile-icon {
+        --tile-icon-color: var(--lcars-tile-icon, var(--tile-color)) !important;
+        --tile-icon-opacity: 0;
+      }
+      :host(.type-tile) ha-card.active ha-tile-icon {
+        --tile-icon-color: var(--lcars-on-color) !important;
+      }
+      :host(.type-tile) hui-card-features {
+        --feature-color: var(--lcars-feature) !important;
+      }
+      :host(.type-heading) h2 {
+        text-transform: uppercase;
+        letter-spacing: .03em !important;
+      }
+      :host(.type-heading) .container::after {
+        content: "";
+        flex: 1 1 20px;
+        height: 3px;
+        margin-inline-start: 6px;
+        border-radius: var(--lcars-line-radius);
+        background: var(--lcars-deep);
+      }
+    ha-tile-container $: |
+      .content {
+        background: var(--lcars-tile-body-color);
+      }
+      .content:not(.vertical) {
+        padding-inline-start: 10px;
+        gap: 16px !important;
+      }
+      .content:not(.vertical)::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        inset-inline-start: 0;
+        width: 56px;
+        box-sizing: border-box;
+        background: var(--lcars-tile-cap-color);
+        border: 0 solid var(--lcars-tile-edge);
+        border-inline-end-width: var(--lcars-tile-edge-width);
+      }

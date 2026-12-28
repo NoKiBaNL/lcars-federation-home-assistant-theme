@@ -1,0 +1,21 @@
+# Enterprise 1701-D: colour file
+# Change a value here, then run: python scripts/build.py
+theme: Enterprise 1701-D
+shape: enterprise-1701-d
+colors:
+  background: "#000000"   # Page background
+  on-color: "#000000"     # Text and icons on a coloured block
+  text: "#FFCC99"         # Main text on the background
+  frame: "#FF9900"        # Title frame and main bars
+  block: "#CC99CC"        # First block colour: menu and buttons
+  aux: "#9999CC"          # Second block colour, inactive items
+  deep: "#8899FF"         # Lines and quiet blocks
+  active: "#FF9900"       # Active items, titles, main buttons
+  current: "#FFFF40"      # The selected menu item
+  muted: "#CC6699"        # Quiet actions
+  accent: "#FF9966"       # Media and accents
+  success: "#99CC66"      # Success, home, closed
+  warning: "#FFCC33"      # Warnings, open doors
+  error: "#FF2200"        # Errors and alarms
+  unavailable: "#7F7F99"  # Unavailable or disabled items
+  "off": "#161616"        # Surface of cards and switched-off items

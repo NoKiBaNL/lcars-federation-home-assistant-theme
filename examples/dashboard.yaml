@@ -1,0 +1,126 @@
+# Example dashboard for the Enterprise 1701 themes.
+# The entities are the ones from Home Assistant's demo integration.
+# Replace them with your own.
+title: Home
+views:
+  - title: Overview
+    path: overview
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Lights
+          - type: tile
+            entity: light.living_room_rgbww_lights
+            name: Living room
+            tap_action: {action: toggle}
+          - type: tile
+            entity: light.kitchen_lights
+            name: Kitchen
+            tap_action: {action: toggle}
+          - type: tile
+            entity: light.bed_light
+            name: Bedroom
+            tap_action: {action: toggle}
+          - type: tile
+            entity: light.office_rgbw_lights
+            name: Office
+            tap_action: {action: toggle}
+          - type: tile
+            entity: switch.decorative_lights
+            name: Decorative
+            tap_action: {action: toggle}
+          - type: tile
+            entity: switch.ac
+            name: Air conditioning
+            tap_action: {action: toggle}
+          - type: heading
+            heading: Media
+          - type: tile
+            entity: media_player.living_room
+            name: Living room
+            features:
+              - type: media-player-playback
+            grid_options: {columns: full}
+      - type: grid
+        cards:
+          - type: heading
+            heading: Climate
+          - type: thermostat
+            entity: climate.ecobee
+            name: Living room
+          - type: tile
+            entity: sensor.outside_temperature
+            name: Outside
+          - type: tile
+            entity: sensor.outside_humidity
+            name: Humidity
+      - type: grid
+        cards:
+          - type: heading
+            heading: Security
+          - type: tile
+            entity: alarm_control_panel.security
+            name: Alarm
+            features:
+              - type: alarm-modes
+                modes: [armed_home, armed_away, disarmed]
+            grid_options: {columns: full}
+          - type: tile
+            entity: lock.front_door
+            name: Front door
+          - type: tile
+            entity: cover.garage_door
+            name: Garage
+          - type: entities
+            entities:
+              - entity: binary_sensor.movement_backyard
+                name: Movement in the garden
+              - entity: cover.living_room_window
+                name: Living room window
+              - entity: lock.kitchen_door
+                name: Kitchen door
+          - type: heading
+            heading: Energy
+          - type: history-graph
+            hours_to_show: 6
+            entities:
+              - entity: sensor.power_consumption
+                name: Power
+  - title: Controls
+    path: controls
+    type: masonry
+    cards:
+      - type: entities
+        title: Inputs
+        entities:
+          - number.volume
+          - select.speed
+          - text.text
+          - date.date
+          - button.push
+      - type: glance
+        title: Glance
+        entities:
+          - sensor.outside_temperature
+          - light.kitchen_lights
+          - lock.front_door
+          - cover.garage_door
+      - type: gauge
+        entity: sensor.outside_humidity
+        name: Humidity
+      - type: todo-list
+        entity: todo.shopping_list
+      - type: weather-forecast
+        entity: weather.demo_weather_south
+        forecast_type: daily
+      - type: button
+        entity: light.bed_light
+        name: Bedroom
+      - type: media-control
+        entity: media_player.bedroom
+      - type: markdown
+        title: Text
+        content: "Some **bold** text, a [link](https://www.home-assistant.io) and `code`."

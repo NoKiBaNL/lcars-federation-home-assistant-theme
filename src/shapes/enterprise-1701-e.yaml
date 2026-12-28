@@ -1,0 +1,212 @@
+# Shape of Enterprise 1701-E: thick segmented bars, elbows, an inner frame line,
+# rounded end caps and small number codes. No colour values here.
+name: enterprise-1701-e
+
+variables:
+  ha-card-border-radius: 22px 6px 6px 22px
+  ha-section-border-radius: 22px 6px 6px 22px
+  ha-dialog-border-radius: 28px
+  ha-tile-icon-border-radius: 50%
+  lcars-line-radius: 0px
+  lcars-tile-cap-active: var(--lcars-warning)
+  lcars-tile-icon: var(--lcars-on-color)
+  lcars-tile-edge: var(--lcars-background)
+  lcars-tile-edge-width: 4px
+  lcars-feature: var(--lcars-deep)
+
+# Applied to the dashboard header and to the header of the other panels.
+# BAR, ROW and TITLE become the selectors for each of them.
+header: |
+  ROW {
+    border-bottom: 24px solid transparent !important;
+    position: relative;
+    z-index: 1;
+  }
+  TITLE {
+    text-transform: uppercase;
+    font-size: 28px;
+    line-height: 48px !important;
+    letter-spacing: .02em;
+  }
+  BAR ha-tab-group {
+    --header-height: 46px;
+    --ha-tab-indicator-color: transparent !important;
+    align-self: center !important;
+    height: 46px !important;
+    padding-top: 5px;
+    box-sizing: border-box;
+  }
+  BAR ha-tab-group-tab {
+    margin-inline-end: 6px;
+    border-radius: 18px;
+    height: 36px !important;
+    --ha-tab-group-tab-height: 36px !important;
+    --ha-tab-active-text-color: var(--lcars-on-color) !important;
+    color: var(--lcars-on-color) !important;
+    text-transform: uppercase;
+    background: var(--lcars-block);
+    opacity: 1 !important;
+  }
+  BAR ha-tab-group-tab[active], BAR ha-tab-group-tab[aria-selected="true"] {
+    background: var(--lcars-current);
+  }
+  BAR::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 22px;
+    pointer-events: none;
+    background: var(--lcars-frame);
+    background:
+      radial-gradient(circle at 0 50%, var(--lcars-block) 5px, transparent 5.5px) right top / 5px 10px no-repeat,
+      linear-gradient(90deg,
+        var(--lcars-frame) 0 34%, var(--lcars-background) 34% calc(34% + 4px),
+        var(--lcars-deep) calc(34% + 4px) 40%, var(--lcars-background) 40% calc(40% + 4px),
+        var(--lcars-frame) calc(40% + 4px) 78%, var(--lcars-background) 78% calc(78% + 4px),
+        var(--lcars-aux) calc(78% + 4px) 90%, var(--lcars-background) 90% calc(90% + 4px),
+        var(--lcars-block) calc(90% + 4px) calc(100% - 9px), transparent calc(100% - 9px)) left top / 100% 10px no-repeat,
+      radial-gradient(circle at 0 50%, var(--lcars-aux) 4px, transparent 4.5px) right bottom / 4px 8px no-repeat,
+      linear-gradient(90deg,
+        var(--lcars-frame) 0 20%, var(--lcars-background) 20% calc(20% + 4px),
+        var(--lcars-block) calc(20% + 4px) 52%, var(--lcars-background) 52% calc(52% + 4px),
+        var(--lcars-warning) calc(52% + 4px) 56%, var(--lcars-background) 56% calc(56% + 4px),
+        var(--lcars-deep) calc(56% + 4px) 88%, var(--lcars-background) 88% calc(88% + 4px),
+        var(--lcars-aux) calc(88% + 4px) calc(100% - 8px), transparent calc(100% - 8px)) left bottom / 100% 8px no-repeat;
+  }
+  @media (min-width: 871px) {
+    BAR::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -18px;
+      width: 18px;
+      height: 58px;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 100% 0, transparent 17.5px, var(--lcars-frame) 18px) left top / 18px 18px no-repeat,
+        radial-gradient(circle at 100% 100%, transparent 17.5px, var(--lcars-frame) 18px) left bottom / 18px 18px no-repeat;
+    }
+  }
+  @media (max-width: 870px) {
+    ROW {
+      border-bottom-width: 14px !important;
+    }
+    BAR::after {
+      height: 10px;
+    }
+    BAR::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 74px;
+      pointer-events: none;
+      border-bottom-left-radius: 30px;
+      background:
+        linear-gradient(var(--lcars-frame), var(--lcars-frame)) left top / 58px 100% no-repeat,
+        linear-gradient(var(--lcars-frame), var(--lcars-frame)) left bottom / 100% 10px no-repeat,
+        radial-gradient(circle at 100% 0, transparent 15.5px, var(--lcars-frame) 16px) right 0 bottom 10px / 16px 16px no-repeat;
+    }
+    BAR ha-menu-button, BAR ha-icon-button-arrow-prev {
+      color: var(--lcars-on-color);
+      --sidebar-icon-color: var(--lcars-on-color);
+    }
+    BAR::after {
+      left: 78px;
+    }
+    TITLE {
+      font-size: 24px;
+      padding-inline-start: 10px;
+    }
+  }
+
+uix:
+  uix-sidebar: |
+    :host {
+      background: var(--lcars-background);
+      --sidebar-text-color: var(--lcars-on-color);
+      --sidebar-icon-color: var(--lcars-on-color);
+      --sidebar-selected-icon-color: var(--lcars-on-color);
+      --sidebar-menu-button-text-color: var(--lcars-on-color);
+      --sidebar-menu-button-background-color: transparent;
+      --ha-sidebar-expanded-item-width: 100%;
+      --divider-color: transparent;
+    }
+    .menu {
+      position: relative;
+      z-index: 0;
+      overflow: visible !important;
+      padding-bottom: 14px !important;
+      width: 100% !important;
+      text-transform: uppercase;
+    }
+    .menu::before, .menu::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      left: 0;
+      right: 0;
+      background: var(--lcars-frame);
+      pointer-events: none;
+    }
+    .menu::before {
+      top: 0;
+      bottom: 12px;
+      border-bottom-left-radius: 40px;
+    }
+    .menu::after {
+      bottom: -30px;
+      height: 38px;
+      border-top-left-radius: 40px;
+    }
+    .panels-list {
+      margin-top: 34px;
+    }
+    .wrapper {
+      background: var(--lcars-deep);
+    }
+    .fade-top, .fade-bottom {
+      display: none;
+    }
+    ha-list-nav {
+      margin-block: 0 !important;
+      background: var(--lcars-background);
+    }
+    ha-list-item-button {
+      position: relative;
+      width: 100% !important;
+      margin: 0 0 4px !important;
+      border-radius: 0 !important;
+      --ha-row-item-min-height: 46px !important;
+      background: var(--lcars-block);
+    }
+    ha-list-item-button:nth-child(4n + 2) { background: var(--lcars-deep); }
+    ha-list-item-button:nth-child(4n + 3) { background: var(--lcars-aux); }
+    .after-spacer ha-list-item-button { background: var(--lcars-muted); }
+    ha-list-item-button.selected { background: var(--lcars-current) !important; }
+    ha-list-item-button.selected::before { opacity: 0 !important; }
+    ha-list-item-button::part(headline) {
+      text-transform: uppercase;
+      text-align: right;
+      letter-spacing: .04em;
+    }
+    ha-list-item-button .item-text {
+      font-size: 17px !important;
+      padding-right: 12px;
+    }
+    :host([expanded]) .before-spacer ha-list-item-button::after {
+      content: "34587";
+      content: "34587" / "";
+      position: absolute;
+      right: 12px;
+      top: 3px;
+      font-size: 9px;
+      line-height: 1;
+      color: var(--lcars-on-color);
+      pointer-events: none;
+    }
+    :host([expanded]) .before-spacer ha-list-item-button:nth-child(3n + 2)::after { content: "45678"; content: "45678" / ""; }
+    :host([expanded]) .before-spacer ha-list-item-button:nth-child(3n)::after { content: "78878"; content: "78878" / ""; }
