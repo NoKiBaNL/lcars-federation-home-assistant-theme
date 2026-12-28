@@ -75,11 +75,11 @@ Choose one of the two ways.
 
 2. Select this button to open the theme in the Marketplace of your own Home Assistant. If it is not in the list yet, Home Assistant offers to add it.
 
-   [![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=LybaNL&repository=lcars-enterprise-1701&category=theme)
+   [![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=NoKiBaNL&repository=lcars-enterprise-1701&category=theme)
 
 3. Select **Install**, check the version and select **Install** again.
 
-Does the button not work? Go to **Settings > Marketplace**, select **Add from link** in the upper-right corner, enter `https://github.com/LybaNL/lcars-enterprise-1701` and choose **Theme** as the type.
+Does the button not work? Go to **Settings > Marketplace**, select **Add from link** in the upper-right corner, enter `https://github.com/NoKiBaNL/lcars-enterprise-1701` and choose **Theme** as the type.
 
 Home Assistant loads the themes right away.
 

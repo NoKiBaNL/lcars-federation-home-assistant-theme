@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1
+
+- The project moved to the GitHub account NoKiBaNL; the links and the license now use that name
+- No changes to the themes
+
 ## 1.0.0
 
 First release.
