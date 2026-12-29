@@ -8,6 +8,7 @@ Two dark themes that turn Home Assistant into a starship console.
 | Thick segmented bars, double elbows and number codes, in orange, mauve and salmon. Inspired by the ship in *First Contact*. | A title between two lines, rounded menu tabs and pills, in bright orange, blue, lilac and yellow. Inspired by *The Next Generation*. |
 
 - Works on phones, tablets, foldables and laptops
+- Works in every language of Home Assistant, also from right to left
 - Every colour comes from one short list that you can change
 - No scripts, no tracking and no external downloads; the font is built in
 - Works on its own, and gets the full LCARS frame with the free [UI eXtension (UIX)](https://github.com/Lint-Free-Technology/uix) integration
@@ -306,6 +307,7 @@ In each engine we checked the layout, the font, the header and menu, switching a
 
 ## Known limits
 
+- The LCARS font has Latin letters only. Languages with another script, such as Greek, Russian, Arabic or Chinese, use a font of your device.
 - Not tested yet on real devices or in the companion apps. Reports are welcome. See [Tested with](#tested-with).
 - UIX changes parts of the page that can change in a new version of Home Assistant. The colours keep working if that happens, the frame may need an update.
 - Settings pages with tabs, such as **Devices & services**, use a simple header line.

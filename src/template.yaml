@@ -279,7 +279,7 @@ uix:
       }
       :host(.type-heading) h2 {
         text-transform: uppercase;
-        letter-spacing: .03em !important;
+        letter-spacing: calc(.015em + .015em * var(--scale-direction, 1)) !important;
       }
       :host(.type-heading) .container::after {
         content: "";

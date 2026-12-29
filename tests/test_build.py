@@ -74,6 +74,21 @@ class BuildTest(unittest.TestCase):
         self.assertNotRegex(text, r"https?://|@import|\{\{|\{%|javascript:")
         self.assertEqual(set(re.findall(r"url\(\"(.{10})", text)), {"data:font/"})
 
+    def test_all_reading_directions(self) -> None:
+        for path in (ROOT / "src").rglob("*.yaml"):
+            with self.subTest(path.name):
+                text = path.read_text(encoding="utf-8")
+                self.assertNotRegex(text, r"(?m)^\s*(left|right|(margin|padding)-(left|right)):")
+                self.assertNotRegex(text, r"text-align: (left|right)")
+
+    def test_font_has_the_letters_of_many_languages(self) -> None:
+        available = set()
+        for part in ", ".join(build.FONT_RANGES.values()).split(", "):
+            first, _, last = part.removeprefix("U+").partition("-")
+            available.update(range(int(first, 16), int(last or first, 16) + 1))
+        for letter in "éëïñçœßåøąćęłńśżčďěňřšťůžğışİőűășțėįųū":
+            self.assertIn(ord(letter), available, letter)
+
     def test_one_theme_does_not_change_the_other(self) -> None:
         before = self.themes()
         self.edit(E_COLORS, "#EC943A", "#123456")

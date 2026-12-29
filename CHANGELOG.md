@@ -4,6 +4,9 @@
 
 - The theme is in the Marketplace, so the install steps now start with the Marketplace search
 - The build script now names the file and the part when something is missing, and finds brackets and quotes in the styles that are not closed
+- The menu, bars, elbows and cards are mirrored in languages that are read from right to left, such as Arabic and Hebrew
+- The font has the letters of more languages, such as Polish, Czech, Turkish, Hungarian and Romanian
+- Removed styles that had no effect
 
 ## 1.0.2
 

@@ -21,7 +21,20 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = Path("themes/enterprise-1701.yaml")
-FONT = Path("assets/fonts/antonio-latin-500-normal.woff2")
+FONTS = Path("assets/fonts")
+# Each font file with the characters it is used for, from the Fontsource package
+FONT_RANGES = {
+    "antonio-latin-500-normal.woff2": (
+        "U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, "
+        "U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, "
+        "U+2122, U+2212, U+2215"
+    ),
+    "antonio-latin-ext-500-normal.woff2": (
+        "U+100-130, U+132-148, U+14C-151, U+154-161, U+164-165, U+168-17E, U+192, U+1C4-1CC, "
+        "U+1F1-1F5, U+200-21B, U+237, U+2C9, U+1E02-1E03, U+1E0A-1E0B, U+1E1E-1E1F, "
+        "U+1E40-1E41, U+1E56-1E57, U+1E60-1E61, U+1E6A-1E6B, U+1E80-1E85, U+1EF2-1EF3, U+2020"
+    ),
+}
 
 HEX = re.compile(r"#[0-9A-Fa-f]{6}")
 ROLE = re.compile(r"\{([a-z-]+)\}")
@@ -177,16 +190,28 @@ def render_header(shape: dict, selectors: dict[str, str]) -> str:
     return css
 
 
+def render_fonts(folder: Path) -> str:
+    """Return the font files as text, so that nothing has to be downloaded."""
+    lines = []
+    for name, characters in FONT_RANGES.items():
+        data = base64.b64encode((folder / name).read_bytes()).decode("ascii")
+        lines += [
+            f"{name.removesuffix('-500-normal.woff2')}:",
+            "  family: Antonio",
+            f'  source: url("data:font/woff2;base64,{data}") format("woff2")',
+            "  descriptors:",
+            '    weight: "100 900"',
+            "    display: swap",
+            f'    unicodeRange: "{characters}"',
+        ]
+    return "\n".join(lines)
+
+
 def render_styles(template: dict, shape: dict, theme: str, font: str) -> list[str]:
     """Write the font and the styles for UIX."""
     lines = ["", "  # Optional layer: only used when UI eXtension (UIX) is installed"]
     lines.append(f"  uix-theme: {json.dumps(theme)}")
-    lines += block(
-        "uix-fonts",
-        "Antonio:\n"
-        f'  source: url("data:font/woff2;base64,{font}") format("woff2")\n'
-        '  descriptors:\n    weight: "100 900"\n    display: swap',
-    )
+    lines += block("uix-fonts", font)
     styles = dict(template["uix"])
     for key, selectors in HEADERS.items():
         styles[key] = render_header(shape, selectors)
@@ -242,7 +267,7 @@ def build(root: Path = ROOT) -> str:
     for path in (source / "template.yaml", *sorted((source / "shapes").glob("*.yaml"))):
         check_no_colors(path)
     template = load_template(source / "template.yaml")
-    font = base64.b64encode((root / FONT).read_bytes()).decode("ascii")
+    font = render_fonts(root / FONTS)
     color_files = sorted((source / "colors").glob("*.yaml"), reverse=True)
     if not color_files:
         raise BuildError("no colour files found in src/colors")
