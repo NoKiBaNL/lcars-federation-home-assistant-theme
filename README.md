@@ -10,10 +10,11 @@ Two dark themes that turn Home Assistant into a starship console.
 - Works on phones, tablets, foldables and laptops
 - Works in every language of Home Assistant, also from right to left
 - Every colour comes from one short list that you can change
+- Calm motion, as on the consoles in the series, that you can switch off
 - No scripts, no tracking and no external downloads; the font is built in
 - Works on its own, and gets the full LCARS frame with the free [UI eXtension (UIX)](https://github.com/Lint-Free-Technology/uix) integration
 
-**Contents:** [Screenshots](#screenshots) · [Requirements](#requirements) · [Installation](#installation) · [Example dashboard](#example-dashboard) · [Change the colours](#change-the-colours) · [Change the shapes](#change-the-shapes) · [Update and uninstall](#update-and-uninstall) · [Troubleshooting](#troubleshooting) · [Tested with](#tested-with) · [Known limits](#known-limits) · [Development](#development) · [License](#license)
+**Contents:** [Screenshots](#screenshots) · [Requirements](#requirements) · [Installation](#installation) · [Example dashboard](#example-dashboard) · [Change the colours](#change-the-colours) · [Change the shapes](#change-the-shapes) · [Motion](#motion) · [Update and uninstall](#update-and-uninstall) · [Troubleshooting](#troubleshooting) · [Tested with](#tested-with) · [Known limits](#known-limits) · [Development](#development) · [License](#license)
 
 ## Screenshots
 
@@ -270,6 +271,27 @@ The shape files are `src/shapes/enterprise-1701-e.yaml` and `src/shapes/enterpri
 | Number codes in 1701-E | the `content:` lines in `uix-sidebar` |
 
 Font size, header height and everything else that both themes share are in `src/template.yaml`.
+
+## Motion
+
+With UIX, the themes move a little:
+
+![Moving bars, menu and alarm in both themes](docs/images/motion.gif)
+
+| What | When |
+| --- | --- |
+| Blocks in the bars dim and light up | Always, slowly |
+| The bars and the menu build up | When a page opens |
+| A tile pulses between red and a light colour | Alarm triggered, siren on, smoke, gas, carbon monoxide or water leak |
+
+The pulse only works on tile cards that use the state colour. If you set a colour on the tile yourself, it does not pulse.
+
+**Switch it off on one device.** Turn on *reduce motion* in the settings of your phone, tablet or computer. The themes follow that setting.
+
+**Switch it off for everyone.** Make your own version with [option A](#option-a-make-your-own-version-in-home-assistant). Below the colours, set `lcars-motion` to `"0"`. With `"2"` everything moves at half the speed. This saves some power on a wall tablet that is always on.
+
+> [!NOTE]
+> The pulse is decoration. Do not rely on it as your only warning for smoke, gas or water.
 
 ## Update and uninstall
 

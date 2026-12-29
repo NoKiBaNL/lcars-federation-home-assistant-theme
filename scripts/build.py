@@ -49,6 +49,7 @@ FONT_RANGES = {
 HEX = re.compile(r"#[0-9A-Fa-f]{6}")
 ROLE = re.compile(r"\{([a-z-]+)\}")  # {role} in src/template.yaml
 SAFE_NAME = re.compile(r"[a-z0-9-]+")  # No dots or slashes, it becomes a file name
+MOTION = re.compile(r"\d(\.\d+)?")
 THEME_NAME = re.compile(r"[\w .+-]+")
 # Comments and texts in styles. Brackets in them do not count.
 CSS_SKIP = re.compile(r"""/\*[^*]*\*+(?:[^/*][^*]*\*+)*/|"[^"\n]*"|'[^'\n]*'""")
@@ -137,6 +138,8 @@ def load_template(path: Path) -> dict:
     """Read and check the shared base."""
     template = load(path)
     check_sections(path, template, ("base", "colors", "uix"))
+    if not isinstance(template.get("motion"), str) or not MOTION.fullmatch(template["motion"]):
+        raise BuildError(f'{path.name}: \'motion\' must be a number with quotes, such as "1"')
     return template
 
 
@@ -272,6 +275,8 @@ def render_colors(template: dict, colors: dict, prefix: str) -> list[str]:
             f'      lcars-{role}: &{anchor(prefix, role)} "{colors[role].upper()}"'
             for role in ROLES
         ),
+        '      # Motion: "1" is on, "0" is off, "2" is half the speed',
+        f'      lcars-motion: "{template["motion"]}"',
         "      # ---- end of your colours, everything below follows them ----",
         *(render_color(key, str(value), prefix) for key, value in template["colors"].items()),
     ]

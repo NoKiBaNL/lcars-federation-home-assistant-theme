@@ -1,6 +1,7 @@
 # Shared base for all themes in this project.
 #
 # How to read this file
+#   motion  switch for the animations
 #   base    theme variables without colours: font, sizes and what is switched off
 #   colors  theme variables that get a colour role
 #   uix     styles that all shapes share, only used when UIX is installed
@@ -15,6 +16,10 @@
 # is in src/resources/theme of https://github.com/home-assistant/frontend.
 #
 # After a change, run: python scripts/build.py
+
+# Motion of all themes: "1" is on, "0" is off, "2" is half the speed. The animations
+# multiply their time by this value. They also stop when a device asks for less motion.
+motion: "1"
 
 # Variables that do not depend on the colours
 base:
@@ -264,6 +269,21 @@ uix:
     .sidebar-shell {
       border: 0 !important;
     }
+  # When Home Assistant opens, the blocks of the menu slide in one after another. The
+  # shape files add their own styles to this part.
+  uix-sidebar: |
+    @media (prefers-reduced-motion: no-preference) {
+      ha-list-item-button {
+        animation: lcars-appear calc(.35s * var(--lcars-motion, 1)) ease-out backwards;
+      }
+      ha-list-item-button:nth-child(n + 3) { animation-delay: calc(.1s * var(--lcars-motion, 1)); }
+      ha-list-item-button:nth-child(n + 5) { animation-delay: calc(.2s * var(--lcars-motion, 1)); }
+      ha-list-item-button:nth-child(n + 7) { animation-delay: calc(.3s * var(--lcars-motion, 1)); }
+      .after-spacer ha-list-item-button { animation-delay: calc(.4s * var(--lcars-motion, 1)); }
+    }
+    @keyframes lcars-appear {
+      from { opacity: 0; transform: translateX(calc(-24px * var(--scale-direction, 1))); }
+    }
   uix-dialog: |
     :host {
       font-family: var(--lcars-font);
@@ -306,6 +326,16 @@ uix:
       :host(.type-tile) ha-card[style*="--tile-color: rgb"] {
         --tile-color: var(--lcars-active) !important;
       }
+      /* Danger: these items pulse, see lcars-alert below. The state is in the name of the
+         colour variable that Home Assistant puts in the style attribute. */
+      :host(.type-tile) ha-card.active[style*="-triggered-color"],
+      :host(.type-tile) ha-card.active[style*="-siren-on-color"],
+      :host(.type-tile) ha-card.active[style*="-smoke-on-color"],
+      :host(.type-tile) ha-card.active[style*="-gas-on-color"],
+      :host(.type-tile) ha-card.active[style*="-carbon_monoxide-on-color"],
+      :host(.type-tile) ha-card.active[style*="-moisture-on-color"] {
+        --lcars-alert: lcars-alert;
+      }
       /* No round background behind the icon, because the cap takes its place */
       :host(.type-tile) ha-card.active ha-tile-icon,
       :host(.type-tile) ha-card ha-tile-icon {
@@ -334,6 +364,26 @@ uix:
     ha-tile-container $: |
       .content {
         background: var(--lcars-tile-body-color);
+        isolation: isolate;
+      }
+      /* A light layer between the block and the text. It is invisible, unless the item is
+         in danger. It makes the block lighter, so the dark text stays readable. */
+      .content::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        opacity: 0;
+        pointer-events: none;
+        background: var(--lcars-text);
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .content::after {
+          animation: var(--lcars-alert, none) calc(1.6s * var(--lcars-motion, 1)) ease-in-out infinite;
+        }
+      }
+      @keyframes lcars-alert {
+        50% { opacity: .75; }
       }
       .content:not(.vertical) {
         padding-inline-start: 10px;

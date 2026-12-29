@@ -105,6 +105,43 @@ header: |
       var(--lcars-block) calc(52% + 4px) 80%, var(--lcars-background) 80% calc(80% + 4px),
       var(--lcars-deep) calc(80% + 4px));
   }
+  /* Motion: ROW::before and ROW::after lie on top of two blocks of the bar and dim them
+     from time to time. Only opacity and clip-path move, so the page is not laid out again.
+     The media query keeps everything still for people who ask their device for less motion.
+     Times are multiplied by --lcars-motion, and a time of 0 switches an animation off. */
+  @media (prefers-reduced-motion: no-preference) {
+    ROW::before, ROW::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      bottom: -18px;
+      height: 8px;
+      margin: 0;
+      opacity: 0;
+      pointer-events: none;
+      transform: scaleX(var(--scale-direction, 1));
+      animation: lcars-dim calc(7s * var(--lcars-motion, 1)) linear infinite;
+    }
+    ROW::before {
+      background: linear-gradient(90deg, transparent calc(46% + 4px), var(--lcars-background) calc(46% + 4px) 52%, transparent 52%);
+    }
+    ROW::after {
+      background: linear-gradient(90deg, transparent calc(52% + 4px), var(--lcars-background) calc(52% + 4px) 80%, transparent 80%);
+      animation-duration: calc(11s * var(--lcars-motion, 1));
+    }
+    /* The bar grows from the menu when a page opens */
+    BAR::after {
+      animation: lcars-grow calc(.7s * var(--lcars-motion, 1)) ease-out;
+    }
+  }
+  @keyframes lcars-dim {
+    0%, 50%, 100% { opacity: 0; }
+    60%, 85% { opacity: .55; }
+  }
+  @keyframes lcars-grow {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0); }
+  }
   /* Phones and small tablets, where Home Assistant hides the menu: a thick rounded border
      behind the menu button takes the place of the menu. */
   @media (max-width: 870px) {

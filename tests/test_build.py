@@ -74,6 +74,24 @@ class BuildTest(unittest.TestCase):
         self.assertNotRegex(text, r"https?://|@import|\{\{|\{%|javascript:")
         self.assertEqual(set(re.findall(r"url\(\"(.{10})", text)), {"data:font/"})
 
+    def test_motion(self) -> None:
+        for name, theme in self.themes().items():
+            self.assertEqual(theme["modes"]["dark"]["lcars-motion"], "1", name)
+        for value in ("1", '"fast"', '"1; }"'):
+            with self.subTest(value):
+                self.setUp()
+                self.edit("src/template.yaml", '\nmotion: "1"', f"\nmotion: {value}")
+                self.assert_error("'motion' must be a number")
+
+    def test_motion_can_be_switched_off(self) -> None:
+        for path in (ROOT / "src").rglob("*.yaml"):
+            text = path.read_text(encoding="utf-8")
+            for rule in re.findall(r"animation(?:-duration|-delay)?: [^;]+;", text):
+                with self.subTest(f"{path.name}: {rule}"):
+                    self.assertIn("* var(--lcars-motion, 1))", rule)
+            quiet = text.count("@media (prefers-reduced-motion: no-preference)")
+            self.assertEqual(quiet > 0, "animation:" in text, path.name)
+
     def test_all_reading_directions(self) -> None:
         for path in (ROOT / "src").rglob("*.yaml"):
             with self.subTest(path.name):

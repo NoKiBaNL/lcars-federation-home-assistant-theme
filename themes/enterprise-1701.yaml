@@ -69,6 +69,104 @@
       --ha-card-border-radius: var(--lcars-start) var(--lcars-end) var(--lcars-end) var(--lcars-start);
       --ha-section-border-radius: var(--ha-card-border-radius);
     }
+  uix-sidebar: |
+    @media (prefers-reduced-motion: no-preference) {
+      ha-list-item-button {
+        animation: lcars-appear calc(.35s * var(--lcars-motion, 1)) ease-out backwards;
+      }
+      ha-list-item-button:nth-child(n + 3) { animation-delay: calc(.1s * var(--lcars-motion, 1)); }
+      ha-list-item-button:nth-child(n + 5) { animation-delay: calc(.2s * var(--lcars-motion, 1)); }
+      ha-list-item-button:nth-child(n + 7) { animation-delay: calc(.3s * var(--lcars-motion, 1)); }
+      .after-spacer ha-list-item-button { animation-delay: calc(.4s * var(--lcars-motion, 1)); }
+    }
+    @keyframes lcars-appear {
+      from { opacity: 0; transform: translateX(calc(-24px * var(--scale-direction, 1))); }
+    }
+    :host {
+      background: var(--lcars-background);
+      --sidebar-text-color: var(--lcars-on-color);
+      --sidebar-icon-color: var(--lcars-on-color);
+      --sidebar-selected-icon-color: var(--lcars-on-color);
+      --sidebar-menu-button-text-color: var(--lcars-on-color);
+      --sidebar-menu-button-background-color: transparent;
+      --ha-sidebar-expanded-item-width: 100%;
+      --divider-color: transparent;
+    }
+    .menu {
+      position: relative;
+      z-index: 0;
+      overflow: visible !important;
+      padding-bottom: 14px !important;
+      width: 100% !important;
+      text-transform: uppercase;
+    }
+    .menu::before, .menu::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset-inline: 0;
+      transform: scaleX(var(--scale-direction, 1));
+      background: var(--lcars-frame);
+      pointer-events: none;
+    }
+    .menu::before {
+      top: 0;
+      bottom: 12px;
+      border-bottom-left-radius: 40px;
+    }
+    .menu::after {
+      bottom: -30px;
+      height: 38px;
+      border-top-left-radius: 40px;
+    }
+    .panels-list {
+      margin-top: 34px;
+    }
+    .wrapper {
+      background: var(--lcars-deep);
+    }
+    .fade-top, .fade-bottom {
+      display: none;
+    }
+    ha-list-nav {
+      margin-block: 0 !important;
+      background: var(--lcars-background);
+    }
+    ha-list-item-button {
+      position: relative;
+      width: 100% !important;
+      margin: 0 0 4px !important;
+      border-radius: 0 !important;
+      --ha-row-item-min-height: 46px !important;
+      background: var(--lcars-block);
+    }
+    ha-list-item-button:nth-child(4n + 2) { background: var(--lcars-deep); }
+    ha-list-item-button:nth-child(4n + 3) { background: var(--lcars-aux); }
+    .after-spacer ha-list-item-button { background: var(--lcars-muted); }
+    ha-list-item-button.selected { background: var(--lcars-current) !important; }
+    ha-list-item-button.selected::before { opacity: 0 !important; }
+    ha-list-item-button::part(headline) {
+      text-transform: uppercase;
+      text-align: end;
+      letter-spacing: calc(.02em + .02em * var(--scale-direction, 1));
+    }
+    ha-list-item-button .item-text {
+      font-size: 17px !important;
+      padding-inline-end: 12px;
+    }
+    :host([expanded]) .before-spacer ha-list-item-button::after {
+      content: "34587";
+      content: "34587" / "";
+      position: absolute;
+      inset-inline-end: 12px;
+      top: 3px;
+      font-size: 9px;
+      line-height: 1;
+      color: var(--lcars-on-color);
+      pointer-events: none;
+    }
+    :host([expanded]) .before-spacer ha-list-item-button:nth-child(3n + 2)::after { content: "45678"; content: "45678" / ""; }
+    :host([expanded]) .before-spacer ha-list-item-button:nth-child(3n)::after { content: "78878"; content: "78878" / ""; }
   uix-dialog: |
     :host {
       font-family: var(--lcars-font);
@@ -96,6 +194,14 @@
       :host(.type-tile) ha-card[style*="--tile-color: rgb"] {
         --tile-color: var(--lcars-active) !important;
       }
+      :host(.type-tile) ha-card.active[style*="-triggered-color"],
+      :host(.type-tile) ha-card.active[style*="-siren-on-color"],
+      :host(.type-tile) ha-card.active[style*="-smoke-on-color"],
+      :host(.type-tile) ha-card.active[style*="-gas-on-color"],
+      :host(.type-tile) ha-card.active[style*="-carbon_monoxide-on-color"],
+      :host(.type-tile) ha-card.active[style*="-moisture-on-color"] {
+        --lcars-alert: lcars-alert;
+      }
       :host(.type-tile) ha-card.active ha-tile-icon,
       :host(.type-tile) ha-card ha-tile-icon {
         --tile-icon-color: var(--lcars-tile-icon, var(--tile-color)) !important;
@@ -122,6 +228,24 @@
     ha-tile-container $: |
       .content {
         background: var(--lcars-tile-body-color);
+        isolation: isolate;
+      }
+      .content::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        opacity: 0;
+        pointer-events: none;
+        background: var(--lcars-text);
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .content::after {
+          animation: var(--lcars-alert, none) calc(1.6s * var(--lcars-motion, 1)) ease-in-out infinite;
+        }
+      }
+      @keyframes lcars-alert {
+        50% { opacity: .75; }
       }
       .content:not(.vertical) {
         padding-inline-start: 10px;
@@ -197,6 +321,42 @@
           var(--lcars-deep) calc(56% + 4px) 88%, var(--lcars-background) 88% calc(88% + 4px),
           var(--lcars-aux) calc(88% + 4px) calc(100% - 8px), transparent calc(100% - 8px)) left bottom / 100% 8px no-repeat;
     }
+    @media (prefers-reduced-motion: no-preference) {
+      .toolbar::before, .toolbar::after {
+        content: "";
+        position: absolute;
+        inset-inline: 0;
+        bottom: -24px;
+        height: 22px;
+        margin: 0;
+        opacity: 0;
+        pointer-events: none;
+        transform: scaleX(var(--scale-direction, 1));
+        animation: lcars-dim calc(7s * var(--lcars-motion, 1)) linear infinite;
+      }
+      .toolbar::before {
+        background:
+          linear-gradient(90deg, transparent calc(34% + 4px), var(--lcars-background) calc(34% + 4px) 40%, transparent 40%) left top / 100% 10px no-repeat,
+          linear-gradient(90deg, transparent calc(20% + 4px), var(--lcars-background) calc(20% + 4px) 52%, transparent 52%) left bottom / 100% 8px no-repeat;
+      }
+      .toolbar::after {
+        background:
+          linear-gradient(90deg, transparent calc(78% + 4px), var(--lcars-background) calc(78% + 4px) 90%, transparent 90%) left top / 100% 10px no-repeat,
+          linear-gradient(90deg, transparent calc(52% + 4px), var(--lcars-background) calc(52% + 4px) 56%, transparent 56%) left bottom / 100% 8px no-repeat;
+        animation-duration: calc(11s * var(--lcars-motion, 1));
+      }
+      .header::after {
+        animation: lcars-grow calc(.7s * var(--lcars-motion, 1)) ease-out;
+      }
+    }
+    @keyframes lcars-dim {
+      0%, 50%, 100% { opacity: 0; }
+      60%, 85% { opacity: .55; }
+    }
+    @keyframes lcars-grow {
+      from { clip-path: inset(0 100% 0 0); }
+      to { clip-path: inset(0); }
+    }
     @media (min-width: 871px) {
       .header::before {
         content: "";
@@ -218,6 +378,12 @@
       }
       .header::after {
         height: 10px;
+      }
+      .toolbar::before, .toolbar::after {
+        inset-inline-start: 78px;
+        bottom: -14px;
+        height: 10px;
+        background-size: 100% 10px, 0 0;
       }
       .header::before {
         content: "";
@@ -304,6 +470,42 @@
           var(--lcars-deep) calc(56% + 4px) 88%, var(--lcars-background) 88% calc(88% + 4px),
           var(--lcars-aux) calc(88% + 4px) calc(100% - 8px), transparent calc(100% - 8px)) left bottom / 100% 8px no-repeat;
     }
+    @media (prefers-reduced-motion: no-preference) {
+      .row::before, .row::after {
+        content: "";
+        position: absolute;
+        inset-inline: 0;
+        bottom: -24px;
+        height: 22px;
+        margin: 0;
+        opacity: 0;
+        pointer-events: none;
+        transform: scaleX(var(--scale-direction, 1));
+        animation: lcars-dim calc(7s * var(--lcars-motion, 1)) linear infinite;
+      }
+      .row::before {
+        background:
+          linear-gradient(90deg, transparent calc(34% + 4px), var(--lcars-background) calc(34% + 4px) 40%, transparent 40%) left top / 100% 10px no-repeat,
+          linear-gradient(90deg, transparent calc(20% + 4px), var(--lcars-background) calc(20% + 4px) 52%, transparent 52%) left bottom / 100% 8px no-repeat;
+      }
+      .row::after {
+        background:
+          linear-gradient(90deg, transparent calc(78% + 4px), var(--lcars-background) calc(78% + 4px) 90%, transparent 90%) left top / 100% 10px no-repeat,
+          linear-gradient(90deg, transparent calc(52% + 4px), var(--lcars-background) calc(52% + 4px) 56%, transparent 56%) left bottom / 100% 8px no-repeat;
+        animation-duration: calc(11s * var(--lcars-motion, 1));
+      }
+      .top-app-bar::after {
+        animation: lcars-grow calc(.7s * var(--lcars-motion, 1)) ease-out;
+      }
+    }
+    @keyframes lcars-dim {
+      0%, 50%, 100% { opacity: 0; }
+      60%, 85% { opacity: .55; }
+    }
+    @keyframes lcars-grow {
+      from { clip-path: inset(0 100% 0 0); }
+      to { clip-path: inset(0); }
+    }
     @media (min-width: 871px) {
       .top-app-bar::before {
         content: "";
@@ -325,6 +527,12 @@
       }
       .top-app-bar::after {
         height: 10px;
+      }
+      .row::before, .row::after {
+        inset-inline-start: 78px;
+        bottom: -14px;
+        height: 10px;
+        background-size: 100% 10px, 0 0;
       }
       .top-app-bar::before {
         content: "";
@@ -353,92 +561,6 @@
         padding-inline-start: 10px;
       }
     }
-  uix-sidebar: |
-    :host {
-      background: var(--lcars-background);
-      --sidebar-text-color: var(--lcars-on-color);
-      --sidebar-icon-color: var(--lcars-on-color);
-      --sidebar-selected-icon-color: var(--lcars-on-color);
-      --sidebar-menu-button-text-color: var(--lcars-on-color);
-      --sidebar-menu-button-background-color: transparent;
-      --ha-sidebar-expanded-item-width: 100%;
-      --divider-color: transparent;
-    }
-    .menu {
-      position: relative;
-      z-index: 0;
-      overflow: visible !important;
-      padding-bottom: 14px !important;
-      width: 100% !important;
-      text-transform: uppercase;
-    }
-    .menu::before, .menu::after {
-      content: "";
-      position: absolute;
-      z-index: -1;
-      inset-inline: 0;
-      transform: scaleX(var(--scale-direction, 1));
-      background: var(--lcars-frame);
-      pointer-events: none;
-    }
-    .menu::before {
-      top: 0;
-      bottom: 12px;
-      border-bottom-left-radius: 40px;
-    }
-    .menu::after {
-      bottom: -30px;
-      height: 38px;
-      border-top-left-radius: 40px;
-    }
-    .panels-list {
-      margin-top: 34px;
-    }
-    .wrapper {
-      background: var(--lcars-deep);
-    }
-    .fade-top, .fade-bottom {
-      display: none;
-    }
-    ha-list-nav {
-      margin-block: 0 !important;
-      background: var(--lcars-background);
-    }
-    ha-list-item-button {
-      position: relative;
-      width: 100% !important;
-      margin: 0 0 4px !important;
-      border-radius: 0 !important;
-      --ha-row-item-min-height: 46px !important;
-      background: var(--lcars-block);
-    }
-    ha-list-item-button:nth-child(4n + 2) { background: var(--lcars-deep); }
-    ha-list-item-button:nth-child(4n + 3) { background: var(--lcars-aux); }
-    .after-spacer ha-list-item-button { background: var(--lcars-muted); }
-    ha-list-item-button.selected { background: var(--lcars-current) !important; }
-    ha-list-item-button.selected::before { opacity: 0 !important; }
-    ha-list-item-button::part(headline) {
-      text-transform: uppercase;
-      text-align: end;
-      letter-spacing: calc(.02em + .02em * var(--scale-direction, 1));
-    }
-    ha-list-item-button .item-text {
-      font-size: 17px !important;
-      padding-inline-end: 12px;
-    }
-    :host([expanded]) .before-spacer ha-list-item-button::after {
-      content: "34587";
-      content: "34587" / "";
-      position: absolute;
-      inset-inline-end: 12px;
-      top: 3px;
-      font-size: 9px;
-      line-height: 1;
-      color: var(--lcars-on-color);
-      pointer-events: none;
-    }
-    :host([expanded]) .before-spacer ha-list-item-button:nth-child(3n + 2)::after { content: "45678"; content: "45678" / ""; }
-    :host([expanded]) .before-spacer ha-list-item-button:nth-child(3n)::after { content: "78878"; content: "78878" / ""; }
 
   # LCARS is a dark design, so only a dark mode is defined
   modes:
@@ -460,6 +582,8 @@
       lcars-error: &t1_error "#DD3355"
       lcars-unavailable: &t1_unavailable "#8C7583"
       lcars-off: &t1_off "#2B1B27"
+      # Motion: "1" is on, "0" is off, "2" is half the speed
+      lcars-motion: "1"
       # ---- end of your colours, everything below follows them ----
       primary-color: *t1_active
       accent-color: *t1_block
@@ -708,6 +832,99 @@
       --ha-card-border-radius: var(--lcars-start) var(--lcars-end) var(--lcars-end) var(--lcars-start);
       --ha-section-border-radius: var(--ha-card-border-radius);
     }
+  uix-sidebar: |
+    @media (prefers-reduced-motion: no-preference) {
+      ha-list-item-button {
+        animation: lcars-appear calc(.35s * var(--lcars-motion, 1)) ease-out backwards;
+      }
+      ha-list-item-button:nth-child(n + 3) { animation-delay: calc(.1s * var(--lcars-motion, 1)); }
+      ha-list-item-button:nth-child(n + 5) { animation-delay: calc(.2s * var(--lcars-motion, 1)); }
+      ha-list-item-button:nth-child(n + 7) { animation-delay: calc(.3s * var(--lcars-motion, 1)); }
+      .after-spacer ha-list-item-button { animation-delay: calc(.4s * var(--lcars-motion, 1)); }
+    }
+    @keyframes lcars-appear {
+      from { opacity: 0; transform: translateX(calc(-24px * var(--scale-direction, 1))); }
+    }
+    :host {
+      background: var(--lcars-background);
+      --sidebar-text-color: var(--lcars-on-color);
+      --sidebar-icon-color: var(--lcars-on-color);
+      --sidebar-selected-icon-color: var(--lcars-on-color);
+      --sidebar-menu-button-text-color: var(--lcars-on-color);
+      --sidebar-menu-button-background-color: transparent;
+      --ha-sidebar-expanded-item-width: 100%;
+      --divider-color: transparent;
+    }
+    .menu {
+      position: relative;
+      z-index: 0;
+      overflow: visible !important;
+      padding-bottom: 14px !important;
+      width: 100% !important;
+      text-transform: uppercase;
+    }
+    .menu::before, .menu::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset-inline: 0;
+      transform: scaleX(var(--scale-direction, 1));
+      pointer-events: none;
+    }
+    .menu::before {
+      top: 0;
+      bottom: 14px;
+      border-radius: 24px 0 0 24px;
+      background: var(--lcars-frame);
+    }
+    .menu::after {
+      bottom: 0;
+      height: 8px;
+      background: var(--lcars-deep);
+    }
+    .panels-list {
+      margin-top: 8px;
+    }
+    .fade-top, .fade-bottom {
+      display: none;
+    }
+    ha-list-nav {
+      margin-block: 0 !important;
+    }
+    ha-list-item-button {
+      width: 100% !important;
+      margin: 0 0 6px !important;
+      border-radius: 0 !important;
+      border-start-start-radius: 22px !important;
+      border-end-start-radius: 22px !important;
+      --ha-row-item-min-height: 44px !important;
+      background: var(--lcars-block);
+    }
+    ha-list-item-button:nth-child(4n + 2) { background: var(--lcars-muted); }
+    ha-list-item-button:nth-child(4n + 3) { background: var(--lcars-aux); }
+    ha-list-item-button:nth-child(4n) { background: var(--lcars-accent); }
+    .after-spacer ha-list-item-button { background: var(--lcars-text); }
+    ha-list-item-button.selected {
+      background: var(--lcars-current) !important;
+      --ha-row-item-min-height: 64px !important;
+    }
+    ha-list-item-button.selected::before { opacity: 0 !important; }
+    ha-list-item-button::part(headline) {
+      text-transform: uppercase;
+      text-align: end;
+      letter-spacing: calc(.02em + .02em * var(--scale-direction, 1));
+    }
+    ha-list-item-button .item-text {
+      font-size: 17px !important;
+      padding-inline-end: 12px;
+    }
+    :host::after {
+      content: "";
+      flex: none;
+      height: 34px;
+      background: var(--lcars-deep);
+      border-end-start-radius: 32px;
+    }
   uix-dialog: |
     :host {
       font-family: var(--lcars-font);
@@ -735,6 +952,14 @@
       :host(.type-tile) ha-card[style*="--tile-color: rgb"] {
         --tile-color: var(--lcars-active) !important;
       }
+      :host(.type-tile) ha-card.active[style*="-triggered-color"],
+      :host(.type-tile) ha-card.active[style*="-siren-on-color"],
+      :host(.type-tile) ha-card.active[style*="-smoke-on-color"],
+      :host(.type-tile) ha-card.active[style*="-gas-on-color"],
+      :host(.type-tile) ha-card.active[style*="-carbon_monoxide-on-color"],
+      :host(.type-tile) ha-card.active[style*="-moisture-on-color"] {
+        --lcars-alert: lcars-alert;
+      }
       :host(.type-tile) ha-card.active ha-tile-icon,
       :host(.type-tile) ha-card ha-tile-icon {
         --tile-icon-color: var(--lcars-tile-icon, var(--tile-color)) !important;
@@ -761,6 +986,24 @@
     ha-tile-container $: |
       .content {
         background: var(--lcars-tile-body-color);
+        isolation: isolate;
+      }
+      .content::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        opacity: 0;
+        pointer-events: none;
+        background: var(--lcars-text);
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .content::after {
+          animation: var(--lcars-alert, none) calc(1.6s * var(--lcars-motion, 1)) ease-in-out infinite;
+        }
+      }
+      @keyframes lcars-alert {
+        50% { opacity: .75; }
       }
       .content:not(.vertical) {
         padding-inline-start: 10px;
@@ -836,6 +1079,38 @@
         var(--lcars-frame) calc(46% + 4px) 52%, var(--lcars-background) 52% calc(52% + 4px),
         var(--lcars-block) calc(52% + 4px) 80%, var(--lcars-background) 80% calc(80% + 4px),
         var(--lcars-deep) calc(80% + 4px));
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .toolbar::before, .toolbar::after {
+        content: "";
+        position: absolute;
+        inset-inline: 0;
+        bottom: -18px;
+        height: 8px;
+        margin: 0;
+        opacity: 0;
+        pointer-events: none;
+        transform: scaleX(var(--scale-direction, 1));
+        animation: lcars-dim calc(7s * var(--lcars-motion, 1)) linear infinite;
+      }
+      .toolbar::before {
+        background: linear-gradient(90deg, transparent calc(46% + 4px), var(--lcars-background) calc(46% + 4px) 52%, transparent 52%);
+      }
+      .toolbar::after {
+        background: linear-gradient(90deg, transparent calc(52% + 4px), var(--lcars-background) calc(52% + 4px) 80%, transparent 80%);
+        animation-duration: calc(11s * var(--lcars-motion, 1));
+      }
+      .header::after {
+        animation: lcars-grow calc(.7s * var(--lcars-motion, 1)) ease-out;
+      }
+    }
+    @keyframes lcars-dim {
+      0%, 50%, 100% { opacity: 0; }
+      60%, 85% { opacity: .55; }
+    }
+    @keyframes lcars-grow {
+      from { clip-path: inset(0 100% 0 0); }
+      to { clip-path: inset(0); }
     }
     @media (max-width: 870px) {
       .header::before {
@@ -931,6 +1206,38 @@
         var(--lcars-block) calc(52% + 4px) 80%, var(--lcars-background) 80% calc(80% + 4px),
         var(--lcars-deep) calc(80% + 4px));
     }
+    @media (prefers-reduced-motion: no-preference) {
+      .row::before, .row::after {
+        content: "";
+        position: absolute;
+        inset-inline: 0;
+        bottom: -18px;
+        height: 8px;
+        margin: 0;
+        opacity: 0;
+        pointer-events: none;
+        transform: scaleX(var(--scale-direction, 1));
+        animation: lcars-dim calc(7s * var(--lcars-motion, 1)) linear infinite;
+      }
+      .row::before {
+        background: linear-gradient(90deg, transparent calc(46% + 4px), var(--lcars-background) calc(46% + 4px) 52%, transparent 52%);
+      }
+      .row::after {
+        background: linear-gradient(90deg, transparent calc(52% + 4px), var(--lcars-background) calc(52% + 4px) 80%, transparent 80%);
+        animation-duration: calc(11s * var(--lcars-motion, 1));
+      }
+      .top-app-bar::after {
+        animation: lcars-grow calc(.7s * var(--lcars-motion, 1)) ease-out;
+      }
+    }
+    @keyframes lcars-dim {
+      0%, 50%, 100% { opacity: 0; }
+      60%, 85% { opacity: .55; }
+    }
+    @keyframes lcars-grow {
+      from { clip-path: inset(0 100% 0 0); }
+      to { clip-path: inset(0); }
+    }
     @media (max-width: 870px) {
       .top-app-bar::before {
         inset-inline-start: 0;
@@ -945,87 +1252,6 @@
         font-size: 24px;
         padding-inline-start: 6px;
       }
-    }
-  uix-sidebar: |
-    :host {
-      background: var(--lcars-background);
-      --sidebar-text-color: var(--lcars-on-color);
-      --sidebar-icon-color: var(--lcars-on-color);
-      --sidebar-selected-icon-color: var(--lcars-on-color);
-      --sidebar-menu-button-text-color: var(--lcars-on-color);
-      --sidebar-menu-button-background-color: transparent;
-      --ha-sidebar-expanded-item-width: 100%;
-      --divider-color: transparent;
-    }
-    .menu {
-      position: relative;
-      z-index: 0;
-      overflow: visible !important;
-      padding-bottom: 14px !important;
-      width: 100% !important;
-      text-transform: uppercase;
-    }
-    .menu::before, .menu::after {
-      content: "";
-      position: absolute;
-      z-index: -1;
-      inset-inline: 0;
-      transform: scaleX(var(--scale-direction, 1));
-      pointer-events: none;
-    }
-    .menu::before {
-      top: 0;
-      bottom: 14px;
-      border-radius: 24px 0 0 24px;
-      background: var(--lcars-frame);
-    }
-    .menu::after {
-      bottom: 0;
-      height: 8px;
-      background: var(--lcars-deep);
-    }
-    .panels-list {
-      margin-top: 8px;
-    }
-    .fade-top, .fade-bottom {
-      display: none;
-    }
-    ha-list-nav {
-      margin-block: 0 !important;
-    }
-    ha-list-item-button {
-      width: 100% !important;
-      margin: 0 0 6px !important;
-      border-radius: 0 !important;
-      border-start-start-radius: 22px !important;
-      border-end-start-radius: 22px !important;
-      --ha-row-item-min-height: 44px !important;
-      background: var(--lcars-block);
-    }
-    ha-list-item-button:nth-child(4n + 2) { background: var(--lcars-muted); }
-    ha-list-item-button:nth-child(4n + 3) { background: var(--lcars-aux); }
-    ha-list-item-button:nth-child(4n) { background: var(--lcars-accent); }
-    .after-spacer ha-list-item-button { background: var(--lcars-text); }
-    ha-list-item-button.selected {
-      background: var(--lcars-current) !important;
-      --ha-row-item-min-height: 64px !important;
-    }
-    ha-list-item-button.selected::before { opacity: 0 !important; }
-    ha-list-item-button::part(headline) {
-      text-transform: uppercase;
-      text-align: end;
-      letter-spacing: calc(.02em + .02em * var(--scale-direction, 1));
-    }
-    ha-list-item-button .item-text {
-      font-size: 17px !important;
-      padding-inline-end: 12px;
-    }
-    :host::after {
-      content: "";
-      flex: none;
-      height: 34px;
-      background: var(--lcars-deep);
-      border-end-start-radius: 32px;
     }
 
   # LCARS is a dark design, so only a dark mode is defined
@@ -1048,6 +1274,8 @@
       lcars-error: &t2_error "#FF2200"
       lcars-unavailable: &t2_unavailable "#7F7F99"
       lcars-off: &t2_off "#161616"
+      # Motion: "1" is on, "0" is off, "2" is half the speed
+      lcars-motion: "1"
       # ---- end of your colours, everything below follows them ----
       primary-color: *t2_active
       accent-color: *t2_block

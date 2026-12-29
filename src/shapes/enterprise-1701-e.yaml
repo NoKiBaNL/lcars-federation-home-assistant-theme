@@ -106,6 +106,47 @@ header: |
         var(--lcars-deep) calc(56% + 4px) 88%, var(--lcars-background) 88% calc(88% + 4px),
         var(--lcars-aux) calc(88% + 4px) calc(100% - 8px), transparent calc(100% - 8px)) left bottom / 100% 8px no-repeat;
   }
+  /* Motion: ROW::before and ROW::after lie on top of a few blocks of the bars and dim them
+     from time to time. Only opacity and clip-path move, so the page is not laid out again.
+     The media query keeps everything still for people who ask their device for less motion.
+     Times are multiplied by --lcars-motion, and a time of 0 switches an animation off. */
+  @media (prefers-reduced-motion: no-preference) {
+    ROW::before, ROW::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      bottom: -24px;
+      height: 22px;
+      margin: 0;
+      opacity: 0;
+      pointer-events: none;
+      transform: scaleX(var(--scale-direction, 1));
+      animation: lcars-dim calc(7s * var(--lcars-motion, 1)) linear infinite;
+    }
+    ROW::before {
+      background:
+        linear-gradient(90deg, transparent calc(34% + 4px), var(--lcars-background) calc(34% + 4px) 40%, transparent 40%) left top / 100% 10px no-repeat,
+        linear-gradient(90deg, transparent calc(20% + 4px), var(--lcars-background) calc(20% + 4px) 52%, transparent 52%) left bottom / 100% 8px no-repeat;
+    }
+    ROW::after {
+      background:
+        linear-gradient(90deg, transparent calc(78% + 4px), var(--lcars-background) calc(78% + 4px) 90%, transparent 90%) left top / 100% 10px no-repeat,
+        linear-gradient(90deg, transparent calc(52% + 4px), var(--lcars-background) calc(52% + 4px) 56%, transparent 56%) left bottom / 100% 8px no-repeat;
+      animation-duration: calc(11s * var(--lcars-motion, 1));
+    }
+    /* The bars grow from the menu when a page opens */
+    BAR::after {
+      animation: lcars-grow calc(.7s * var(--lcars-motion, 1)) ease-out;
+    }
+  }
+  @keyframes lcars-dim {
+    0%, 50%, 100% { opacity: 0; }
+    60%, 85% { opacity: .55; }
+  }
+  @keyframes lcars-grow {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0); }
+  }
   /* Wide screens, with the menu next to the page: the inner curves where the menu meets
      the bars, one above the bars and one below. Each radial gradient leaves out a quarter
      of a circle. The step from 17.5px to 18px keeps the edge smooth. */
@@ -132,6 +173,13 @@ header: |
     }
     BAR::after {
       height: 10px;
+    }
+    /* Only the upper bar is visible here, and it starts after the elbow */
+    ROW::before, ROW::after {
+      inset-inline-start: 78px;
+      bottom: -14px;
+      height: 10px;
+      background-size: 100% 10px, 0 0;
     }
     /* Upright part (58px), foot (10px) and the inner curve between them */
     BAR::before {
