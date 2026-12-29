@@ -1,10 +1,25 @@
-# Shared base for both themes.
+# Shared base for all themes in this project.
 #
-# No colour values here. Write {role} to use a colour role from the files in
-# src/colors. In CSS, use the matching variable, for example var(--lcars-frame).
+# How to read this file
+#   base    theme variables without colours: font, sizes and what is switched off
+#   colors  theme variables that get a colour role
+#   uix     styles that all shapes share, only used when UIX is installed
+#
+# Rules
+#   - No colour values here. In colors, write "{role}" with a role from the files
+#     in src/colors. A value is one role or plain text, not a mix of both.
+#   - In styles, use the matching variable, for example var(--lcars-frame).
+#   - Put comments in styles on lines of their own. The build script removes them.
+#
+# The variables that Home Assistant knows can change between versions. Its source
+# is in src/resources/theme of https://github.com/home-assistant/frontend.
+#
+# After a change, run: python scripts/build.py
 
 # Variables that do not depend on the colours
 base:
+  # Antonio is loaded by UIX. The other fonts are for use without UIX and for letters that
+  # Antonio does not have.
   lcars-font: "'Antonio', 'Roboto Condensed', 'Arial Narrow', 'Helvetica Neue Condensed', sans-serif"
   header-height: 72px
   ha-font-family-body: var(--lcars-font)
@@ -14,6 +29,7 @@ base:
   ha-font-weight-heading: "500"
   ha-font-weight-bold: "500"
   ha-font-size-scale: "1.14"   # Condensed letters need a little more size
+  # LCARS has flat blocks, so borders, shadows and blur are switched off
   ha-card-border-width: 0px
   ha-card-box-shadow: none
   ha-card-backdrop-filter: none
@@ -113,6 +129,8 @@ colors:
   app-header-background-color: "{background}"
   app-header-text-color: "{active}"
   app-header-selection-bar-color: "{current}"
+  # Without UIX this line is the only bar in the header. The shape files draw their bars
+  # in its place.
   app-header-border-bottom: 8px solid var(--lcars-frame)
   app-header-edit-background-color: "{background}"
   app-header-edit-text-color: "{warning}"
@@ -228,6 +246,16 @@ colors:
 
 # Optional layer. Only used when UI eXtension (UIX) is installed.
 # The shape files add the frame, the menu and the cards.
+#
+# Every part of Home Assistant has its own shadow DOM, which normal styles cannot
+# enter. The name of each key tells UIX where to put the styles:
+#   uix-drawer            around the menu and the page
+#   uix-sidebar           menu
+#   uix-root              dashboard with its header
+#   uix-top-app-bar-fixed header of the other panels
+#   uix-dialog, uix-badge, uix-card
+# :host is the part itself. A key that ends in -yaml can go deeper: ".:" is the
+# part itself, and "name $:" is the shadow DOM of an element in it.
 uix:
   uix-drawer: |
     :host {
@@ -245,27 +273,40 @@ uix:
       --ha-badge-size: 36px;
     }
   # Tiles are a coloured block with a cap for the icon. The shape files set the
-  # look with the lcars-tile-* variables. Without lcars-tile-cap or
-  # lcars-tile-icon, that part follows the state colour.
+  # look with these variables. Without lcars-tile-cap or lcars-tile-icon, that
+  # part follows the state colour.
+  #   lcars-tile-cap         cap when the item is off
+  #   lcars-tile-cap-active  cap when the item is on
+  #   lcars-tile-icon        icon when the item is off
+  #   lcars-tile-edge        line between the cap and the block
+  #   lcars-tile-edge-width  width of that line
+  #   lcars-feature          controls under the tile, such as a slider
   uix-card-yaml: |
     .: |
+      /* Item is off: dark block with a cap */
       :host(.type-tile) ha-card {
         overflow: hidden;
         --lcars-tile-cap-color: var(--lcars-tile-cap, var(--tile-color));
         --lcars-tile-body-color: var(--lcars-off);
       }
+      /* Item is on: the block gets the state colour and dark text */
       :host(.type-tile) ha-card.active {
         --lcars-tile-cap-color: var(--lcars-tile-cap-active);
         --lcars-tile-body-color: var(--tile-color);
         --ha-tile-info-primary-color: var(--lcars-on-color);
         --ha-tile-info-secondary-color: var(--lcars-on-color);
       }
+      /* A light that is on gets its real colour from Home Assistant, as a value in the
+         style attribute. That colour can be anything, so the text could become unreadable.
+         These rules put the theme colour back. There are two notations, with and without a
+         space. */
       :host(.type-tile) ha-card[style*="--tile-color:#"],
       :host(.type-tile) ha-card[style*="--tile-color: #"],
       :host(.type-tile) ha-card[style*="--tile-color:rgb"],
       :host(.type-tile) ha-card[style*="--tile-color: rgb"] {
         --tile-color: var(--lcars-active) !important;
       }
+      /* No round background behind the icon, because the cap takes its place */
       :host(.type-tile) ha-card.active ha-tile-icon,
       :host(.type-tile) ha-card ha-tile-icon {
         --tile-icon-color: var(--lcars-tile-icon, var(--tile-color)) !important;
@@ -281,6 +322,7 @@ uix:
         text-transform: uppercase;
         letter-spacing: calc(.015em + .015em * var(--scale-direction, 1)) !important;
       }
+      /* Heading cards: a line fills the space after the title */
       :host(.type-heading) .container::after {
         content: "";
         flex: 1 1 20px;
@@ -297,6 +339,7 @@ uix:
         padding-inline-start: 10px;
         gap: 16px !important;
       }
+      /* The cap behind the icon. Not on vertical tiles, which have the icon on top. */
       .content:not(.vertical)::before {
         content: "";
         position: absolute;

@@ -326,6 +326,8 @@ themes/               the result, do not edit by hand
 tests/                tests for the script and the colours
 ```
 
+Each source file starts with an explanation of how it works and what to keep in mind. Comments in the styles are for developers: the build script leaves them out of the theme file.
+
 Before you open a pull request, run:
 
 ```shell

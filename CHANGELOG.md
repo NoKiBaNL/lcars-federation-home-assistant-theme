@@ -7,6 +7,7 @@
 - The menu, bars, elbows and cards are mirrored in languages that are read from right to left, such as Arabic and Hebrew
 - The font has the letters of more languages, such as Polish, Czech, Turkish, Hungarian and Romanian
 - Removed styles that had no effect
+- Every source file now explains how it works, for developers
 
 ## 1.0.2
 

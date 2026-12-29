@@ -1,22 +1,48 @@
-# Shape of Enterprise 1701-E: thick segmented bars, elbows, an inner frame line,
-# rounded end caps and small number codes. No colour values here.
+# Shape of Enterprise 1701-E: thick segmented bars, elbows, rounded end caps and
+# small number codes.
+#
+# How to read this file
+#   variables  theme variables that work with and without UIX
+#   header     styles for the header, used for two different headers (see below)
+#   root       optional, styles for the dashboard only
+#   uix        styles for the other parts of Home Assistant, added to src/template.yaml
+#
+# Rules
+#   - Use colour roles such as var(--lcars-frame), never colour values.
+#   - Work in every reading direction: use inset-inline, margin-inline and
+#     padding-inline instead of left and right. Mirror drawn parts with
+#     transform: scaleX(var(--scale-direction, 1)). Home Assistant sets
+#     --scale-direction to -1 for languages that are read from right to left.
+#   - Put comments in styles on lines of their own. The build script removes them.
+#   - !important is only for values that Home Assistant would override.
+#
+# After a change, run: python scripts/build.py
 name: enterprise-1701-e
 
 variables:
+  # Rounding of cards. Without UIX these values are used in every reading direction, with
+  # UIX the uix-drawer part below replaces them.
   ha-card-border-radius: 22px 6px 6px 22px
   ha-section-border-radius: 22px 6px 6px 22px
   ha-dialog-border-radius: 28px
   ha-tile-icon-border-radius: 50%
+  # Ends of the line behind heading cards
   lcars-line-radius: 0px
+  # Tiles, see uix-card-yaml in src/template.yaml. There is no lcars-tile-cap here, so the
+  # cap has the state colour while the item is off.
   lcars-tile-cap-active: var(--lcars-warning)
   lcars-tile-icon: var(--lcars-on-color)
   lcars-tile-edge: var(--lcars-background)
   lcars-tile-edge-width: 4px
   lcars-feature: var(--lcars-deep)
 
-# Applied to the dashboard header and to the header of the other panels.
-# BAR, ROW and TITLE become the selectors for each of them.
+# Home Assistant has one header for dashboards and one for the other panels, with
+# other class names. Write the styles once with BAR (whole header), ROW (the row
+# with the title and the buttons) and TITLE. HEADERS in scripts/build.py holds the
+# selectors that replace these words.
 header: |
+  /* The transparent border keeps space free under the row. BAR::after draws the bars
+     there. */
   ROW {
     border-bottom: 24px solid transparent !important;
     position: relative;
@@ -28,6 +54,8 @@ header: |
     line-height: 48px !important;
     letter-spacing: calc(.01em + .01em * var(--scale-direction, 1));
   }
+  /* The views of a dashboard are pills. The pill is lower than the header, so the line
+     under the tabs of Home Assistant is hidden. */
   BAR ha-tab-group {
     --header-height: 46px;
     --ha-tab-indicator-color: transparent !important;
@@ -50,6 +78,10 @@ header: |
   BAR ha-tab-group-tab[active], BAR ha-tab-group-tab[aria-selected="true"] {
     background: var(--lcars-current);
   }
+  /* The two segmented bars. A gradient in which each colour stops where the next one
+     starts gives hard blocks. The dark parts of 4px are the gaps between the blocks.
+     Percentages follow the screen width, the gaps do not. Layers from top to bottom: end
+     cap and blocks of the upper bar (10px), end cap and blocks of the lower bar (8px). */
   BAR::after {
     content: "";
     position: absolute;
@@ -74,6 +106,9 @@ header: |
         var(--lcars-deep) calc(56% + 4px) 88%, var(--lcars-background) 88% calc(88% + 4px),
         var(--lcars-aux) calc(88% + 4px) calc(100% - 8px), transparent calc(100% - 8px)) left bottom / 100% 8px no-repeat;
   }
+  /* Wide screens, with the menu next to the page: the inner curves where the menu meets
+     the bars, one above the bars and one below. Each radial gradient leaves out a quarter
+     of a circle. The step from 17.5px to 18px keeps the edge smooth. */
   @media (min-width: 871px) {
     BAR::before {
       content: "";
@@ -89,6 +124,8 @@ header: |
         radial-gradient(circle at 100% 100%, transparent 17.5px, var(--lcars-frame) 18px) left bottom / 18px 18px no-repeat;
     }
   }
+  /* Phones and small tablets, where Home Assistant hides the menu: the header gets an
+     elbow of its own behind the menu button, and thinner bars. */
   @media (max-width: 870px) {
     ROW {
       border-bottom-width: 14px !important;
@@ -96,6 +133,7 @@ header: |
     BAR::after {
       height: 10px;
     }
+    /* Upright part (58px), foot (10px) and the inner curve between them */
     BAR::before {
       content: "";
       position: absolute;
@@ -115,6 +153,7 @@ header: |
       color: var(--lcars-on-color);
       --sidebar-icon-color: var(--lcars-on-color);
     }
+    /* The bars start after the elbow of 74px and a gap of 4px */
     BAR::after {
       inset-inline-start: 78px;
     }
@@ -134,6 +173,7 @@ uix:
       --ha-section-border-radius: var(--ha-card-border-radius);
     }
   uix-sidebar: |
+    /* Every menu item is a coloured block, so all text and icons use the dark colour */
     :host {
       background: var(--lcars-background);
       --sidebar-text-color: var(--lcars-on-color);
@@ -144,6 +184,8 @@ uix:
       --ha-sidebar-expanded-item-width: 100%;
       --divider-color: transparent;
     }
+    /* The part with the title. Its two layers form the upper elbow (::before) and the
+       start of the elbow under it (::after), with the bars of the header in between. */
     .menu {
       position: relative;
       z-index: 0;
@@ -177,6 +219,7 @@ uix:
     .wrapper {
       background: var(--lcars-deep);
     }
+    /* Home Assistant fades the ends of a long menu, which would dim the blocks */
     .fade-top, .fade-bottom {
       display: none;
     }
@@ -192,10 +235,12 @@ uix:
       --ha-row-item-min-height: 46px !important;
       background: var(--lcars-block);
     }
+    /* The colours of the blocks repeat, so new menu items get a colour as well */
     ha-list-item-button:nth-child(4n + 2) { background: var(--lcars-deep); }
     ha-list-item-button:nth-child(4n + 3) { background: var(--lcars-aux); }
     .after-spacer ha-list-item-button { background: var(--lcars-muted); }
     ha-list-item-button.selected { background: var(--lcars-current) !important; }
+    /* Hide the selection layer of Home Assistant, the block has its own colour */
     ha-list-item-button.selected::before { opacity: 0 !important; }
     ha-list-item-button::part(headline) {
       text-transform: uppercase;
@@ -206,6 +251,8 @@ uix:
       font-size: 17px !important;
       padding-inline-end: 12px;
     }
+    /* Number codes, for decoration only. The empty text after the slash keeps them silent
+       in screen readers. Browsers that do not know the slash use the first line. */
     :host([expanded]) .before-spacer ha-list-item-button::after {
       content: "34587";
       content: "34587" / "";

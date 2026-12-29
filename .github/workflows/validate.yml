@@ -1,3 +1,8 @@
+# Checks every change: the style of the files, the tests, the rules of the
+# Marketplace, and whether the theme file was built from the current sources.
+#
+# Actions are pinned to a commit, so nobody can change them unnoticed. To update
+# one, replace both the commit and the version behind it.
 name: Validate
 
 on:

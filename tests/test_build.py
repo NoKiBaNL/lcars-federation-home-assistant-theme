@@ -153,6 +153,11 @@ class BuildTest(unittest.TestCase):
         self.edit("src/shapes/enterprise-1701-e.yaml", "name: enterprise-1701-e", "name: other")
         self.assert_error("'name' must be 'enterprise-1701-e'")
 
+    def test_comments_are_left_out(self) -> None:
+        css = "a {\n  /* one\n     two */\n  content: \"/* text */\";\n}\n"
+        self.assertEqual(build.remove_comments(css), 'a {\n  content: "/* text */";\n}\n')
+        self.assertNotIn("/*", build.build(self.root))
+
     def test_missing_parts(self) -> None:
         shape = "src/shapes/enterprise-1701-e.yaml"
         cases = (

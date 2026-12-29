@@ -1,5 +1,12 @@
-# Enterprise 1701-D: colour file
-# Change a value here, then run: python scripts/build.py
+# Colours of Enterprise 1701-D
+#
+#   theme   the name in Home Assistant, must be unique
+#   shape   a file in src/shapes, without .yaml
+#   colors  all 16 roles are required, each as "#RRGGBB" with quotes. Without
+#           quotes, YAML reads the # as the start of a comment.
+#
+# To make a theme of your own, copy this file, change the name and the colours and
+# run: python scripts/build.py
 theme: Enterprise 1701-D
 shape: enterprise-1701-d
 colors:
@@ -18,4 +25,5 @@ colors:
   warning: "#FFCC33"      # Warnings, open doors
   error: "#FF2200"        # Errors and alarms
   unavailable: "#7F7F99"  # Unavailable or disabled items
+  # Keep the quotes around "off", because YAML reads off without quotes as false
   "off": "#161616"        # Surface of cards and switched-off items

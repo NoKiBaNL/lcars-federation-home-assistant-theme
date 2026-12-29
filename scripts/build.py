@@ -5,6 +5,15 @@ Usage:
     python scripts/build.py           write the theme file
     python scripts/build.py --check   fail if the theme file is out of date
 
+How it works:
+    1. load_template, load_colors and load_shape read the files in src/ and check
+       them, so that a mistake gives a message with the name of the file.
+    2. render_theme writes the text of one theme for each file in src/colors.
+    3. main writes the result, or compares it with the existing file.
+
+The result is written as text and not with yaml.dump, because that would lose the
+comments and the readable anchor names, which people need to change the colours.
+
 The script reads local files only and makes no network connection.
 """
 
@@ -36,12 +45,18 @@ FONT_RANGES = {
     ),
 }
 
+# Always use these patterns with fullmatch, so that the whole text has to be valid
 HEX = re.compile(r"#[0-9A-Fa-f]{6}")
-ROLE = re.compile(r"\{([a-z-]+)\}")
-SAFE_NAME = re.compile(r"[a-z0-9-]+")
+ROLE = re.compile(r"\{([a-z-]+)\}")  # {role} in src/template.yaml
+SAFE_NAME = re.compile(r"[a-z0-9-]+")  # No dots or slashes, it becomes a file name
 THEME_NAME = re.compile(r"[\w .+-]+")
-CSS_SKIP = re.compile(r"""/\*[^*]*\*+(?:[^/*][^*]*\*+)*/|"[^"\n]*"|'[^'\n]*'""")  # Comments, texts
+# Comments and texts in styles. Brackets in them do not count.
+CSS_SKIP = re.compile(r"""/\*[^*]*\*+(?:[^/*][^*]*\*+)*/|"[^"\n]*"|'[^'\n]*'""")
+# A comment on lines of its own
+CSS_COMMENT = re.compile(r"^[ \t]*/\*[^*]*\*+(?:[^/*][^*]*\*+)*/[ \t]*\n", re.MULTILINE)
 CSS_PAIRS = {"}": "{", ")": "(", "]": "["}
+# The colour roles, in the order in which they appear in the theme file. To add one,
+# add it here and in every file in src/colors.
 ROLES = (
     "background", "on-color", "text", "frame", "block", "aux", "deep", "active",
     "current", "muted", "accent", "success", "warning", "error", "unavailable", "off",
@@ -176,15 +191,21 @@ def anchor(prefix: str, role: str) -> str:
 def render_variables(template: dict, shape: dict) -> list[str]:
     """Write the theme variables that hold no colours."""
     lines = []
+    # json.dumps adds quotes and escapes, and its result is valid YAML as well
     for title, values in (("Shared base", template["base"]), ("Shape", shape["variables"])):
         lines.append(f"  # {title}")
         lines += [f"  {key}: {json.dumps(str(value))}" for key, value in values.items()]
     return lines
 
 
+def remove_comments(css: str) -> str:
+    """Leave out comments, which are for developers and would make the theme larger."""
+    return CSS_COMMENT.sub("", css)
+
+
 def render_header(shape: dict, selectors: dict[str, str]) -> str:
     """Return the header styles of a shape for one of the Home Assistant headers."""
-    css = shape["header"]
+    css = remove_comments(shape["header"])
     for word, selector in selectors.items():
         css = re.sub(rf"\b{word}\b", selector, css)
     return css
@@ -212,6 +233,7 @@ def render_styles(template: dict, shape: dict, theme: str, font: str) -> list[st
     lines = ["", "  # Optional layer: only used when UI eXtension (UIX) is installed"]
     lines.append(f"  uix-theme: {json.dumps(theme)}")
     lines += block("uix-fonts", font)
+    # A copy, because the next theme uses the same template
     styles = dict(template["uix"])
     for key, selectors in HEADERS.items():
         styles[key] = render_header(shape, selectors)
@@ -219,7 +241,7 @@ def render_styles(template: dict, shape: dict, theme: str, font: str) -> list[st
     for key, value in shape["uix"].items():
         styles[key] = styles.get(key, "") + value
     for key, value in styles.items():
-        lines += block(key, value)
+        lines += block(key, remove_comments(value))
     return lines
 
 
@@ -235,7 +257,11 @@ def render_color(key: str, value: str, prefix: str) -> str:
 
 
 def render_colors(template: dict, colors: dict, prefix: str) -> list[str]:
-    """Write the dark mode with the colours."""
+    """Write the dark mode with the colours.
+
+    Each colour is written once with a YAML anchor (&t1_frame). The variables below
+    it refer to that anchor (*t1_frame), so one change by hand works everywhere.
+    """
     return [
         "",
         "  # LCARS is a dark design, so only a dark mode is defined",
@@ -268,7 +294,7 @@ def build(root: Path = ROOT) -> str:
         check_no_colors(path)
     template = load_template(source / "template.yaml")
     font = render_fonts(root / FONTS)
-    color_files = sorted((source / "colors").glob("*.yaml"), reverse=True)
+    color_files = sorted((source / "colors").glob("*.yaml"), reverse=True)  # 1701-E first
     if not color_files:
         raise BuildError("no colour files found in src/colors")
 
@@ -280,6 +306,7 @@ def build(root: Path = ROOT) -> str:
         "# This file is generated from src/ by scripts/build.py.",
         "# To change colours by hand, look for YOUR COLOURS and see the README.",
     ]
+    # The prefix t1, t2 and so on keeps the anchors of the themes apart
     names: set[str] = set()
     for index, path in enumerate(color_files):
         data = load_colors(path)

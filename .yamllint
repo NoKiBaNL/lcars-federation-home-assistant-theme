@@ -1,3 +1,4 @@
+# Style rules for the YAML files. The built theme file is not checked.
 extends: default
 ignore: |
   themes/
