@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.1
+
+- Phones: the first tab no longer lies on the coloured corner, and the corner grows with a camera cut-out in landscape
+- Tiles: space between the coloured block and the controls
+- Pages with tabs, such as Settings > Tools: the tabs no longer run into the bars or the corner, and the back arrow is visible
+- Media browser: space between the rows
+- Text stands in the middle of buttons and is no longer cut off (not in Safari, which ignores this setting)
+- 1701-E: the icon of a vertical tile that is off is visible
+
 ## 1.1.0
 
 - Motion, as on the consoles in the series: blocks in the bars dim and light up, the bars and the menu build up when a page opens, and tiles pulse during an alarm, smoke, gas or a water leak. Needs UIX. You can switch it off, see the README

@@ -41,10 +41,19 @@ variables:
 # with the title and the buttons) and TITLE. HEADERS in scripts/build.py holds the
 # selectors that replace these words.
 header: |
+  /* --lcars-bars is the space for the bars under the header. --lcars-corner is the width
+     of the coloured corner on phones. It grows with the part of the screen that a camera
+     or a rounded edge takes (safe area), on the side where the text starts. */
+  BAR {
+    --lcars-bars: 24px;
+    --lcars-corner: calc(58px
+      + var(--safe-area-inset-left, 0px) * (1 + var(--scale-direction, 1)) / 2
+      + var(--safe-area-inset-right, 0px) * (1 - var(--scale-direction, 1)) / 2);
+  }
   /* The transparent border keeps space free under the row. BAR::after draws the bars
      there. */
   ROW {
-    border-bottom: 24px solid transparent !important;
+    border-bottom: var(--lcars-bars) solid transparent !important;
     position: relative;
     z-index: 1;
   }
@@ -106,6 +115,21 @@ header: |
         var(--lcars-deep) calc(56% + 4px) 88%, var(--lcars-background) 88% calc(88% + 4px),
         var(--lcars-aux) calc(88% + 4px) calc(100% - 8px), transparent calc(100% - 8px)) left bottom / 100% 8px no-repeat;
   }
+  /* Pages with tabs, such as Settings > Tools: the bars belong under the tabs, not under
+     the title, so the free space moves from the row to the tabs. */
+  BAR.has-sub-row ROW {
+    position: static;
+    height: calc(var(--header-height) - var(--lcars-bars));
+    border-bottom-width: 0 !important;
+  }
+  BAR.has-sub-row .sub-row {
+    margin-bottom: var(--lcars-bars);
+    border-bottom: 0;
+  }
+  BAR.has-sub-row ROW::before, BAR.has-sub-row ROW::after {
+    bottom: 0;
+    z-index: 1;
+  }
   /* Motion: ROW::before and ROW::after lie on top of a few blocks of the bars and dim them
      from time to time. Only opacity and clip-path move, so the page is not laid out again.
      The media query keeps everything still for people who ask their device for less motion.
@@ -115,7 +139,7 @@ header: |
       content: "";
       position: absolute;
       inset-inline: 0;
-      bottom: -24px;
+      bottom: calc(-1 * var(--lcars-bars));
       height: 22px;
       margin: 0;
       opacity: 0;
@@ -168,20 +192,19 @@ header: |
   /* Phones and small tablets, where Home Assistant hides the menu: the header gets an
      elbow of its own behind the menu button, and thinner bars. */
   @media (max-width: 870px) {
-    ROW {
-      border-bottom-width: 14px !important;
+    BAR {
+      --lcars-bars: 14px;
     }
     BAR::after {
       height: 10px;
     }
     /* Only the upper bar is visible here, and it starts after the elbow */
     ROW::before, ROW::after {
-      inset-inline-start: 78px;
-      bottom: -14px;
+      inset-inline-start: calc(var(--lcars-corner) + 20px);
       height: 10px;
       background-size: 100% 10px, 0 0;
     }
-    /* Upright part (58px), foot (10px) and the inner curve between them */
+    /* Upright part, foot (10px) and the inner curve between them */
     BAR::before {
       content: "";
       position: absolute;
@@ -189,24 +212,33 @@ header: |
       transform: scaleX(var(--scale-direction, 1));
       top: 0;
       bottom: 0;
-      width: 74px;
+      width: calc(var(--lcars-corner) + 16px);
       pointer-events: none;
       border-bottom-left-radius: 30px;
       background:
-        linear-gradient(var(--lcars-frame), var(--lcars-frame)) left top / 58px 100% no-repeat,
+        linear-gradient(var(--lcars-frame), var(--lcars-frame)) left top / var(--lcars-corner) 100% no-repeat,
         linear-gradient(var(--lcars-frame), var(--lcars-frame)) left bottom / 100% 10px no-repeat,
         radial-gradient(circle at 100% 0, transparent 15.5px, var(--lcars-frame) 16px) right 0 bottom 10px / 16px 16px no-repeat;
     }
-    BAR ha-menu-button, BAR ha-icon-button-arrow-prev {
+    /* Keep the tabs and pills away from the corner */
+    BAR ha-tab-group {
+      margin-inline-start: 14px;
+    }
+    .sub-row {
+      box-sizing: border-box;
+      padding-inline-start: calc(var(--lcars-corner) + 8px) !important;
+    }
+    BAR ha-menu-button, BAR ha-icon-button-arrow-prev, ::slotted([slot="navigationIcon"]) {
       color: var(--lcars-on-color);
       --sidebar-icon-color: var(--lcars-on-color);
     }
-    /* The bars start after the elbow of 74px and a gap of 4px */
+    /* The bars start after the elbow and a gap of 4px */
     BAR::after {
-      inset-inline-start: 78px;
+      inset-inline-start: calc(var(--lcars-corner) + 20px);
     }
     TITLE {
       font-size: 24px;
+      padding-inline-start: 6px;
       padding-inline-start: 10px;
     }
   }

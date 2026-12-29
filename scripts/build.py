@@ -31,6 +31,9 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = Path("themes/enterprise-1701.yaml")
 FONTS = Path("assets/fonts")
+# Antonio stands low on its line, which cuts letters such as g and p in narrow buttons.
+# These values move it up and keep the height of a line. Safari ignores them.
+FONT_METRICS = ('    ascentOverride: "105%"', '    descentOverride: "25%"')
 # Each font file with the characters it is used for, from the Fontsource package
 FONT_RANGES = {
     "antonio-latin-500-normal.woff2": (
@@ -226,6 +229,7 @@ def render_fonts(folder: Path) -> str:
             "  descriptors:",
             '    weight: "100 900"',
             "    display: swap",
+            *FONT_METRICS,
             f'    unicodeRange: "{characters}"',
         ]
     return "\n".join(lines)
@@ -239,7 +243,7 @@ def render_styles(template: dict, shape: dict, theme: str, font: str) -> list[st
     # A copy, because the next theme uses the same template
     styles = dict(template["uix"])
     for key, selectors in HEADERS.items():
-        styles[key] = render_header(shape, selectors)
+        styles[key] = styles.get(key, "") + render_header(shape, selectors)
     styles["uix-root"] += shape.get("root", "")
     for key, value in shape["uix"].items():
         styles[key] = styles.get(key, "") + value

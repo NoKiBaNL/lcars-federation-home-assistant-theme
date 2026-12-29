@@ -284,9 +284,20 @@ uix:
     @keyframes lcars-appear {
       from { opacity: 0; transform: translateX(calc(-24px * var(--scale-direction, 1))); }
     }
+  # The media browser leaves almost no space between its rows. A border in the colour of
+  # the background makes the cards smaller.
+  uix-top-app-bar-fixed: |
+    ::slotted(ha-media-player-browse) {
+      --ha-card-border-width: 4px;
+      --ha-card-border-color: var(--lcars-background);
+    }
   uix-dialog: |
     :host {
       font-family: var(--lcars-font);
+    }
+    ::slotted(ha-media-player-browse) {
+      --ha-card-border-width: 4px;
+      --ha-card-border-color: var(--ha-dialog-surface-background, var(--lcars-background));
     }
   uix-badge: |
     ha-badge {
@@ -308,11 +319,13 @@ uix:
         overflow: hidden;
         --lcars-tile-cap-color: var(--lcars-tile-cap, var(--tile-color));
         --lcars-tile-body-color: var(--lcars-off);
+        --lcars-tile-icon-vertical: var(--tile-color);
       }
       /* Item is on: the block gets the state colour and dark text */
       :host(.type-tile) ha-card.active {
         --lcars-tile-cap-color: var(--lcars-tile-cap-active);
         --lcars-tile-body-color: var(--tile-color);
+        --lcars-tile-icon-vertical: var(--lcars-on-color);
         --ha-tile-info-primary-color: var(--lcars-on-color);
         --ha-tile-info-secondary-color: var(--lcars-on-color);
       }
@@ -366,6 +379,14 @@ uix:
         background: var(--lcars-tile-body-color);
         isolation: isolate;
       }
+      /* Space between the block and the controls. The part with the text becomes lower, so
+         the tile keeps its size. */
+      ::slotted([slot="features"]) {
+        padding-top: 8px !important;
+      }
+      ::slotted([slot="features-inline"]) {
+        margin-inline-start: 8px;
+      }
       /* A light layer between the block and the text. It is invisible, unless the item is
          in danger. It makes the block lighter, so the dark text stays readable. */
       .content::after {
@@ -388,6 +409,10 @@ uix:
       .content:not(.vertical) {
         padding-inline-start: 10px;
         gap: 16px !important;
+      }
+      /* Vertical tiles have no cap, so the icon needs a colour that is visible on the block */
+      .vertical ::slotted([slot="icon"]) {
+        --tile-icon-color: var(--lcars-tile-icon-vertical) !important;
       }
       /* The cap behind the icon. Not on vertical tiles, which have the icon on top. */
       .content:not(.vertical)::before {
