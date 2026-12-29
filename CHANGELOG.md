@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The theme is in the Marketplace, so the install steps now start with the Marketplace search
+
 ## 1.0.2
 
 - New release for the Marketplace review, no changes to the themes

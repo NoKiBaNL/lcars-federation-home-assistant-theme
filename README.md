@@ -64,7 +64,7 @@ UIX draws the elbows, the segmented bars, the menu blocks and the tiles, and loa
 
 Choose one of the two ways.
 
-#### With the Marketplace
+#### With the Marketplace (recommended)
 
 1. Check that `configuration.yaml` in your Home Assistant configuration folder has these lines. If you have to add them, restart Home Assistant.
 
@@ -73,13 +73,8 @@ Choose one of the two ways.
      themes: !include_dir_merge_named themes
    ```
 
-2. Select this button to open the theme in the Marketplace of your own Home Assistant. If it is not in the list yet, Home Assistant offers to add it.
-
-   [![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=NoKiBaNL&repository=lcars-enterprise-1701&category=theme)
-
-3. Select **Install**, check the version and select **Install** again.
-
-Does the button not work? Go to **Settings > Marketplace**, select **Add from link** in the upper-right corner, enter `https://github.com/NoKiBaNL/lcars-enterprise-1701` and choose **Theme** as the type.
+2. Go to **Settings > Marketplace** and search for **LCARS Enterprise 1701**.
+3. Open the theme, select **Install**, check the version and select **Install** again.
 
 Home Assistant loads the themes right away.
 
