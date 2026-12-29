@@ -138,6 +138,35 @@ class BuildTest(unittest.TestCase):
         self.edit("src/shapes/enterprise-1701-e.yaml", "name: enterprise-1701-e", "name: other")
         self.assert_error("'name' must be 'enterprise-1701-e'")
 
+    def test_missing_parts(self) -> None:
+        shape = "src/shapes/enterprise-1701-e.yaml"
+        cases = (
+            (shape, "\nheader: |", "\nheaders: |", "'header' must be a text value"),
+            (shape, "\nvariables:", "\nvariable:", "'variables' is missing"),
+            ("src/template.yaml", "\nbase:", "\nbases:", "template.yaml: 'base' is missing"),
+        )
+        for path, old, new, message in cases:
+            with self.subTest(message):
+                original = (self.root / path).read_text(encoding="utf-8")
+                self.edit(path, old, new)
+                self.assert_error(message)
+                (self.root / path).write_text(original, encoding="utf-8")
+
+    def test_styles(self) -> None:
+        path = Path("shape.yaml")
+        for css in ("", 'a { content: "}"; } /* it\'s { */', "a { width: calc((1px + 2px) * 3); }"):
+            with self.subTest(css):
+                build.check_css(path, "header", css)
+        cases = {
+            "a { color: red;": "'header' has a '{' that is not closed",
+            "a { color: red; } }": "'header' has a '}' in the wrong place",
+            "a { width: calc(1px; }": "'header' has a '}' in the wrong place",
+            'a { content: "x; }': "a quote that is not closed",
+        }
+        for css, message in cases.items():
+            with self.subTest(css), self.assertRaisesRegex(build.BuildError, message):
+                build.check_css(path, "header", css)
+
     def test_no_colour_files(self) -> None:
         shutil.rmtree(self.root / "src/colors")
         self.assert_error("no colour files found")

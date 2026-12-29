@@ -3,6 +3,7 @@
 ## Unreleased
 
 - The theme is in the Marketplace, so the install steps now start with the Marketplace search
+- The build script now names the file and the part when something is missing, and finds brackets and quotes in the styles that are not closed
 
 ## 1.0.2
 

@@ -27,6 +27,8 @@ HEX = re.compile(r"#[0-9A-Fa-f]{6}")
 ROLE = re.compile(r"\{([a-z-]+)\}")
 SAFE_NAME = re.compile(r"[a-z0-9-]+")
 THEME_NAME = re.compile(r"[\w .+-]+")
+CSS_SKIP = re.compile(r"""/\*[^*]*\*+(?:[^/*][^*]*\*+)*/|"[^"\n]*"|'[^'\n]*'""")  # Comments, texts
+CSS_PAIRS = {"}": "{", ")": "(", "]": "["}
 ROLES = (
     "background", "on-color", "text", "frame", "block", "aux", "deep", "active",
     "current", "muted", "accent", "success", "warning", "error", "unavailable", "off",
@@ -78,6 +80,38 @@ def check_colors(path: Path, colors: object) -> None:
             raise BuildError(f'{path.name}: {role} must look like "#AABBCC", with quotes')
 
 
+def check_css(path: Path, key: str, css: object) -> None:
+    """Check that every bracket and quote in a block of styles is closed."""
+    if not isinstance(css, str):
+        raise BuildError(f"{path.name}: '{key}' must be a text value")
+    opened: list[str] = []
+    for character in CSS_SKIP.sub("", css):
+        if character in CSS_PAIRS.values():
+            opened.append(character)
+        elif character in CSS_PAIRS and (not opened or opened.pop() != CSS_PAIRS[character]):
+            raise BuildError(f"{path.name}: '{key}' has a '{character}' in the wrong place")
+        elif character in "\"'":
+            raise BuildError(f"{path.name}: '{key}' has a quote that is not closed")
+    if opened:
+        raise BuildError(f"{path.name}: '{key}' has a '{opened[-1]}' that is not closed")
+
+
+def check_sections(path: Path, data: dict, names: tuple[str, ...]) -> None:
+    """Check that the parts of a source file are there, and check the styles for UIX."""
+    for name in names:
+        if not isinstance(data.get(name), dict):
+            raise BuildError(f"{path.name}: '{name}' is missing or is not a mapping")
+    for key, css in data["uix"].items():
+        check_css(path, key, css)
+
+
+def load_template(path: Path) -> dict:
+    """Read and check the shared base."""
+    template = load(path)
+    check_sections(path, template, ("base", "colors", "uix"))
+    return template
+
+
 def load_colors(path: Path) -> dict:
     """Read and check a colour file."""
     data = load(path)
@@ -99,9 +133,13 @@ def load_shape(source: Path, colors_file: Path, name: str) -> dict:
         raise BuildError(
             f"{colors_file.name}: uses shape '{name}', but must use '{colors_file.stem}'"
         )
-    shape = load(source / "shapes" / f"{name}.yaml")
+    path = source / "shapes" / f"{name}.yaml"
+    shape = load(path)
     if shape.get("name") != name:
         raise BuildError(f"shapes/{name}.yaml: 'name' must be '{name}'")
+    check_sections(path, shape, ("variables", "uix"))
+    check_css(path, "header", shape.get("header"))
+    check_css(path, "root", shape.get("root", ""))
     return shape
 
 
@@ -203,7 +241,7 @@ def build(root: Path = ROOT) -> str:
     source = root / "src"
     for path in (source / "template.yaml", *sorted((source / "shapes").glob("*.yaml"))):
         check_no_colors(path)
-    template = load(source / "template.yaml")
+    template = load_template(source / "template.yaml")
     font = base64.b64encode((root / FONT).read_bytes()).decode("ascii")
     color_files = sorted((source / "colors").glob("*.yaml"), reverse=True)
     if not color_files:
@@ -237,7 +275,7 @@ def main(arguments: list[str] | None = None) -> int:
     args = parser.parse_args(arguments)
     try:
         text = build()
-    except (BuildError, KeyError, OSError) as err:
+    except (BuildError, OSError) as err:
         print(f"Error: {err}", file=sys.stderr)
         return 1
     target = ROOT / OUTPUT
