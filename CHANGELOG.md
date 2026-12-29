@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2
+
+- New release for the Marketplace review, no changes to the themes
+
 ## 1.0.1
 
 - The project moved to the GitHub account NoKiBaNL; the links and the license now use that name
