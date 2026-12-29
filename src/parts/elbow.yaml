@@ -1,0 +1,133 @@
+# Double elbows: the menu ends in an upper and a lower elbow, with two bars next to them
+# under the title. Shapes that use this file have the line "part: elbow".
+#
+# The shape draws the blocks of the bars as the background of BAR::after, 22px high with
+# the upper bar at the top and the lower bar at the bottom. It sets these variables:
+#   lcars-bar-upper  height of the upper bar
+#   lcars-bar-lower  height of the lower bar. The two bars and a gap of 4px take 22px.
+#   lcars-elbow      radius of the outside of the elbows
+#
+# The rules in the shape files count here as well. See src/template.yaml for the words
+# BAR, ROW and TITLE.
+#
+# After a change, run: python scripts/build.py
+header: |
+  BAR {
+    --lcars-bars: 24px;
+    --lcars-corner-size: 58px;
+  }
+  /* The two bars. The shape sets the background. */
+  BAR::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 22px;
+    pointer-events: none;
+    transform: scaleX(var(--scale-direction, 1));
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    ROW::before, ROW::after {
+      height: 22px;
+    }
+  }
+  /* Wide screens, with the menu next to the page: the inner curves where the menu meets
+     the bars, one above the bars and one below. Each radial gradient leaves out a quarter
+     of a circle. The step from 17.5px to 18px keeps the edge smooth. */
+  @media (min-width: 871px) {
+    BAR::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: 0;
+      transform: scaleX(var(--scale-direction, 1));
+      bottom: -18px;
+      width: 18px;
+      height: 58px;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 100% 0, transparent 17.5px, var(--lcars-frame) 18px) left top / 18px 18px no-repeat,
+        radial-gradient(circle at 100% 100%, transparent 17.5px, var(--lcars-frame) 18px) left bottom / 18px 18px no-repeat;
+    }
+  }
+  /* Phones and small tablets, where Home Assistant hides the menu: the header gets an
+     elbow of its own behind the menu button, and thinner bars. */
+  @media (max-width: 870px) {
+    BAR {
+      --lcars-bars: 14px;
+    }
+    BAR::after {
+      height: var(--lcars-bar-upper);
+    }
+    /* Only the upper bar is visible here, and it starts after the elbow. The elements
+       are as high as that bar and hide the rest. */
+    ROW::before, ROW::after {
+      inset-inline-start: calc(var(--lcars-corner) + 20px);
+      height: var(--lcars-bar-upper);
+    }
+    /* Upright part, foot and the inner curve between them */
+    BAR::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: 0;
+      transform: scaleX(var(--scale-direction, 1));
+      top: 0;
+      bottom: 0;
+      width: calc(var(--lcars-corner) + 16px);
+      pointer-events: none;
+      border-bottom-left-radius: 30px;
+      background:
+        linear-gradient(var(--lcars-frame), var(--lcars-frame)) left top / var(--lcars-corner) 100% no-repeat,
+        linear-gradient(var(--lcars-frame), var(--lcars-frame)) left bottom / 100% var(--lcars-bar-upper) no-repeat,
+        radial-gradient(circle at 100% 0, transparent 15.5px, var(--lcars-frame) 16px) right 0 bottom var(--lcars-bar-upper) / 16px 16px no-repeat;
+    }
+    /* The bars start after the elbow and a gap of 4px */
+    BAR::after {
+      inset-inline-start: calc(var(--lcars-corner) + 20px);
+    }
+  }
+
+uix:
+  uix-sidebar: |
+    /* The part with the title. Its two layers form the upper elbow (::before) and the
+       start of the elbow under it (::after), with the bars of the header in between. */
+    .menu {
+      position: relative;
+      z-index: 0;
+      overflow: visible !important;
+      padding-bottom: 14px !important;
+      width: 100% !important;
+      text-transform: uppercase;
+    }
+    .menu::before, .menu::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset-inline: 0;
+      transform: scaleX(var(--scale-direction, 1));
+      background: var(--lcars-frame);
+      pointer-events: none;
+    }
+    .menu::before {
+      top: 0;
+      bottom: calc(var(--lcars-bar-lower) + 4px);
+      border-bottom-left-radius: var(--lcars-elbow);
+    }
+    .menu::after {
+      bottom: -30px;
+      height: calc(var(--lcars-bar-lower) + 30px);
+      border-top-left-radius: var(--lcars-elbow);
+    }
+    .panels-list {
+      margin-top: 34px;
+    }
+    ha-list-nav {
+      margin-block: 0 !important;
+      background: var(--lcars-background);
+    }
+    ha-list-item-button {
+      position: relative;
+      width: 100% !important;
+      margin: 0 0 4px !important;
+      border-radius: 0 !important;
+      --ha-row-item-min-height: 46px !important;
+    }

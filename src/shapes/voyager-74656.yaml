@@ -1,0 +1,110 @@
+# Shape of Voyager: two equal bars with a dark display between them, pills with a flat
+# start and high, calm menu blocks.
+#
+# How to read this file: see src/shapes/enterprise-1701-e.yaml, the rules are the same.
+#
+# After a change, run: python scripts/build.py
+name: voyager-74656
+
+# Double elbows with two bars, see src/parts/elbow.yaml
+part: elbow
+
+variables:
+  # Height of the two bars. Together with the gap of 4px they take 22px.
+  lcars-bar-upper: 9px
+  lcars-bar-lower: 9px
+  lcars-elbow: 52px
+  # Rounding of cards, on the side where the text starts and on the other side
+  lcars-round-start: 4px
+  lcars-round-end: 24px
+  ha-dialog-border-radius: 28px
+  ha-tile-icon-border-radius: 50%
+  # Ends of the line behind heading cards
+  lcars-line-radius: 3px
+  # Tiles, see uix-card-yaml in src/template.yaml
+  lcars-tile-cap: var(--lcars-frame)
+  lcars-tile-cap-active: var(--lcars-current)
+  lcars-tile-icon: var(--lcars-on-color)
+  lcars-tile-edge: var(--lcars-background)
+  lcars-tile-edge-width: 6px
+  lcars-feature: var(--lcars-frame)
+
+# Draws the bars. See src/template.yaml for the words BAR, ROW and TITLE.
+header: |
+  BAR {
+    --lcars-tab: var(--lcars-block);
+  }
+  /* The bars and, between them, a dark display with a line above, a line below and a small
+     light. Layers from top to bottom: light, lines, dark part, upper bar, lower bar. */
+  BAR::after {
+    background:
+      linear-gradient(var(--lcars-aux), var(--lcars-aux)) 48.5% 50% / 14px 8px no-repeat,
+      linear-gradient(90deg, transparent 46%, var(--lcars-aux) 46% 62%, transparent 62%) left top / 100% 2px no-repeat,
+      linear-gradient(90deg, transparent 46%, var(--lcars-accent) 46% 62%, transparent 62%) left bottom / 100% 2px no-repeat,
+      linear-gradient(90deg, transparent 46%, var(--lcars-background) 46% 62%, transparent 62%) left top / 100% 100% no-repeat,
+      linear-gradient(90deg,
+        var(--lcars-frame) 0 18%, var(--lcars-background) 18% calc(18% + 4px),
+        var(--lcars-active) calc(18% + 4px) 38%, var(--lcars-background) 38% calc(38% + 4px),
+        var(--lcars-accent) calc(38% + 4px) 44%, var(--lcars-background) 44% calc(44% + 4px),
+        var(--lcars-frame) calc(44% + 4px)) left top / 100% 9px no-repeat,
+      linear-gradient(90deg,
+        var(--lcars-frame) 0 18%, var(--lcars-background) 18% calc(18% + 4px),
+        var(--lcars-current) calc(18% + 4px) 38%, var(--lcars-background) 38% calc(38% + 4px),
+        var(--lcars-accent) calc(38% + 4px) 44%, var(--lcars-background) 44% calc(44% + 4px),
+        var(--lcars-frame) calc(44% + 4px)) left bottom / 100% 9px no-repeat;
+  }
+  /* The blocks that dim from time to time, see "Motion" in src/template.yaml */
+  @media (prefers-reduced-motion: no-preference) {
+    ROW::before {
+      background:
+        linear-gradient(90deg, transparent calc(18% + 4px), var(--lcars-background) calc(18% + 4px) 38%, transparent 38%) left top / 100% 9px no-repeat,
+        linear-gradient(90deg, transparent calc(38% + 4px), var(--lcars-background) calc(38% + 4px) 44%, transparent 44%) left bottom / 100% 9px no-repeat;
+    }
+    ROW::after {
+      background:
+        linear-gradient(90deg, transparent calc(38% + 4px), var(--lcars-background) calc(38% + 4px) 44%, transparent 44%) left top / 100% 9px no-repeat,
+        linear-gradient(90deg, transparent calc(18% + 4px), var(--lcars-background) calc(18% + 4px) 38%, transparent 38%) left bottom / 100% 9px no-repeat;
+    }
+  }
+  /* On phones only the upper bar is left, so the display gets the height of that bar */
+  @media (max-width: 870px) {
+    BAR::after {
+      background:
+        linear-gradient(var(--lcars-aux), var(--lcars-aux)) 48.5% 100% / 10px 5px no-repeat,
+        linear-gradient(90deg, transparent 46%, var(--lcars-aux) 46% 62%, transparent 62%) left top / 100% 2px no-repeat,
+        linear-gradient(90deg, transparent 46%, var(--lcars-background) 46% 62%, transparent 62%) left top / 100% 100% no-repeat,
+        linear-gradient(90deg,
+          var(--lcars-frame) 0 18%, var(--lcars-background) 18% calc(18% + 4px),
+          var(--lcars-active) calc(18% + 4px) 38%, var(--lcars-background) 38% calc(38% + 4px),
+          var(--lcars-accent) calc(38% + 4px) 44%, var(--lcars-background) 44% calc(44% + 4px),
+          var(--lcars-frame) calc(44% + 4px)) left top / 100% 9px no-repeat;
+    }
+  }
+
+uix:
+  uix-sidebar: |
+    .wrapper {
+      background: var(--lcars-frame);
+    }
+    /* High blocks, most of them in the colour of the elbows */
+    ha-list-item-button {
+      --ha-row-item-min-height: 52px !important;
+      background: var(--lcars-frame);
+    }
+    ha-list-item-button:nth-child(5n + 2) { background: var(--lcars-active); }
+    ha-list-item-button:nth-child(5n + 4) { background: var(--lcars-block); }
+    .after-spacer ha-list-item-button { background: var(--lcars-frame); }
+    ha-list-item-button.selected { background: var(--lcars-current) !important; }
+    /* A narrow dark line cuts off the end of the selected block, as on a display */
+    ha-list-item-button.selected::after {
+      content: "";
+      position: absolute;
+      inset-block: 0;
+      inset-inline-end: 4px;
+      width: 3px;
+      background: var(--lcars-background);
+      pointer-events: none;
+    }
+    ha-list-item-button .item-text {
+      padding-inline-end: 20px;
+    }

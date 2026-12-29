@@ -141,6 +141,7 @@ def load_template(path: Path) -> dict:
     """Read and check the shared base."""
     template = load(path)
     check_sections(path, template, ("base", "colors", "uix"))
+    check_css(path, "header", template.get("header"))
     if not isinstance(template.get("motion"), str) or not MOTION.fullmatch(template["motion"]):
         raise BuildError(f'{path.name}: \'motion\' must be a number with quotes, such as "1"')
     return template
@@ -152,6 +153,27 @@ def load_colors(path: Path) -> dict:
     check_names(path, data)
     check_colors(path, data.get("colors"))
     return data
+
+
+def add_part(source: Path, shape_file: Path, shape: dict) -> dict:
+    """Put the styles of a file in src/parts before the styles of a shape.
+
+    A part holds what several shapes share but not all of them. The styles of the
+    shape come last, so that they can change the part.
+    """
+    parts = {path.stem: path for path in (source / "parts").glob("*.yaml")}
+    path = parts.get(str(shape["part"]))
+    if path is None:
+        raise BuildError(f"{shape_file.name}: there is no part named '{shape['part']}'")
+    part = load(path)
+    check_sections(path, part, ("uix",))
+    check_css(path, "header", part.get("header"))
+    styles = {key: part["uix"].get(key, "") + css for key, css in shape["uix"].items()}
+    return {
+        **shape,
+        "header": part["header"] + shape["header"],
+        "uix": {**part["uix"], **styles},
+    }
 
 
 def load_shape(source: Path, colors_file: Path, name: str) -> dict:
@@ -174,7 +196,7 @@ def load_shape(source: Path, colors_file: Path, name: str) -> dict:
     check_sections(path, shape, ("variables", "uix"))
     check_css(path, "header", shape.get("header"))
     check_css(path, "root", shape.get("root", ""))
-    return shape
+    return add_part(source, path, shape) if "part" in shape else shape
 
 
 def check_no_colors(path: Path) -> None:
@@ -197,8 +219,10 @@ def anchor(prefix: str, role: str) -> str:
 def render_variables(template: dict, shape: dict) -> list[str]:
     """Write the theme variables that hold no colours."""
     lines = []
+    # A shape can replace a value of the shared base
+    base = {key: value for key, value in template["base"].items() if key not in shape["variables"]}
     # json.dumps adds quotes and escapes, and its result is valid YAML as well
-    for title, values in (("Shared base", template["base"]), ("Shape", shape["variables"])):
+    for title, values in (("Shared base", base), ("Shape", shape["variables"])):
         lines.append(f"  # {title}")
         lines += [f"  {key}: {json.dumps(str(value))}" for key, value in values.items()]
     return lines
@@ -209,9 +233,9 @@ def remove_comments(css: str) -> str:
     return CSS_COMMENT.sub("", css)
 
 
-def render_header(shape: dict, selectors: dict[str, str]) -> str:
-    """Return the header styles of a shape for one of the Home Assistant headers."""
-    css = remove_comments(shape["header"])
+def render_header(part: dict, selectors: dict[str, str]) -> str:
+    """Return the header styles of a source file for one of the Home Assistant headers."""
+    css = remove_comments(part["header"])
     for word, selector in selectors.items():
         css = re.sub(rf"\b{word}\b", selector, css)
     return css
@@ -243,7 +267,8 @@ def render_styles(template: dict, shape: dict, theme: str, font: str) -> list[st
     # A copy, because the next theme uses the same template
     styles = dict(template["uix"])
     for key, selectors in HEADERS.items():
-        styles[key] = styles.get(key, "") + render_header(shape, selectors)
+        for part in (template, shape):
+            styles[key] = styles.get(key, "") + render_header(part, selectors)
     styles["uix-root"] += shape.get("root", "")
     for key, value in shape["uix"].items():
         styles[key] = styles.get(key, "") + value
@@ -299,16 +324,16 @@ def render_theme(data: dict, shape: dict, template: dict, font: str, prefix: str
 def build(root: Path = ROOT) -> str:
     """Return the content of the theme file."""
     source = root / "src"
-    for path in (source / "template.yaml", *sorted((source / "shapes").glob("*.yaml"))):
+    for path in sorted({*source.rglob("*.yaml")} - {*source.glob("colors/*.yaml")}):
         check_no_colors(path)
     template = load_template(source / "template.yaml")
     font = render_fonts(root / FONTS)
-    color_files = sorted((source / "colors").glob("*.yaml"), reverse=True)  # 1701-E first
+    color_files = sorted((source / "colors").glob("*.yaml"))
     if not color_files:
         raise BuildError("no colour files found in src/colors")
 
     lines = [
-        "# LCARS 1701 themes for Home Assistant. MIT License.",
+        "# LCARS Federation Home Assistant Theme. MIT License.",
         "# Unofficial fan project, not affiliated with Paramount or CBS.",
         "# Includes the Antonio font, SIL Open Font License 1.1.",
         "#",

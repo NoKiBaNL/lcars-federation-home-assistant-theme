@@ -4,6 +4,7 @@
 #   motion  switch for the animations
 #   base    theme variables without colours: font, sizes and what is switched off
 #   colors  theme variables that get a colour role
+#   header  styles for the header that all shapes share, only used with UIX
 #   uix     styles that all shapes share, only used when UIX is installed
 #
 # Rules
@@ -41,6 +42,10 @@ base:
   ha-dialog-surface-backdrop-filter: none
   app-header-backdrop-filter: none
   bar-box-shadow: none
+  # The shape sets the rounding. Without UIX it is the same in every reading direction, with
+  # UIX the uix-drawer part below replaces it.
+  ha-card-border-radius: var(--lcars-round-start) var(--lcars-round-end) var(--lcars-round-end) var(--lcars-round-start)
+  ha-section-border-radius: var(--ha-card-border-radius)
   ha-heading-card-title-font-size: 23px
   ha-heading-card-subtitle-font-size: 18px
   ha-card-header-font-family: var(--lcars-font)
@@ -249,6 +254,127 @@ colors:
   energy-battery-in-color: "{aux}"
   energy-battery-out-color: "{accent}"
 
+# Home Assistant has one header for dashboards and one for the other panels, with
+# other class names. Write the styles once with BAR (whole header), ROW (the row
+# with the title and the buttons) and TITLE. HEADERS in scripts/build.py holds the
+# selectors that replace these words.
+#
+# This part is the same for all shapes. The shape files draw the bars. They set:
+#   --lcars-bars         space for the bars under the title
+#   --lcars-corner-size  width of the coloured corner behind the menu button on phones
+#   --lcars-tab          colour of the tabs that are not selected
+header: |
+  /* The corner grows with the part of the screen that a camera or a rounded edge takes
+     (safe area), on the side where the text starts. */
+  BAR {
+    --lcars-corner: calc(var(--lcars-corner-size)
+      + var(--safe-area-inset-left, 0px) * (1 + var(--scale-direction, 1)) / 2
+      + var(--safe-area-inset-right, 0px) * (1 - var(--scale-direction, 1)) / 2);
+  }
+  /* The transparent border keeps space free under the row. The shape draws its bars there. */
+  ROW {
+    border-bottom: var(--lcars-bars) solid transparent !important;
+    position: relative;
+    z-index: 1;
+  }
+  TITLE {
+    text-transform: uppercase;
+    font-size: 28px;
+    line-height: 48px !important;
+    letter-spacing: calc(.01em + .01em * var(--scale-direction, 1));
+  }
+  /* The views of a dashboard are pills. The pill is lower than the header, so the line
+     under the tabs of Home Assistant is hidden. */
+  BAR ha-tab-group {
+    --header-height: 46px;
+    --ha-tab-indicator-color: transparent !important;
+    align-self: center !important;
+    height: 46px !important;
+    padding-top: 5px;
+    box-sizing: border-box;
+  }
+  BAR ha-tab-group-tab {
+    margin-inline-end: 6px;
+    border-radius: 18px;
+    height: 36px !important;
+    --ha-tab-group-tab-height: 36px !important;
+    --ha-tab-active-text-color: var(--lcars-on-color) !important;
+    color: var(--lcars-on-color) !important;
+    text-transform: uppercase;
+    background: var(--lcars-tab);
+    opacity: 1 !important;
+  }
+  BAR ha-tab-group-tab[active], BAR ha-tab-group-tab[aria-selected="true"] {
+    background: var(--lcars-current);
+  }
+  /* Pages with tabs, such as Settings > Tools: the bars belong under the tabs, not under
+     the title, so the free space moves from the row to the tabs. */
+  BAR.has-sub-row ROW {
+    position: static;
+    height: calc(var(--header-height) - var(--lcars-bars));
+    border-bottom-width: 0 !important;
+  }
+  BAR.has-sub-row .sub-row {
+    margin-bottom: var(--lcars-bars);
+    border-bottom: 0;
+  }
+  BAR.has-sub-row ROW::before, BAR.has-sub-row ROW::after {
+    bottom: 0;
+    z-index: 1;
+  }
+  /* Motion: ROW::before and ROW::after lie on top of a few blocks of the bars and dim them
+     from time to time. The shape says which blocks. Only opacity and clip-path move, so the
+     page is not laid out again. The media query keeps everything still for people who ask
+     their device for less motion. Times are multiplied by --lcars-motion, and a time of 0
+     switches an animation off. */
+  @media (prefers-reduced-motion: no-preference) {
+    ROW::before, ROW::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      bottom: calc(-1 * var(--lcars-bars));
+      margin: 0;
+      opacity: 0;
+      pointer-events: none;
+      transform: scaleX(var(--scale-direction, 1));
+      animation: lcars-dim calc(7s * var(--lcars-motion, 1)) linear infinite;
+    }
+    ROW::after {
+      animation-duration: calc(11s * var(--lcars-motion, 1));
+    }
+    /* The bars grow from the menu when a page opens */
+    BAR::after {
+      animation: lcars-grow calc(.7s * var(--lcars-motion, 1)) ease-out;
+    }
+  }
+  @keyframes lcars-dim {
+    0%, 50%, 100% { opacity: 0; }
+    60%, 85% { opacity: .55; }
+  }
+  @keyframes lcars-grow {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0); }
+  }
+  /* Phones and small tablets, where Home Assistant hides the menu */
+  @media (max-width: 870px) {
+    /* Keep the tabs and pills away from the corner */
+    BAR ha-tab-group {
+      margin-inline-start: 14px;
+    }
+    .sub-row {
+      box-sizing: border-box;
+      padding-inline-start: calc(var(--lcars-corner) + 8px) !important;
+    }
+    BAR ha-menu-button, BAR ha-icon-button-arrow-prev, ::slotted([slot="navigationIcon"]) {
+      color: var(--lcars-on-color);
+      --sidebar-icon-color: var(--lcars-on-color);
+    }
+    TITLE {
+      font-size: 24px;
+      padding-inline-start: 10px;
+    }
+  }
+
 # Optional layer. Only used when UI eXtension (UIX) is installed.
 # The shape files add the frame, the menu and the cards.
 #
@@ -262,9 +388,16 @@ colors:
 # :host is the part itself. A key that ends in -yaml can go deeper: ".:" is the
 # part itself, and "name $:" is the shadow DOM of an element in it.
 uix:
+  # The rounding of the cards follows the reading direction
   uix-drawer: |
     :host {
       font-family: var(--lcars-font);
+      --lcars-sum: calc(var(--lcars-round-start) + var(--lcars-round-end));
+      --lcars-step: calc((var(--lcars-round-start) - var(--lcars-round-end)) * var(--scale-direction, 1));
+      --lcars-start: calc((var(--lcars-sum) + var(--lcars-step)) / 2);
+      --lcars-end: calc((var(--lcars-sum) - var(--lcars-step)) / 2);
+      --ha-card-border-radius: var(--lcars-start) var(--lcars-end) var(--lcars-end) var(--lcars-start);
+      --ha-section-border-radius: var(--ha-card-border-radius);
     }
     .sidebar-shell {
       border: 0 !important;
@@ -283,6 +416,32 @@ uix:
     }
     @keyframes lcars-appear {
       from { opacity: 0; transform: translateX(calc(-24px * var(--scale-direction, 1))); }
+    }
+    /* Every menu item is a coloured block, so all text and icons use the dark colour */
+    :host {
+      background: var(--lcars-background);
+      --sidebar-text-color: var(--lcars-on-color);
+      --sidebar-icon-color: var(--lcars-on-color);
+      --sidebar-selected-icon-color: var(--lcars-on-color);
+      --sidebar-menu-button-text-color: var(--lcars-on-color);
+      --sidebar-menu-button-background-color: transparent;
+      --ha-sidebar-expanded-item-width: 100%;
+      --divider-color: transparent;
+    }
+    /* Home Assistant fades the ends of a long menu, which would dim the blocks */
+    .fade-top, .fade-bottom {
+      display: none;
+    }
+    /* Hide the selection layer of Home Assistant, the block has its own colour */
+    ha-list-item-button.selected::before { opacity: 0 !important; }
+    ha-list-item-button::part(headline) {
+      text-transform: uppercase;
+      text-align: end;
+      letter-spacing: calc(.02em + .02em * var(--scale-direction, 1));
+    }
+    ha-list-item-button .item-text {
+      font-size: 17px !important;
+      padding-inline-end: 12px;
     }
   # The media browser leaves almost no space between its rows. A border in the colour of
   # the background makes the cards smaller.

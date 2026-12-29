@@ -3,9 +3,10 @@
 #
 # How to read this file
 #   variables  theme variables that work with and without UIX
-#   header     styles for the header, used for two different headers (see below)
+#   header     draws the bars of the header, added to the header in src/template.yaml
 #   root       optional, styles for the dashboard only
 #   uix        styles for the other parts of Home Assistant, added to src/template.yaml
+#   part       optional, a file in src/parts with styles that several shapes share
 #
 # Rules
 #   - Use colour roles such as var(--lcars-frame), never colour values.
@@ -19,11 +20,17 @@
 # After a change, run: python scripts/build.py
 name: enterprise-1701-e
 
+# Double elbows with two bars, see src/parts/elbow.yaml
+part: elbow
+
 variables:
-  # Rounding of cards. Without UIX these values are used in every reading direction, with
-  # UIX the uix-drawer part below replaces them.
-  ha-card-border-radius: 22px 6px 6px 22px
-  ha-section-border-radius: 22px 6px 6px 22px
+  # Height of the two bars. Together with the gap of 4px they take 22px.
+  lcars-bar-upper: 10px
+  lcars-bar-lower: 8px
+  lcars-elbow: 40px
+  # Rounding of cards, on the side where the text starts and on the other side
+  lcars-round-start: 22px
+  lcars-round-end: 6px
   ha-dialog-border-radius: 28px
   ha-tile-icon-border-radius: 50%
   # Ends of the line behind heading cards
@@ -36,69 +43,17 @@ variables:
   lcars-tile-edge-width: 4px
   lcars-feature: var(--lcars-deep)
 
-# Home Assistant has one header for dashboards and one for the other panels, with
-# other class names. Write the styles once with BAR (whole header), ROW (the row
-# with the title and the buttons) and TITLE. HEADERS in scripts/build.py holds the
-# selectors that replace these words.
+# Draws the bars of the header. See the header part of src/template.yaml for the words
+# BAR, ROW and TITLE and for what all shapes share.
 header: |
-  /* --lcars-bars is the space for the bars under the header. --lcars-corner is the width
-     of the coloured corner on phones. It grows with the part of the screen that a camera
-     or a rounded edge takes (safe area), on the side where the text starts. */
   BAR {
-    --lcars-bars: 24px;
-    --lcars-corner: calc(58px
-      + var(--safe-area-inset-left, 0px) * (1 + var(--scale-direction, 1)) / 2
-      + var(--safe-area-inset-right, 0px) * (1 - var(--scale-direction, 1)) / 2);
-  }
-  /* The transparent border keeps space free under the row. BAR::after draws the bars
-     there. */
-  ROW {
-    border-bottom: var(--lcars-bars) solid transparent !important;
-    position: relative;
-    z-index: 1;
-  }
-  TITLE {
-    text-transform: uppercase;
-    font-size: 28px;
-    line-height: 48px !important;
-    letter-spacing: calc(.01em + .01em * var(--scale-direction, 1));
-  }
-  /* The views of a dashboard are pills. The pill is lower than the header, so the line
-     under the tabs of Home Assistant is hidden. */
-  BAR ha-tab-group {
-    --header-height: 46px;
-    --ha-tab-indicator-color: transparent !important;
-    align-self: center !important;
-    height: 46px !important;
-    padding-top: 5px;
-    box-sizing: border-box;
-  }
-  BAR ha-tab-group-tab {
-    margin-inline-end: 6px;
-    border-radius: 18px;
-    height: 36px !important;
-    --ha-tab-group-tab-height: 36px !important;
-    --ha-tab-active-text-color: var(--lcars-on-color) !important;
-    color: var(--lcars-on-color) !important;
-    text-transform: uppercase;
-    background: var(--lcars-block);
-    opacity: 1 !important;
-  }
-  BAR ha-tab-group-tab[active], BAR ha-tab-group-tab[aria-selected="true"] {
-    background: var(--lcars-current);
+    --lcars-tab: var(--lcars-block);
   }
   /* The two segmented bars. A gradient in which each colour stops where the next one
      starts gives hard blocks. The dark parts of 4px are the gaps between the blocks.
      Percentages follow the screen width, the gaps do not. Layers from top to bottom: end
      cap and blocks of the upper bar (10px), end cap and blocks of the lower bar (8px). */
   BAR::after {
-    content: "";
-    position: absolute;
-    inset-inline: 0;
-    bottom: 0;
-    height: 22px;
-    pointer-events: none;
-    transform: scaleX(var(--scale-direction, 1));
     background:
       radial-gradient(circle at 0 50%, var(--lcars-block) 5px, transparent 5.5px) right top / 5px 10px no-repeat,
       linear-gradient(90deg,
@@ -115,38 +70,8 @@ header: |
         var(--lcars-deep) calc(56% + 4px) 88%, var(--lcars-background) 88% calc(88% + 4px),
         var(--lcars-aux) calc(88% + 4px) calc(100% - 8px), transparent calc(100% - 8px)) left bottom / 100% 8px no-repeat;
   }
-  /* Pages with tabs, such as Settings > Tools: the bars belong under the tabs, not under
-     the title, so the free space moves from the row to the tabs. */
-  BAR.has-sub-row ROW {
-    position: static;
-    height: calc(var(--header-height) - var(--lcars-bars));
-    border-bottom-width: 0 !important;
-  }
-  BAR.has-sub-row .sub-row {
-    margin-bottom: var(--lcars-bars);
-    border-bottom: 0;
-  }
-  BAR.has-sub-row ROW::before, BAR.has-sub-row ROW::after {
-    bottom: 0;
-    z-index: 1;
-  }
-  /* Motion: ROW::before and ROW::after lie on top of a few blocks of the bars and dim them
-     from time to time. Only opacity and clip-path move, so the page is not laid out again.
-     The media query keeps everything still for people who ask their device for less motion.
-     Times are multiplied by --lcars-motion, and a time of 0 switches an animation off. */
+  /* The blocks that dim from time to time, see "Motion" in src/template.yaml */
   @media (prefers-reduced-motion: no-preference) {
-    ROW::before, ROW::after {
-      content: "";
-      position: absolute;
-      inset-inline: 0;
-      bottom: calc(-1 * var(--lcars-bars));
-      height: 22px;
-      margin: 0;
-      opacity: 0;
-      pointer-events: none;
-      transform: scaleX(var(--scale-direction, 1));
-      animation: lcars-dim calc(7s * var(--lcars-motion, 1)) linear infinite;
-    }
     ROW::before {
       background:
         linear-gradient(90deg, transparent calc(34% + 4px), var(--lcars-background) calc(34% + 4px) 40%, transparent 40%) left top / 100% 10px no-repeat,
@@ -156,163 +81,15 @@ header: |
       background:
         linear-gradient(90deg, transparent calc(78% + 4px), var(--lcars-background) calc(78% + 4px) 90%, transparent 90%) left top / 100% 10px no-repeat,
         linear-gradient(90deg, transparent calc(52% + 4px), var(--lcars-background) calc(52% + 4px) 56%, transparent 56%) left bottom / 100% 8px no-repeat;
-      animation-duration: calc(11s * var(--lcars-motion, 1));
-    }
-    /* The bars grow from the menu when a page opens */
-    BAR::after {
-      animation: lcars-grow calc(.7s * var(--lcars-motion, 1)) ease-out;
-    }
-  }
-  @keyframes lcars-dim {
-    0%, 50%, 100% { opacity: 0; }
-    60%, 85% { opacity: .55; }
-  }
-  @keyframes lcars-grow {
-    from { clip-path: inset(0 100% 0 0); }
-    to { clip-path: inset(0); }
-  }
-  /* Wide screens, with the menu next to the page: the inner curves where the menu meets
-     the bars, one above the bars and one below. Each radial gradient leaves out a quarter
-     of a circle. The step from 17.5px to 18px keeps the edge smooth. */
-  @media (min-width: 871px) {
-    BAR::before {
-      content: "";
-      position: absolute;
-      inset-inline-start: 0;
-      transform: scaleX(var(--scale-direction, 1));
-      bottom: -18px;
-      width: 18px;
-      height: 58px;
-      pointer-events: none;
-      background:
-        radial-gradient(circle at 100% 0, transparent 17.5px, var(--lcars-frame) 18px) left top / 18px 18px no-repeat,
-        radial-gradient(circle at 100% 100%, transparent 17.5px, var(--lcars-frame) 18px) left bottom / 18px 18px no-repeat;
-    }
-  }
-  /* Phones and small tablets, where Home Assistant hides the menu: the header gets an
-     elbow of its own behind the menu button, and thinner bars. */
-  @media (max-width: 870px) {
-    BAR {
-      --lcars-bars: 14px;
-    }
-    BAR::after {
-      height: 10px;
-    }
-    /* Only the upper bar is visible here, and it starts after the elbow */
-    ROW::before, ROW::after {
-      inset-inline-start: calc(var(--lcars-corner) + 20px);
-      height: 10px;
-      background-size: 100% 10px, 0 0;
-    }
-    /* Upright part, foot (10px) and the inner curve between them */
-    BAR::before {
-      content: "";
-      position: absolute;
-      inset-inline-start: 0;
-      transform: scaleX(var(--scale-direction, 1));
-      top: 0;
-      bottom: 0;
-      width: calc(var(--lcars-corner) + 16px);
-      pointer-events: none;
-      border-bottom-left-radius: 30px;
-      background:
-        linear-gradient(var(--lcars-frame), var(--lcars-frame)) left top / var(--lcars-corner) 100% no-repeat,
-        linear-gradient(var(--lcars-frame), var(--lcars-frame)) left bottom / 100% 10px no-repeat,
-        radial-gradient(circle at 100% 0, transparent 15.5px, var(--lcars-frame) 16px) right 0 bottom 10px / 16px 16px no-repeat;
-    }
-    /* Keep the tabs and pills away from the corner */
-    BAR ha-tab-group {
-      margin-inline-start: 14px;
-    }
-    .sub-row {
-      box-sizing: border-box;
-      padding-inline-start: calc(var(--lcars-corner) + 8px) !important;
-    }
-    BAR ha-menu-button, BAR ha-icon-button-arrow-prev, ::slotted([slot="navigationIcon"]) {
-      color: var(--lcars-on-color);
-      --sidebar-icon-color: var(--lcars-on-color);
-    }
-    /* The bars start after the elbow and a gap of 4px */
-    BAR::after {
-      inset-inline-start: calc(var(--lcars-corner) + 20px);
-    }
-    TITLE {
-      font-size: 24px;
-      padding-inline-start: 6px;
-      padding-inline-start: 10px;
     }
   }
 
 uix:
-  # The rounding follows the reading direction: 22px on the start side
-  uix-drawer: |
-    :host {
-      --lcars-start: calc(14px + 8px * var(--scale-direction, 1));
-      --lcars-end: calc(14px - 8px * var(--scale-direction, 1));
-      --ha-card-border-radius: var(--lcars-start) var(--lcars-end) var(--lcars-end) var(--lcars-start);
-      --ha-section-border-radius: var(--ha-card-border-radius);
-    }
   uix-sidebar: |
-    /* Every menu item is a coloured block, so all text and icons use the dark colour */
-    :host {
-      background: var(--lcars-background);
-      --sidebar-text-color: var(--lcars-on-color);
-      --sidebar-icon-color: var(--lcars-on-color);
-      --sidebar-selected-icon-color: var(--lcars-on-color);
-      --sidebar-menu-button-text-color: var(--lcars-on-color);
-      --sidebar-menu-button-background-color: transparent;
-      --ha-sidebar-expanded-item-width: 100%;
-      --divider-color: transparent;
-    }
-    /* The part with the title. Its two layers form the upper elbow (::before) and the
-       start of the elbow under it (::after), with the bars of the header in between. */
-    .menu {
-      position: relative;
-      z-index: 0;
-      overflow: visible !important;
-      padding-bottom: 14px !important;
-      width: 100% !important;
-      text-transform: uppercase;
-    }
-    .menu::before, .menu::after {
-      content: "";
-      position: absolute;
-      z-index: -1;
-      inset-inline: 0;
-      transform: scaleX(var(--scale-direction, 1));
-      background: var(--lcars-frame);
-      pointer-events: none;
-    }
-    .menu::before {
-      top: 0;
-      bottom: 12px;
-      border-bottom-left-radius: 40px;
-    }
-    .menu::after {
-      bottom: -30px;
-      height: 38px;
-      border-top-left-radius: 40px;
-    }
-    .panels-list {
-      margin-top: 34px;
-    }
     .wrapper {
       background: var(--lcars-deep);
     }
-    /* Home Assistant fades the ends of a long menu, which would dim the blocks */
-    .fade-top, .fade-bottom {
-      display: none;
-    }
-    ha-list-nav {
-      margin-block: 0 !important;
-      background: var(--lcars-background);
-    }
     ha-list-item-button {
-      position: relative;
-      width: 100% !important;
-      margin: 0 0 4px !important;
-      border-radius: 0 !important;
-      --ha-row-item-min-height: 46px !important;
       background: var(--lcars-block);
     }
     /* The colours of the blocks repeat, so new menu items get a colour as well */
@@ -320,17 +97,6 @@ uix:
     ha-list-item-button:nth-child(4n + 3) { background: var(--lcars-aux); }
     .after-spacer ha-list-item-button { background: var(--lcars-muted); }
     ha-list-item-button.selected { background: var(--lcars-current) !important; }
-    /* Hide the selection layer of Home Assistant, the block has its own colour */
-    ha-list-item-button.selected::before { opacity: 0 !important; }
-    ha-list-item-button::part(headline) {
-      text-transform: uppercase;
-      text-align: end;
-      letter-spacing: calc(.02em + .02em * var(--scale-direction, 1));
-    }
-    ha-list-item-button .item-text {
-      font-size: 17px !important;
-      padding-inline-end: 12px;
-    }
     /* Number codes, for decoration only. The empty text after the slash keeps them silent
        in screen readers. Browsers that do not know the slash use the first line. */
     :host([expanded]) .before-spacer ha-list-item-button::after {

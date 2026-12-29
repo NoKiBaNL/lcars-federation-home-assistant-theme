@@ -17,6 +17,13 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import build  # noqa: E402
 
+THEMES = {
+    "Enterprise 1701-D",
+    "Enterprise 1701-E",
+    "Enterprise 1701-E Nemesis",
+    "Titan 80102",
+    "Voyager 74656",
+}
 E_COLORS = "src/colors/enterprise-1701-e.yaml"
 
 
@@ -60,7 +67,7 @@ class BuildTest(unittest.TestCase):
 
     def test_names_and_values(self) -> None:
         themes = self.themes()
-        self.assertEqual(set(themes), {"Enterprise 1701-E", "Enterprise 1701-D"})
+        self.assertEqual(set(themes), THEMES)
         for name, theme in themes.items():
             self.assertEqual(theme["uix-theme"], name)
             self.assertEqual(list(theme["modes"]), ["dark"])
@@ -90,7 +97,8 @@ class BuildTest(unittest.TestCase):
                 with self.subTest(f"{path.name}: {rule}"):
                     self.assertIn("* var(--lcars-motion, 1))", rule)
             quiet = text.count("@media (prefers-reduced-motion: no-preference)")
-            self.assertEqual(quiet > 0, "animation:" in text, path.name)
+            if "animation:" in text:
+                self.assertGreater(quiet, 0, path.name)
 
     def test_all_reading_directions(self) -> None:
         for path in (ROOT / "src").rglob("*.yaml"):
@@ -114,6 +122,20 @@ class BuildTest(unittest.TestCase):
         after = self.themes()
         self.assertNotEqual(before["Enterprise 1701-E"], after["Enterprise 1701-E"])
         self.assertEqual(before["Enterprise 1701-D"], after["Enterprise 1701-D"])
+
+    def test_part(self) -> None:
+        shape = "src/shapes/voyager-74656.yaml"
+        self.edit("src/parts/elbow.yaml", "height: 22px", "height: 23px")
+        themes = self.themes()
+        self.assertIn("height: 23px", themes["Voyager 74656"]["uix-root"])
+        self.assertNotIn("height: 23px", themes["Enterprise 1701-D"]["uix-root"])
+        self.edit(shape, "part: elbow", "part: ../elbow")
+        self.assert_error("there is no part named")
+
+    def test_shape_replaces_shared_value(self) -> None:
+        themes = self.themes()
+        self.assertEqual(themes["Titan 80102"]["ha-card-border-width"], "2px")
+        self.assertEqual(themes["Voyager 74656"]["ha-card-border-width"], "0px")
 
     def test_extra_colour_file(self) -> None:
         source = self.root / "src/colors/enterprise-1701-d.yaml"

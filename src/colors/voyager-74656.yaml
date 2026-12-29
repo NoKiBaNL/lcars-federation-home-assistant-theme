@@ -1,0 +1,26 @@
+# Colours of Voyager
+#
+# The explanation is in src/colors/enterprise-1701-e.yaml.
+#
+# To make a theme of your own, copy this file, change the name and the colours and
+# run: python scripts/build.py
+theme: Voyager 74656
+shape: voyager-74656
+colors:
+  background: "#000000"   # Page background
+  on-color: "#000000"     # Text and icons on a coloured block
+  text: "#70B5FF"         # Main text on the background
+  frame: "#828CAD"        # Elbows and main bars
+  block: "#CC9966"        # First block colour: menu and buttons
+  aux: "#99CCFF"          # Second block colour, inactive items
+  deep: "#74788B"         # Lines and quiet blocks
+  active: "#FFBB33"       # Active items, titles, main buttons
+  current: "#FFE1CA"      # The selected menu item
+  muted: "#BEC2CF"        # Quiet actions
+  accent: "#2288FF"       # Media and accents
+  success: "#94B300"      # Success, home, closed
+  warning: "#FB9004"      # Warnings, open doors
+  error: "#FF4D29"        # Errors and alarms
+  unavailable: "#8A8D9C"  # Unavailable or disabled items
+  # Keep the quotes around "off", because YAML reads off without quotes as false
+  "off": "#1B2233"        # Surface of cards and switched-off items

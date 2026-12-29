@@ -1,11 +1,20 @@
-# LCARS Enterprise 1701 themes for Home Assistant
+# LCARS Federation Home Assistant Theme
 
-Two dark themes that turn Home Assistant into a starship console.
+Five dark themes that turn Home Assistant into a starship console.
 
-| Enterprise 1701-E | Enterprise 1701-D |
+| Enterprise 1701-E | Enterprise 1701-E Nemesis |
 | --- | --- |
-| ![Enterprise 1701-E on a laptop](docs/images/1701-e-laptop.png) | ![Enterprise 1701-D on a laptop](docs/images/1701-d-laptop.png) |
-| Thick segmented bars, double elbows and number codes, in orange, mauve and salmon. Inspired by the ship in *First Contact*. | A title between two lines, rounded menu tabs and pills, in bright orange, blue, lilac and yellow. Inspired by *The Next Generation*. |
+| ![Enterprise 1701-E on a laptop](docs/images/1701-e-laptop.png) | ![Enterprise 1701-E Nemesis on a laptop](docs/images/nemesis-laptop.png) |
+| Thick segmented bars, double elbows and number codes, in orange, mauve and salmon. Inspired by the ship in *First Contact*. | Long bars, wide elbows and round pills, in deep blue with sand and orange. Inspired by the same ship in *Nemesis*. |
+
+| Enterprise 1701-D | Voyager 74656 |
+| --- | --- |
+| ![Enterprise 1701-D on a laptop](docs/images/1701-d-laptop.png) | ![Voyager 74656 on a laptop](docs/images/voyager-laptop.png) |
+| A title between two lines, rounded menu tabs and pills, in bright orange, blue, lilac and yellow. Inspired by *The Next Generation*. | High, calm menu blocks, tiles with one round side and a small display in the bars, in silver, gold and blue. Inspired by *Voyager*. |
+
+| Titan 80102 | |
+| --- | --- |
+| ![Titan 80102 on a laptop](docs/images/titan-laptop.png) | Hollow blocks with thin lines, sharp corners and small lights in the bars, in grey, white, salmon and blue. Inspired by the last season of *Picard*. |
 
 - Works on phones, tablets, foldables and laptops
 - Works in every language of Home Assistant, also from right to left
@@ -14,15 +23,19 @@ Two dark themes that turn Home Assistant into a starship console.
 - No scripts, no tracking and no external downloads; the font is built in
 - Works on its own, and gets the full LCARS frame with the free [UI eXtension (UIX)](https://github.com/Lint-Free-Technology/uix) integration
 
-**Contents:** [Screenshots](#screenshots) · [Requirements](#requirements) · [Installation](#installation) · [Example dashboard](#example-dashboard) · [Change the colours](#change-the-colours) · [Change the shapes](#change-the-shapes) · [Motion](#motion) · [Update and uninstall](#update-and-uninstall) · [Troubleshooting](#troubleshooting) · [Tested with](#tested-with) · [Known limits](#known-limits) · [Development](#development) · [License](#license)
+**Contents:** [Screenshots](#screenshots) · [Requirements](#requirements) · [Installation](#installation) · [Example dashboard](#example-dashboard) · [Change the colours](#change-the-colours) · [Change the shapes](#change-the-shapes) · [Motion](#motion) · [Update and uninstall](#update-and-uninstall) · [Troubleshooting](#troubleshooting) · [Tested with](#tested-with) · [Known limits](#known-limits) · [Development](#development) · [Credits](#credits) · [License](#license)
 
 ## Screenshots
 
 ### Phone
 
-| 1701-E | 1701-D |
+| 1701-E | Nemesis | 1701-D |
+| --- | --- | --- |
+| <img src="docs/images/1701-e-phone.png" width="240" alt="1701-E on a phone"> | <img src="docs/images/nemesis-phone.png" width="240" alt="Nemesis on a phone"> | <img src="docs/images/1701-d-phone.png" width="240" alt="1701-D on a phone"> |
+
+| Voyager | Titan |
 | --- | --- |
-| <img src="docs/images/1701-e-phone.png" width="280" alt="1701-E on a phone"> | <img src="docs/images/1701-d-phone.png" width="280" alt="1701-D on a phone"> |
+| <img src="docs/images/voyager-phone.png" width="240" alt="Voyager on a phone"> | <img src="docs/images/titan-phone.png" width="240" alt="Titan on a phone"> |
 
 ### Tablet
 
@@ -37,6 +50,10 @@ Two dark themes that turn Home Assistant into a starship console.
 | ![Cards in 1701-E](docs/images/1701-e-controls.png) | ![Cards in 1701-D](docs/images/1701-d-controls.png) |
 | ![Settings in 1701-E](docs/images/1701-e-settings.png) | ![Settings in 1701-D](docs/images/1701-d-settings.png) |
 | ![Dialog in 1701-E](docs/images/1701-e-dialog.png) | ![Dialog in 1701-D](docs/images/1701-d-dialog.png) |
+
+| Nemesis | Voyager | Titan |
+| --- | --- | --- |
+| ![Cards in Nemesis](docs/images/nemesis-controls.png) | ![Cards in Voyager](docs/images/voyager-controls.png) | ![Cards in Titan](docs/images/titan-controls.png) |
 
 ## Requirements
 
@@ -75,14 +92,14 @@ Choose one of the two ways.
      themes: !include_dir_merge_named themes
    ```
 
-2. Go to **Settings > Marketplace** and search for **LCARS Enterprise 1701**.
+2. Go to **Settings > Marketplace** and search for **LCARS Federation**. If you do not find it, search for **LCARS**. The project was called **LCARS Enterprise 1701** before.
 3. Open the theme, select **Install**, check the version and select **Install** again.
 
 Home Assistant loads the themes right away.
 
 #### By hand
 
-1. Download [`themes/enterprise-1701.yaml`](themes/enterprise-1701.yaml).
+1. Download [`themes/enterprise-1701.yaml`](themes/enterprise-1701.yaml). It holds all five themes. The file keeps the first name of the project, so that updates keep working.
 2. Open your Home Assistant configuration folder. This is the folder that holds `configuration.yaml`.
 3. Create a folder named `themes` if there is none, and put the file in it.
 4. Check that `configuration.yaml` has these lines:
@@ -97,11 +114,16 @@ Home Assistant loads the themes right away.
 ### Step 3. Choose a theme
 
 1. Select your name at the bottom of the sidebar.
-2. Under **Theme**, choose **Enterprise 1701-E** or **Enterprise 1701-D**.
+2. Under **Theme**, choose one of the five:
+   - **Enterprise 1701-D**
+   - **Enterprise 1701-E**
+   - **Enterprise 1701-E Nemesis**
+   - **Titan 80102**
+   - **Voyager 74656**
 
 ![Choose the theme in your profile](docs/images/choose-theme.png)
 
-LCARS is a dark design, so both themes only have a dark mode. They stay dark on a device that uses light mode.
+LCARS is a dark design, so all themes only have a dark mode. They stay dark on a device that uses light mode.
 
 To make a theme the default for everyone, run this action once in **Settings > Tools > Actions**:
 
@@ -166,6 +188,18 @@ Each theme has one list of 16 colours. Everything else follows from that list, s
 
 ![Colours of 1701-D](docs/images/colors-1701-d.png)
 
+**Enterprise 1701-E Nemesis**
+
+![Colours of Nemesis](docs/images/colors-nemesis.png)
+
+**Voyager 74656**
+
+![Colours of Voyager](docs/images/colors-voyager.png)
+
+**Titan 80102**
+
+![Colours of Titan](docs/images/colors-titan.png)
+
 ### Option A. Make your own version in Home Assistant
 
 You only need a text editor, such as the File editor app. Work in a copy, because an update replaces the original file.
@@ -187,12 +221,12 @@ You only need a text editor, such as the File editor app. Work in a copy, becaus
 
    ```yaml
          # ---- YOUR COLOURS: change the values between the quotes ----
-         lcars-background: &t1_background "#000000"
-         lcars-frame: &t1_frame "#4FA3A5"
-         lcars-block: &t1_block "#7FC4B8"
+         lcars-background: &t3_background "#000000"
+         lcars-frame: &t3_frame "#4FA3A5"
+         lcars-block: &t3_block "#7FC4B8"
    ```
 
-   Keep the part that starts with `&`. It is what passes your colour on to the rest of the theme.
+   Keep the part that starts with `&`. The number after the `t` is different for each theme. It is what passes your colour on to the rest of the theme.
 
 6. Save the file, go to **Settings > Tools > Actions** and run `frontend.reload_themes`.
 7. Choose **My LCARS** in your profile.
@@ -220,7 +254,7 @@ This is the best way if you know Git, want to share your version or want to make
 
    ```yaml
    theme: My Ship              # The name in Home Assistant, must be unique
-   shape: enterprise-1701-d    # Or enterprise-1701-e
+   shape: enterprise-1701-d    # Or another file in src/shapes, without .yaml
    colors:
      frame: "#FF9900"
      # ...
@@ -234,7 +268,7 @@ This is the best way if you know Git, want to share your version or want to make
 
 6. Copy `themes/enterprise-1701.yaml` to your Home Assistant and run `frontend.reload_themes`.
 
-The script stops with a clear message if a colour is missing, misspelled or not valid. The two original colour files always keep their own shape, so changing one theme never changes the other.
+The script stops with a clear message if a colour is missing, misspelled or not valid. The original colour files always keep their own shape, so changing one theme never changes the other.
 
 ### Tips for good colours
 
@@ -260,23 +294,24 @@ uix:
 
 ## Change the shapes
 
-The shape files are `src/shapes/enterprise-1701-e.yaml` and `src/shapes/enterprise-1701-d.yaml`. They hold no colour values, only colour names such as `var(--lcars-frame)`. After a change, run `python scripts/build.py`.
+Each theme has a shape file in `src/shapes`. The four shapes with double elbows share `src/parts/elbow.yaml`. These files hold no colour values, only colour names such as `var(--lcars-frame)`. After a change, run `python scripts/build.py`.
 
 | What | Where |
 | --- | --- |
-| Rounding of cards and dialogs | `ha-card-border-radius` and `ha-dialog-border-radius` under `variables` |
+| Rounding of cards and dialogs | `lcars-round-start`, `lcars-round-end` and `ha-dialog-border-radius` under `variables` |
 | Cap and edge of tiles | `lcars-tile-...` under `variables` |
 | Bars in the header | the percentages in the gradients under `header` |
+| Height of the bars and size of the elbows | `lcars-bar-upper`, `lcars-bar-lower` and `lcars-elbow` under `variables` |
 | Menu | `uix-sidebar` |
 | Number codes in 1701-E | the `content:` lines in `uix-sidebar` |
 
-Font size, header height and everything else that both themes share are in `src/template.yaml`.
+Font size, header height and everything else that all themes share are in `src/template.yaml`.
 
 ## Motion
 
 With UIX, the themes move a little:
 
-![Moving bars, menu and alarm in both themes](docs/images/motion.gif)
+![Moving bars, menu and alarm in 1701-E and 1701-D](docs/images/motion.gif)
 
 | What | When |
 | --- | --- |
@@ -317,7 +352,7 @@ The pulse only works on tile cards that use the state colour. If you set a colou
 
 ## Tested with
 
-Home Assistant 2026.12.3 and UIX 10.0.0, both themes, at 27 window sizes from 320 to 2560 pixels wide:
+Home Assistant 2026.12.3 and UIX 10.0.0, all five themes, at 27 window sizes from 320 to 2560 pixels wide:
 
 | Browser engine | Version | Used by |
 | --- | --- | --- |
@@ -343,6 +378,7 @@ In each engine we checked the layout, the font, the header and menu, switching a
 src/template.yaml     shared base
 src/colors/           one colour file per theme
 src/shapes/           one shape file per theme
+src/parts/            styles that several shapes share
 scripts/build.py      builds the theme file
 themes/               the result, do not edit by hand
 tests/                tests for the script and the colours
@@ -361,6 +397,12 @@ yamllint .
 GitHub scans every change, and the whole project once a week, with SonarQube and CodeQL. The SonarQube scan fails on any open issue. It runs on a temporary server, so it needs no account.
 
 The build script reads local files only. The theme holds no scripts, no templates that read your entities and no links to other servers.
+
+## Credits
+
+- LCARS was designed by Michael Okuda for *Star Trek: The Next Generation*.
+- The colours of Nemesis, Voyager and Titan, and the idea for their bars, come from the themes of [TheLCARS.com](https://www.thelcars.com) by Jim Robertus. The styles in this project are our own and hold no code or images from that site.
+- The look of 1701-D is inspired by the [LCARS page of Dino Ignacio](http://dinoignacio.com/lcars/).
 
 ## License
 

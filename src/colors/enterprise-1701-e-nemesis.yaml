@@ -1,0 +1,26 @@
+# Colours of Enterprise 1701-E in the film Nemesis
+#
+# The explanation is in src/colors/enterprise-1701-e.yaml.
+#
+# To make a theme of your own, copy this file, change the name and the colours and
+# run: python scripts/build.py
+theme: Enterprise 1701-E Nemesis
+shape: enterprise-1701-e-nemesis
+colors:
+  background: "#000000"   # Page background
+  on-color: "#000000"     # Text and icons on a coloured block
+  text: "#B4D0FF"         # Main text on the background
+  frame: "#2F6FFF"        # Elbows and main bars
+  block: "#D29270"        # First block colour: menu and buttons
+  aux: "#6699FF"          # Second block colour, inactive items
+  deep: "#77779A"         # Lines and quiet blocks
+  active: "#88BBFF"       # Active items, titles, main buttons
+  current: "#FF8833"      # The selected menu item
+  muted: "#FFCC99"        # Quiet actions
+  accent: "#CC6666"       # Media and accents
+  success: "#99CC33"      # Success, home, closed
+  warning: "#FFB84D"      # Warnings, open doors
+  error: "#FF5533"        # Errors and alarms
+  unavailable: "#8585A3"  # Unavailable or disabled items
+  # Keep the quotes around "off", because YAML reads off without quotes as false
+  "off": "#0D1A40"        # Surface of cards and switched-off items

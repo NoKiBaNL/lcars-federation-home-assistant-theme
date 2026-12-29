@@ -5,7 +5,7 @@ set -euo pipefail
 
 SERVER="http://localhost:9000"
 SCANNER="sonarsource/sonar-scanner-cli@sha256:8bb84373f00346f9a579adb7ccb2999f8cd050ab7167fa9ae08a16069de03c84"
-PROJECT="lcars-enterprise-1701"
+PROJECT="lcars-federation-home-assistant-theme"
 
 echo "Waiting for SonarQube"
 for attempt in $(seq 90); do

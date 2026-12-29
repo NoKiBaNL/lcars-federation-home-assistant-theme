@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.2.0
+
+- New name: LCARS Federation Home Assistant Theme, because there are now more ships than the Enterprise. Your chosen theme, your own copies and the updates keep working
+- New theme: Voyager 74656
+- New theme: Enterprise 1701-E Nemesis
+- New theme: Titan 80102
+- For developers: shared styles are now in one place, in `src/template.yaml` and `src/parts`
+- Enterprise 1701-E and Enterprise 1701-D look the same as before
+- If you made your own copy of a theme, it does not change. In the new file the colours of 1701-E start with `&t3_` instead of `&t1_`
+
 ## 1.1.1
 
 - Phones: the first tab no longer lies on the coloured corner, and the corner grows with a camera cut-out in landscape
