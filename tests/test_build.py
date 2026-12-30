@@ -125,10 +125,10 @@ class BuildTest(unittest.TestCase):
 
     def test_part(self) -> None:
         shape = "src/shapes/voyager-74656.yaml"
-        self.edit("src/parts/elbow.yaml", "height: 22px", "height: 23px")
+        self.edit("src/parts/elbow.yaml", "width: 20px", "width: 21px")
         themes = self.themes()
-        self.assertIn("height: 23px", themes["Voyager 74656"]["uix-root"])
-        self.assertNotIn("height: 23px", themes["Enterprise 1701-D"]["uix-root"])
+        self.assertIn("width: 21px", themes["Voyager 74656"]["uix-root"])
+        self.assertNotIn("width: 21px", themes["Enterprise 1701-D"]["uix-root"])
         self.edit(shape, "part: elbow", "part: ../elbow")
         self.assert_error("there is no part named")
 

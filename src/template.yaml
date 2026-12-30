@@ -315,7 +315,8 @@ header: |
     border-bottom-width: 0 !important;
   }
   BAR.has-sub-row .sub-row {
-    margin-bottom: var(--lcars-bars);
+    /* 5px extra: the tabs do not touch the bars, and the bars lie on whole pixels */
+    margin-bottom: calc(var(--lcars-bars) + 5px);
     border-bottom: 0;
   }
   BAR.has-sub-row ROW::before, BAR.has-sub-row ROW::after {

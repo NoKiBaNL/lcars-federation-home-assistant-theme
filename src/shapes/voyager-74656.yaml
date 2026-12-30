@@ -10,9 +10,9 @@ name: voyager-74656
 part: elbow
 
 variables:
-  # Height of the two bars. Together with the gap of 4px they take 22px.
-  lcars-bar-upper: 9px
-  lcars-bar-lower: 9px
+  # Height of the two bars, a multiple of 4px
+  lcars-bar-upper: 8px
+  lcars-bar-lower: 8px
   lcars-elbow: 52px
   # Rounding of cards, on the side where the text starts and on the other side
   lcars-round-start: 4px
@@ -46,24 +46,24 @@ header: |
         var(--lcars-frame) 0 18%, var(--lcars-background) 18% calc(18% + 4px),
         var(--lcars-active) calc(18% + 4px) 38%, var(--lcars-background) 38% calc(38% + 4px),
         var(--lcars-accent) calc(38% + 4px) 44%, var(--lcars-background) 44% calc(44% + 4px),
-        var(--lcars-frame) calc(44% + 4px)) left top / 100% 9px no-repeat,
+        var(--lcars-frame) calc(44% + 4px)) left top / 100% var(--lcars-bar-upper) no-repeat,
       linear-gradient(90deg,
         var(--lcars-frame) 0 18%, var(--lcars-background) 18% calc(18% + 4px),
         var(--lcars-current) calc(18% + 4px) 38%, var(--lcars-background) 38% calc(38% + 4px),
         var(--lcars-accent) calc(38% + 4px) 44%, var(--lcars-background) 44% calc(44% + 4px),
-        var(--lcars-frame) calc(44% + 4px)) left bottom / 100% 9px no-repeat;
+        var(--lcars-frame) calc(44% + 4px)) left bottom / 100% var(--lcars-bar-lower) no-repeat;
   }
   /* The blocks that dim from time to time, see "Motion" in src/template.yaml */
   @media (prefers-reduced-motion: no-preference) {
     ROW::before {
       background:
-        linear-gradient(90deg, transparent calc(18% + 4px), var(--lcars-background) calc(18% + 4px) 38%, transparent 38%) left top / 100% 9px no-repeat,
-        linear-gradient(90deg, transparent calc(38% + 4px), var(--lcars-background) calc(38% + 4px) 44%, transparent 44%) left bottom / 100% 9px no-repeat;
+        linear-gradient(90deg, transparent calc(18% + 4px), var(--lcars-background) calc(18% + 4px) 38%, transparent 38%) left top / 100% var(--lcars-bar-upper) no-repeat,
+        linear-gradient(90deg, transparent calc(38% + 4px), var(--lcars-background) calc(38% + 4px) 44%, transparent 44%) left bottom / 100% var(--lcars-bar-lower) no-repeat;
     }
     ROW::after {
       background:
-        linear-gradient(90deg, transparent calc(38% + 4px), var(--lcars-background) calc(38% + 4px) 44%, transparent 44%) left top / 100% 9px no-repeat,
-        linear-gradient(90deg, transparent calc(18% + 4px), var(--lcars-background) calc(18% + 4px) 38%, transparent 38%) left bottom / 100% 9px no-repeat;
+        linear-gradient(90deg, transparent calc(38% + 4px), var(--lcars-background) calc(38% + 4px) 44%, transparent 44%) left top / 100% var(--lcars-bar-upper) no-repeat,
+        linear-gradient(90deg, transparent calc(18% + 4px), var(--lcars-background) calc(18% + 4px) 38%, transparent 38%) left bottom / 100% var(--lcars-bar-lower) no-repeat;
     }
   }
   /* On phones only the upper bar is left, so the display gets the height of that bar */
@@ -77,7 +77,7 @@ header: |
           var(--lcars-frame) 0 18%, var(--lcars-background) 18% calc(18% + 4px),
           var(--lcars-active) calc(18% + 4px) 38%, var(--lcars-background) 38% calc(38% + 4px),
           var(--lcars-accent) calc(38% + 4px) 44%, var(--lcars-background) 44% calc(44% + 4px),
-          var(--lcars-frame) calc(44% + 4px)) left top / 100% 9px no-repeat;
+          var(--lcars-frame) calc(44% + 4px)) left top / 100% var(--lcars-bar-upper) no-repeat;
     }
   }
 

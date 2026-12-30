@@ -9,9 +9,9 @@ name: titan-80102
 part: elbow
 
 variables:
-  # Height of the two bars. Together with the gap of 4px they take 22px.
-  lcars-bar-upper: 9px
-  lcars-bar-lower: 9px
+  # Height of the two bars, a multiple of 4px
+  lcars-bar-upper: 8px
+  lcars-bar-lower: 8px
   lcars-elbow: 44px
   # Rounding of cards, on the side where the text starts and on the other side
   lcars-round-start: 4px
@@ -50,13 +50,13 @@ header: |
         var(--lcars-text) calc(10% + 4px) 27%, var(--lcars-background) 27% calc(27% + 4px),
         var(--lcars-deep) calc(27% + 4px) 35%, var(--lcars-background) 35% calc(35% + 4px),
         var(--lcars-muted) calc(35% + 4px) 94%, var(--lcars-background) 94% calc(94% + 4px),
-        var(--lcars-deep) calc(94% + 4px)) left top / 100% 9px no-repeat,
+        var(--lcars-deep) calc(94% + 4px)) left top / 100% var(--lcars-bar-upper) no-repeat,
       linear-gradient(90deg,
         var(--lcars-frame) 0 10%, var(--lcars-background) 10% calc(10% + 4px),
         var(--lcars-text) calc(10% + 4px) 27%, var(--lcars-background) 27% calc(27% + 4px),
         var(--lcars-deep) calc(27% + 4px) 35%, var(--lcars-background) 35% calc(35% + 4px),
         var(--lcars-frame) calc(35% + 4px) 94%, var(--lcars-background) 94% calc(94% + 4px),
-        var(--lcars-deep) calc(94% + 4px)) left bottom / 100% 9px no-repeat;
+        var(--lcars-deep) calc(94% + 4px)) left bottom / 100% var(--lcars-bar-lower) no-repeat;
   }
   /* Hollow tabs. The selected tab is filled. */
   BAR ha-tab-group-tab {
@@ -73,13 +73,13 @@ header: |
   @media (prefers-reduced-motion: no-preference) {
     ROW::before {
       background:
-        linear-gradient(90deg, transparent calc(10% + 4px), var(--lcars-background) calc(10% + 4px) 27%, transparent 27%) left top / 100% 9px no-repeat,
-        linear-gradient(90deg, transparent calc(27% + 4px), var(--lcars-background) calc(27% + 4px) 35%, transparent 35%) left bottom / 100% 9px no-repeat;
+        linear-gradient(90deg, transparent calc(10% + 4px), var(--lcars-background) calc(10% + 4px) 27%, transparent 27%) left top / 100% var(--lcars-bar-upper) no-repeat,
+        linear-gradient(90deg, transparent calc(27% + 4px), var(--lcars-background) calc(27% + 4px) 35%, transparent 35%) left bottom / 100% var(--lcars-bar-lower) no-repeat;
     }
     ROW::after {
       background:
-        linear-gradient(90deg, transparent calc(27% + 4px), var(--lcars-background) calc(27% + 4px) 35%, transparent 35%) left top / 100% 9px no-repeat,
-        linear-gradient(90deg, transparent calc(10% + 4px), var(--lcars-background) calc(10% + 4px) 27%, transparent 27%) left bottom / 100% 9px no-repeat;
+        linear-gradient(90deg, transparent calc(27% + 4px), var(--lcars-background) calc(27% + 4px) 35%, transparent 35%) left top / 100% var(--lcars-bar-upper) no-repeat,
+        linear-gradient(90deg, transparent calc(10% + 4px), var(--lcars-background) calc(10% + 4px) 27%, transparent 27%) left bottom / 100% var(--lcars-bar-lower) no-repeat;
     }
   }
   /* On phones only the upper bar is left, so the display gets the height of that bar */
@@ -96,7 +96,7 @@ header: |
           var(--lcars-text) calc(10% + 4px) 27%, var(--lcars-background) 27% calc(27% + 4px),
           var(--lcars-deep) calc(27% + 4px) 35%, var(--lcars-background) 35% calc(35% + 4px),
           var(--lcars-muted) calc(35% + 4px) 94%, var(--lcars-background) 94% calc(94% + 4px),
-          var(--lcars-deep) calc(94% + 4px)) left top / 100% 9px no-repeat;
+          var(--lcars-deep) calc(94% + 4px)) left top / 100% var(--lcars-bar-upper) no-repeat;
     }
   }
 

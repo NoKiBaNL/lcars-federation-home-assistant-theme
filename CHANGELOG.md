@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.1
+
+- The menu and the bars at the top now join exactly, also on screens that show the page at 125% or 150%, such as many Chromebooks and laptops. This was off by one pixel in all themes
+- The bars are a little thicker in Enterprise 1701-E and a little thinner in Voyager, Nemesis and Titan
+- The line under the tabs in Settings no longer touches the bars
+- Enterprise 1701-E: the end of the bar on phones has the right colour
+
 ## 1.2.0
 
 - New name: LCARS Federation Home Assistant Theme, because there are now more ships than the Enterprise. Your chosen theme, your own copies and the updates keep working

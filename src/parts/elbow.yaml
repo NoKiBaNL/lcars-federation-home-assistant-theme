@@ -1,11 +1,14 @@
 # Double elbows: the menu ends in an upper and a lower elbow, with two bars next to them
 # under the title. Shapes that use this file have the line "part: elbow".
 #
-# The shape draws the blocks of the bars as the background of BAR::after, 22px high with
+# The shape draws the blocks of the bars as the background of BAR::after, with
 # the upper bar at the top and the lower bar at the bottom. It sets these variables:
 #   lcars-bar-upper  height of the upper bar
-#   lcars-bar-lower  height of the lower bar. The two bars and a gap of 4px take 22px.
+#   lcars-bar-lower  height of the lower bar. The gap between the bars is 4px.
 #   lcars-elbow      radius of the outside of the elbows
+#
+# All edges of the bars and elbows lie on a multiple of 4px. Screens that show a page at 125%,
+# 150% or 175% then get whole pixels, so the menu and the bars join without a visible seam.
 #
 # The rules in the shape files count here as well. See src/template.yaml for the words
 # BAR, ROW and TITLE.
@@ -22,38 +25,39 @@ header: |
     position: absolute;
     inset-inline: 0;
     bottom: 0;
-    height: 22px;
+    height: calc(var(--lcars-bar-upper) + 4px + var(--lcars-bar-lower));
     pointer-events: none;
     transform: scaleX(var(--scale-direction, 1));
   }
   @media (prefers-reduced-motion: no-preference) {
     ROW::before, ROW::after {
-      height: 22px;
+      height: calc(var(--lcars-bar-upper) + 4px + var(--lcars-bar-lower));
     }
   }
   /* Wide screens, with the menu next to the page: the inner curves where the menu meets
      the bars, one above the bars and one below. Each radial gradient leaves out a quarter
-     of a circle. The step from 17.5px to 18px keeps the edge smooth. */
+     of a circle. The step from 19.5px to 20px keeps the edge smooth. The gradients are 2px
+     higher than the curve and lie under the bars there, so that no line shows between them. */
   @media (min-width: 871px) {
     BAR::before {
       content: "";
       position: absolute;
       inset-inline-start: 0;
       transform: scaleX(var(--scale-direction, 1));
-      bottom: -18px;
-      width: 18px;
-      height: 58px;
+      bottom: -20px;
+      width: 20px;
+      height: calc(var(--lcars-bar-upper) + 4px + var(--lcars-bar-lower) + 40px);
       pointer-events: none;
       background:
-        radial-gradient(circle at 100% 0, transparent 17.5px, var(--lcars-frame) 18px) left top / 18px 18px no-repeat,
-        radial-gradient(circle at 100% 100%, transparent 17.5px, var(--lcars-frame) 18px) left bottom / 18px 18px no-repeat;
+        radial-gradient(circle at 100% 0, transparent 19.5px, var(--lcars-frame) 20px) left top / 20px 22px no-repeat,
+        radial-gradient(circle at 100% 100%, transparent 19.5px, var(--lcars-frame) 20px) left bottom / 20px 22px no-repeat;
     }
   }
   /* Phones and small tablets, where Home Assistant hides the menu: the header gets an
      elbow of its own behind the menu button, and thinner bars. */
   @media (max-width: 870px) {
     BAR {
-      --lcars-bars: 14px;
+      --lcars-bars: calc(var(--lcars-bar-upper) + 4px);
     }
     BAR::after {
       height: var(--lcars-bar-upper);
@@ -95,6 +99,8 @@ uix:
       z-index: 0;
       overflow: visible !important;
       padding-bottom: 14px !important;
+      /* Home Assistant has an invisible line of 1px here, which would move the elbows up */
+      border-bottom: none !important;
       width: 100% !important;
       text-transform: uppercase;
     }

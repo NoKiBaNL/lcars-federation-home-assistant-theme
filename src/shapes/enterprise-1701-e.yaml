@@ -24,8 +24,8 @@ name: enterprise-1701-e
 part: elbow
 
 variables:
-  # Height of the two bars. Together with the gap of 4px they take 22px.
-  lcars-bar-upper: 10px
+  # Height of the two bars, a multiple of 4px
+  lcars-bar-upper: 12px
   lcars-bar-lower: 8px
   lcars-elbow: 40px
   # Rounding of cards, on the side where the text starts and on the other side
@@ -52,35 +52,35 @@ header: |
   /* The two segmented bars. A gradient in which each colour stops where the next one
      starts gives hard blocks. The dark parts of 4px are the gaps between the blocks.
      Percentages follow the screen width, the gaps do not. Layers from top to bottom: end
-     cap and blocks of the upper bar (10px), end cap and blocks of the lower bar (8px). */
+     cap and blocks of the upper bar, end cap and blocks of the lower bar. */
   BAR::after {
     background:
-      radial-gradient(circle at 0 50%, var(--lcars-block) 5px, transparent 5.5px) right top / 5px 10px no-repeat,
+      radial-gradient(circle at 0 50%, var(--lcars-block) 6px, transparent 6.5px) right top / 6px var(--lcars-bar-upper) no-repeat,
       linear-gradient(90deg,
         var(--lcars-frame) 0 34%, var(--lcars-background) 34% calc(34% + 4px),
         var(--lcars-deep) calc(34% + 4px) 40%, var(--lcars-background) 40% calc(40% + 4px),
         var(--lcars-frame) calc(40% + 4px) 78%, var(--lcars-background) 78% calc(78% + 4px),
         var(--lcars-aux) calc(78% + 4px) 90%, var(--lcars-background) 90% calc(90% + 4px),
-        var(--lcars-block) calc(90% + 4px) calc(100% - 9px), transparent calc(100% - 9px)) left top / 100% 10px no-repeat,
-      radial-gradient(circle at 0 50%, var(--lcars-aux) 4px, transparent 4.5px) right bottom / 4px 8px no-repeat,
+        var(--lcars-block) calc(90% + 4px) calc(100% - 10px), var(--lcars-background) calc(100% - 10px)) left top / 100% var(--lcars-bar-upper) no-repeat,
+      radial-gradient(circle at 0 50%, var(--lcars-aux) 4px, transparent 4.5px) right bottom / 4px var(--lcars-bar-lower) no-repeat,
       linear-gradient(90deg,
         var(--lcars-frame) 0 20%, var(--lcars-background) 20% calc(20% + 4px),
         var(--lcars-block) calc(20% + 4px) 52%, var(--lcars-background) 52% calc(52% + 4px),
         var(--lcars-warning) calc(52% + 4px) 56%, var(--lcars-background) 56% calc(56% + 4px),
         var(--lcars-deep) calc(56% + 4px) 88%, var(--lcars-background) 88% calc(88% + 4px),
-        var(--lcars-aux) calc(88% + 4px) calc(100% - 8px), transparent calc(100% - 8px)) left bottom / 100% 8px no-repeat;
+        var(--lcars-aux) calc(88% + 4px) calc(100% - 8px), transparent calc(100% - 8px)) left bottom / 100% var(--lcars-bar-lower) no-repeat;
   }
   /* The blocks that dim from time to time, see "Motion" in src/template.yaml */
   @media (prefers-reduced-motion: no-preference) {
     ROW::before {
       background:
-        linear-gradient(90deg, transparent calc(34% + 4px), var(--lcars-background) calc(34% + 4px) 40%, transparent 40%) left top / 100% 10px no-repeat,
-        linear-gradient(90deg, transparent calc(20% + 4px), var(--lcars-background) calc(20% + 4px) 52%, transparent 52%) left bottom / 100% 8px no-repeat;
+        linear-gradient(90deg, transparent calc(34% + 4px), var(--lcars-background) calc(34% + 4px) 40%, transparent 40%) left top / 100% var(--lcars-bar-upper) no-repeat,
+        linear-gradient(90deg, transparent calc(20% + 4px), var(--lcars-background) calc(20% + 4px) 52%, transparent 52%) left bottom / 100% var(--lcars-bar-lower) no-repeat;
     }
     ROW::after {
       background:
-        linear-gradient(90deg, transparent calc(78% + 4px), var(--lcars-background) calc(78% + 4px) 90%, transparent 90%) left top / 100% 10px no-repeat,
-        linear-gradient(90deg, transparent calc(52% + 4px), var(--lcars-background) calc(52% + 4px) 56%, transparent 56%) left bottom / 100% 8px no-repeat;
+        linear-gradient(90deg, transparent calc(78% + 4px), var(--lcars-background) calc(78% + 4px) 90%, transparent 90%) left top / 100% var(--lcars-bar-upper) no-repeat,
+        linear-gradient(90deg, transparent calc(52% + 4px), var(--lcars-background) calc(52% + 4px) 56%, transparent 56%) left bottom / 100% var(--lcars-bar-lower) no-repeat;
     }
   }
 

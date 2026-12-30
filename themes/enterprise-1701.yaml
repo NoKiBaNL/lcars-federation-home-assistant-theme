@@ -115,7 +115,8 @@
       position: relative;
       z-index: 0;
       overflow: visible !important;
-      padding-bottom: 14px !important;
+      padding-bottom: 12px !important;
+      border-bottom: none !important;
       width: 100% !important;
       text-transform: uppercase;
     }
@@ -129,7 +130,7 @@
     }
     .menu::before {
       top: 0;
-      bottom: 14px;
+      bottom: 12px;
       border-radius: 24px 0 0 24px;
       background: var(--lcars-frame);
     }
@@ -217,7 +218,7 @@
       border-bottom-width: 0 !important;
     }
     .top-app-bar.has-sub-row .sub-row {
-      margin-bottom: var(--lcars-bars);
+      margin-bottom: calc(var(--lcars-bars) + 5px);
       border-bottom: 0;
     }
     .top-app-bar.has-sub-row .row::before, .top-app-bar.has-sub-row .row::after {
@@ -279,7 +280,7 @@
       inset-inline: 6px 0;
       transform: scaleX(var(--scale-direction, 1));
       top: 0;
-      bottom: 14px;
+      bottom: 12px;
       pointer-events: none;
       border: solid var(--lcars-frame);
       border-width: 4px 0;
@@ -472,7 +473,7 @@
       border-bottom-width: 0 !important;
     }
     .header.has-sub-row .sub-row {
-      margin-bottom: var(--lcars-bars);
+      margin-bottom: calc(var(--lcars-bars) + 5px);
       border-bottom: 0;
     }
     .header.has-sub-row .toolbar::before, .header.has-sub-row .toolbar::after {
@@ -534,7 +535,7 @@
       inset-inline: 6px 0;
       transform: scaleX(var(--scale-direction, 1));
       top: 0;
-      bottom: 14px;
+      bottom: 12px;
       pointer-events: none;
       border: solid var(--lcars-frame);
       border-width: 4px 0;
@@ -823,8 +824,8 @@
   ha-badge-border-radius: "18px"
   ha-tooltip-border-radius: "4px"
   # Shape
-  lcars-bar-upper: "9px"
-  lcars-bar-lower: "9px"
+  lcars-bar-upper: "8px"
+  lcars-bar-lower: "8px"
   lcars-elbow: "60px"
   lcars-round-start: "26px"
   lcars-round-end: "26px"
@@ -913,6 +914,7 @@
       z-index: 0;
       overflow: visible !important;
       padding-bottom: 14px !important;
+      border-bottom: none !important;
       width: 100% !important;
       text-transform: uppercase;
     }
@@ -1013,7 +1015,7 @@
       border-bottom-width: 0 !important;
     }
     .top-app-bar.has-sub-row .sub-row {
-      margin-bottom: var(--lcars-bars);
+      margin-bottom: calc(var(--lcars-bars) + 5px);
       border-bottom: 0;
     }
     .top-app-bar.has-sub-row .row::before, .top-app-bar.has-sub-row .row::after {
@@ -1073,13 +1075,13 @@
       position: absolute;
       inset-inline: 0;
       bottom: 0;
-      height: 22px;
+      height: calc(var(--lcars-bar-upper) + 4px + var(--lcars-bar-lower));
       pointer-events: none;
       transform: scaleX(var(--scale-direction, 1));
     }
     @media (prefers-reduced-motion: no-preference) {
       .row::before, .row::after {
-        height: 22px;
+        height: calc(var(--lcars-bar-upper) + 4px + var(--lcars-bar-lower));
       }
     }
     @media (min-width: 871px) {
@@ -1088,18 +1090,18 @@
         position: absolute;
         inset-inline-start: 0;
         transform: scaleX(var(--scale-direction, 1));
-        bottom: -18px;
-        width: 18px;
-        height: 58px;
+        bottom: -20px;
+        width: 20px;
+        height: calc(var(--lcars-bar-upper) + 4px + var(--lcars-bar-lower) + 40px);
         pointer-events: none;
         background:
-          radial-gradient(circle at 100% 0, transparent 17.5px, var(--lcars-frame) 18px) left top / 18px 18px no-repeat,
-          radial-gradient(circle at 100% 100%, transparent 17.5px, var(--lcars-frame) 18px) left bottom / 18px 18px no-repeat;
+          radial-gradient(circle at 100% 0, transparent 19.5px, var(--lcars-frame) 20px) left top / 20px 22px no-repeat,
+          radial-gradient(circle at 100% 100%, transparent 19.5px, var(--lcars-frame) 20px) left bottom / 20px 22px no-repeat;
       }
     }
     @media (max-width: 870px) {
       .top-app-bar {
-        --lcars-bars: 14px;
+        --lcars-bars: calc(var(--lcars-bar-upper) + 4px);
       }
       .top-app-bar::after {
         height: var(--lcars-bar-upper);
@@ -1132,30 +1134,30 @@
     }
     .top-app-bar::after {
       background:
-        linear-gradient(90deg, transparent calc(50% + 4px), var(--lcars-text) calc(50% + 4px) 66%, transparent 66%) left 0 top 13px / 100% 4px no-repeat,
+        linear-gradient(90deg, transparent calc(50% + 4px), var(--lcars-text) calc(50% + 4px) 66%, transparent 66%) left bottom 4px / 100% 4px no-repeat,
         linear-gradient(90deg,
           var(--lcars-frame) 0 46%, var(--lcars-background) 46% calc(46% + 4px),
           var(--lcars-muted) calc(46% + 4px) 50%, var(--lcars-background) 50% calc(50% + 4px),
           var(--lcars-aux) calc(50% + 4px) 66%, var(--lcars-background) 66% calc(66% + 4px),
           var(--lcars-frame) calc(66% + 4px) 95%, var(--lcars-background) 95% calc(95% + 4px),
-          var(--lcars-deep) calc(95% + 4px)) left top / 100% 9px no-repeat,
+          var(--lcars-deep) calc(95% + 4px)) left top / 100% var(--lcars-bar-upper) no-repeat,
         linear-gradient(90deg,
           var(--lcars-frame) 0 46%, var(--lcars-background) 46% calc(46% + 4px),
           var(--lcars-current) calc(46% + 4px) 50%, var(--lcars-background) 50% calc(50% + 4px),
           var(--lcars-background) calc(50% + 4px) 66%, var(--lcars-background) 66% calc(66% + 4px),
           var(--lcars-frame) calc(66% + 4px) 95%, var(--lcars-background) 95% calc(95% + 4px),
-          var(--lcars-deep) calc(95% + 4px)) left bottom / 100% 9px no-repeat;
+          var(--lcars-deep) calc(95% + 4px)) left bottom / 100% var(--lcars-bar-lower) no-repeat;
     }
     @media (prefers-reduced-motion: no-preference) {
       .row::before {
         background:
-          linear-gradient(90deg, transparent calc(46% + 4px), var(--lcars-background) calc(46% + 4px) 50%, transparent 50%) left top / 100% 9px no-repeat,
-          linear-gradient(90deg, transparent calc(66% + 4px), var(--lcars-background) calc(66% + 4px) 95%, transparent 95%) left bottom / 100% 9px no-repeat;
+          linear-gradient(90deg, transparent calc(46% + 4px), var(--lcars-background) calc(46% + 4px) 50%, transparent 50%) left top / 100% var(--lcars-bar-upper) no-repeat,
+          linear-gradient(90deg, transparent calc(66% + 4px), var(--lcars-background) calc(66% + 4px) 95%, transparent 95%) left bottom / 100% var(--lcars-bar-lower) no-repeat;
       }
       .row::after {
         background:
-          linear-gradient(90deg, transparent calc(50% + 4px), var(--lcars-background) calc(50% + 4px) 66%, transparent 66%) left top / 100% 9px no-repeat,
-          linear-gradient(90deg, transparent calc(46% + 4px), var(--lcars-background) calc(46% + 4px) 50%, transparent 50%) left bottom / 100% 9px no-repeat;
+          linear-gradient(90deg, transparent calc(50% + 4px), var(--lcars-background) calc(50% + 4px) 66%, transparent 66%) left top / 100% var(--lcars-bar-upper) no-repeat,
+          linear-gradient(90deg, transparent calc(46% + 4px), var(--lcars-background) calc(46% + 4px) 50%, transparent 50%) left bottom / 100% var(--lcars-bar-lower) no-repeat;
       }
     }
   uix-dialog: |
@@ -1314,7 +1316,7 @@
       border-bottom-width: 0 !important;
     }
     .header.has-sub-row .sub-row {
-      margin-bottom: var(--lcars-bars);
+      margin-bottom: calc(var(--lcars-bars) + 5px);
       border-bottom: 0;
     }
     .header.has-sub-row .toolbar::before, .header.has-sub-row .toolbar::after {
@@ -1374,13 +1376,13 @@
       position: absolute;
       inset-inline: 0;
       bottom: 0;
-      height: 22px;
+      height: calc(var(--lcars-bar-upper) + 4px + var(--lcars-bar-lower));
       pointer-events: none;
       transform: scaleX(var(--scale-direction, 1));
     }
     @media (prefers-reduced-motion: no-preference) {
       .toolbar::before, .toolbar::after {
-        height: 22px;
+        height: calc(var(--lcars-bar-upper) + 4px + var(--lcars-bar-lower));
       }
     }
     @media (min-width: 871px) {
@@ -1389,18 +1391,18 @@
         position: absolute;
         inset-inline-start: 0;
         transform: scaleX(var(--scale-direction, 1));
-        bottom: -18px;
-        width: 18px;
-        height: 58px;
+        bottom: -20px;
+        width: 20px;
+        height: calc(var(--lcars-bar-upper) + 4px + var(--lcars-bar-lower) + 40px);
         pointer-events: none;
         background:
-          radial-gradient(circle at 100% 0, transparent 17.5px, var(--lcars-frame) 18px) left top / 18px 18px no-repeat,
-          radial-gradient(circle at 100% 100%, transparent 17.5px, var(--lcars-frame) 18px) left bottom / 18px 18px no-repeat;
+          radial-gradient(circle at 100% 0, transparent 19.5px, var(--lcars-frame) 20px) left top / 20px 22px no-repeat,
+          radial-gradient(circle at 100% 100%, transparent 19.5px, var(--lcars-frame) 20px) left bottom / 20px 22px no-repeat;
       }
     }
     @media (max-width: 870px) {
       .header {
-        --lcars-bars: 14px;
+        --lcars-bars: calc(var(--lcars-bar-upper) + 4px);
       }
       .header::after {
         height: var(--lcars-bar-upper);
@@ -1433,30 +1435,30 @@
     }
     .header::after {
       background:
-        linear-gradient(90deg, transparent calc(50% + 4px), var(--lcars-text) calc(50% + 4px) 66%, transparent 66%) left 0 top 13px / 100% 4px no-repeat,
+        linear-gradient(90deg, transparent calc(50% + 4px), var(--lcars-text) calc(50% + 4px) 66%, transparent 66%) left bottom 4px / 100% 4px no-repeat,
         linear-gradient(90deg,
           var(--lcars-frame) 0 46%, var(--lcars-background) 46% calc(46% + 4px),
           var(--lcars-muted) calc(46% + 4px) 50%, var(--lcars-background) 50% calc(50% + 4px),
           var(--lcars-aux) calc(50% + 4px) 66%, var(--lcars-background) 66% calc(66% + 4px),
           var(--lcars-frame) calc(66% + 4px) 95%, var(--lcars-background) 95% calc(95% + 4px),
-          var(--lcars-deep) calc(95% + 4px)) left top / 100% 9px no-repeat,
+          var(--lcars-deep) calc(95% + 4px)) left top / 100% var(--lcars-bar-upper) no-repeat,
         linear-gradient(90deg,
           var(--lcars-frame) 0 46%, var(--lcars-background) 46% calc(46% + 4px),
           var(--lcars-current) calc(46% + 4px) 50%, var(--lcars-background) 50% calc(50% + 4px),
           var(--lcars-background) calc(50% + 4px) 66%, var(--lcars-background) 66% calc(66% + 4px),
           var(--lcars-frame) calc(66% + 4px) 95%, var(--lcars-background) 95% calc(95% + 4px),
-          var(--lcars-deep) calc(95% + 4px)) left bottom / 100% 9px no-repeat;
+          var(--lcars-deep) calc(95% + 4px)) left bottom / 100% var(--lcars-bar-lower) no-repeat;
     }
     @media (prefers-reduced-motion: no-preference) {
       .toolbar::before {
         background:
-          linear-gradient(90deg, transparent calc(46% + 4px), var(--lcars-background) calc(46% + 4px) 50%, transparent 50%) left top / 100% 9px no-repeat,
-          linear-gradient(90deg, transparent calc(66% + 4px), var(--lcars-background) calc(66% + 4px) 95%, transparent 95%) left bottom / 100% 9px no-repeat;
+          linear-gradient(90deg, transparent calc(46% + 4px), var(--lcars-background) calc(46% + 4px) 50%, transparent 50%) left top / 100% var(--lcars-bar-upper) no-repeat,
+          linear-gradient(90deg, transparent calc(66% + 4px), var(--lcars-background) calc(66% + 4px) 95%, transparent 95%) left bottom / 100% var(--lcars-bar-lower) no-repeat;
       }
       .toolbar::after {
         background:
-          linear-gradient(90deg, transparent calc(50% + 4px), var(--lcars-background) calc(50% + 4px) 66%, transparent 66%) left top / 100% 9px no-repeat,
-          linear-gradient(90deg, transparent calc(46% + 4px), var(--lcars-background) calc(46% + 4px) 50%, transparent 50%) left bottom / 100% 9px no-repeat;
+          linear-gradient(90deg, transparent calc(50% + 4px), var(--lcars-background) calc(50% + 4px) 66%, transparent 66%) left top / 100% var(--lcars-bar-upper) no-repeat,
+          linear-gradient(90deg, transparent calc(46% + 4px), var(--lcars-background) calc(46% + 4px) 50%, transparent 50%) left bottom / 100% var(--lcars-bar-lower) no-repeat;
       }
     }
 
@@ -1691,7 +1693,7 @@
   ha-badge-border-radius: "18px"
   ha-tooltip-border-radius: "4px"
   # Shape
-  lcars-bar-upper: "10px"
+  lcars-bar-upper: "12px"
   lcars-bar-lower: "8px"
   lcars-elbow: "40px"
   lcars-round-start: "22px"
@@ -1780,6 +1782,7 @@
       z-index: 0;
       overflow: visible !important;
       padding-bottom: 14px !important;
+      border-bottom: none !important;
       width: 100% !important;
       text-transform: uppercase;
     }
@@ -1888,7 +1891,7 @@
       border-bottom-width: 0 !important;
     }
     .top-app-bar.has-sub-row .sub-row {
-      margin-bottom: var(--lcars-bars);
+      margin-bottom: calc(var(--lcars-bars) + 5px);
       border-bottom: 0;
     }
     .top-app-bar.has-sub-row .row::before, .top-app-bar.has-sub-row .row::after {
@@ -1948,13 +1951,13 @@
       position: absolute;
       inset-inline: 0;
       bottom: 0;
-      height: 22px;
+      height: calc(var(--lcars-bar-upper) + 4px + var(--lcars-bar-lower));
       pointer-events: none;
       transform: scaleX(var(--scale-direction, 1));
     }
     @media (prefers-reduced-motion: no-preference) {
       .row::before, .row::after {
-        height: 22px;
+        height: calc(var(--lcars-bar-upper) + 4px + var(--lcars-bar-lower));
       }
     }
     @media (min-width: 871px) {
@@ -1963,18 +1966,18 @@
         position: absolute;
         inset-inline-start: 0;
         transform: scaleX(var(--scale-direction, 1));
-        bottom: -18px;
-        width: 18px;
-        height: 58px;
+        bottom: -20px;
+        width: 20px;
+        height: calc(var(--lcars-bar-upper) + 4px + var(--lcars-bar-lower) + 40px);
         pointer-events: none;
         background:
-          radial-gradient(circle at 100% 0, transparent 17.5px, var(--lcars-frame) 18px) left top / 18px 18px no-repeat,
-          radial-gradient(circle at 100% 100%, transparent 17.5px, var(--lcars-frame) 18px) left bottom / 18px 18px no-repeat;
+          radial-gradient(circle at 100% 0, transparent 19.5px, var(--lcars-frame) 20px) left top / 20px 22px no-repeat,
+          radial-gradient(circle at 100% 100%, transparent 19.5px, var(--lcars-frame) 20px) left bottom / 20px 22px no-repeat;
       }
     }
     @media (max-width: 870px) {
       .top-app-bar {
-        --lcars-bars: 14px;
+        --lcars-bars: calc(var(--lcars-bar-upper) + 4px);
       }
       .top-app-bar::after {
         height: var(--lcars-bar-upper);
@@ -2007,31 +2010,31 @@
     }
     .top-app-bar::after {
       background:
-        radial-gradient(circle at 0 50%, var(--lcars-block) 5px, transparent 5.5px) right top / 5px 10px no-repeat,
+        radial-gradient(circle at 0 50%, var(--lcars-block) 6px, transparent 6.5px) right top / 6px var(--lcars-bar-upper) no-repeat,
         linear-gradient(90deg,
           var(--lcars-frame) 0 34%, var(--lcars-background) 34% calc(34% + 4px),
           var(--lcars-deep) calc(34% + 4px) 40%, var(--lcars-background) 40% calc(40% + 4px),
           var(--lcars-frame) calc(40% + 4px) 78%, var(--lcars-background) 78% calc(78% + 4px),
           var(--lcars-aux) calc(78% + 4px) 90%, var(--lcars-background) 90% calc(90% + 4px),
-          var(--lcars-block) calc(90% + 4px) calc(100% - 9px), transparent calc(100% - 9px)) left top / 100% 10px no-repeat,
-        radial-gradient(circle at 0 50%, var(--lcars-aux) 4px, transparent 4.5px) right bottom / 4px 8px no-repeat,
+          var(--lcars-block) calc(90% + 4px) calc(100% - 10px), var(--lcars-background) calc(100% - 10px)) left top / 100% var(--lcars-bar-upper) no-repeat,
+        radial-gradient(circle at 0 50%, var(--lcars-aux) 4px, transparent 4.5px) right bottom / 4px var(--lcars-bar-lower) no-repeat,
         linear-gradient(90deg,
           var(--lcars-frame) 0 20%, var(--lcars-background) 20% calc(20% + 4px),
           var(--lcars-block) calc(20% + 4px) 52%, var(--lcars-background) 52% calc(52% + 4px),
           var(--lcars-warning) calc(52% + 4px) 56%, var(--lcars-background) 56% calc(56% + 4px),
           var(--lcars-deep) calc(56% + 4px) 88%, var(--lcars-background) 88% calc(88% + 4px),
-          var(--lcars-aux) calc(88% + 4px) calc(100% - 8px), transparent calc(100% - 8px)) left bottom / 100% 8px no-repeat;
+          var(--lcars-aux) calc(88% + 4px) calc(100% - 8px), transparent calc(100% - 8px)) left bottom / 100% var(--lcars-bar-lower) no-repeat;
     }
     @media (prefers-reduced-motion: no-preference) {
       .row::before {
         background:
-          linear-gradient(90deg, transparent calc(34% + 4px), var(--lcars-background) calc(34% + 4px) 40%, transparent 40%) left top / 100% 10px no-repeat,
-          linear-gradient(90deg, transparent calc(20% + 4px), var(--lcars-background) calc(20% + 4px) 52%, transparent 52%) left bottom / 100% 8px no-repeat;
+          linear-gradient(90deg, transparent calc(34% + 4px), var(--lcars-background) calc(34% + 4px) 40%, transparent 40%) left top / 100% var(--lcars-bar-upper) no-repeat,
+          linear-gradient(90deg, transparent calc(20% + 4px), var(--lcars-background) calc(20% + 4px) 52%, transparent 52%) left bottom / 100% var(--lcars-bar-lower) no-repeat;
       }
       .row::after {
         background:
-          linear-gradient(90deg, transparent calc(78% + 4px), var(--lcars-background) calc(78% + 4px) 90%, transparent 90%) left top / 100% 10px no-repeat,
-          linear-gradient(90deg, transparent calc(52% + 4px), var(--lcars-background) calc(52% + 4px) 56%, transparent 56%) left bottom / 100% 8px no-repeat;
+          linear-gradient(90deg, transparent calc(78% + 4px), var(--lcars-background) calc(78% + 4px) 90%, transparent 90%) left top / 100% var(--lcars-bar-upper) no-repeat,
+          linear-gradient(90deg, transparent calc(52% + 4px), var(--lcars-background) calc(52% + 4px) 56%, transparent 56%) left bottom / 100% var(--lcars-bar-lower) no-repeat;
       }
     }
   uix-dialog: |
@@ -2190,7 +2193,7 @@
       border-bottom-width: 0 !important;
     }
     .header.has-sub-row .sub-row {
-      margin-bottom: var(--lcars-bars);
+      margin-bottom: calc(var(--lcars-bars) + 5px);
       border-bottom: 0;
     }
     .header.has-sub-row .toolbar::before, .header.has-sub-row .toolbar::after {
@@ -2250,13 +2253,13 @@
       position: absolute;
       inset-inline: 0;
       bottom: 0;
-      height: 22px;
+      height: calc(var(--lcars-bar-upper) + 4px + var(--lcars-bar-lower));
       pointer-events: none;
       transform: scaleX(var(--scale-direction, 1));
     }
     @media (prefers-reduced-motion: no-preference) {
       .toolbar::before, .toolbar::after {
-        height: 22px;
+        height: calc(var(--lcars-bar-upper) + 4px + var(--lcars-bar-lower));
       }
     }
     @media (min-width: 871px) {
@@ -2265,18 +2268,18 @@
         position: absolute;
         inset-inline-start: 0;
         transform: scaleX(var(--scale-direction, 1));
-        bottom: -18px;
-        width: 18px;
-        height: 58px;
+        bottom: -20px;
+        width: 20px;
+        height: calc(var(--lcars-bar-upper) + 4px + var(--lcars-bar-lower) + 40px);
         pointer-events: none;
         background:
-          radial-gradient(circle at 100% 0, transparent 17.5px, var(--lcars-frame) 18px) left top / 18px 18px no-repeat,
-          radial-gradient(circle at 100% 100%, transparent 17.5px, var(--lcars-frame) 18px) left bottom / 18px 18px no-repeat;
+          radial-gradient(circle at 100% 0, transparent 19.5px, var(--lcars-frame) 20px) left top / 20px 22px no-repeat,
+          radial-gradient(circle at 100% 100%, transparent 19.5px, var(--lcars-frame) 20px) left bottom / 20px 22px no-repeat;
       }
     }
     @media (max-width: 870px) {
       .header {
-        --lcars-bars: 14px;
+        --lcars-bars: calc(var(--lcars-bar-upper) + 4px);
       }
       .header::after {
         height: var(--lcars-bar-upper);
@@ -2309,31 +2312,31 @@
     }
     .header::after {
       background:
-        radial-gradient(circle at 0 50%, var(--lcars-block) 5px, transparent 5.5px) right top / 5px 10px no-repeat,
+        radial-gradient(circle at 0 50%, var(--lcars-block) 6px, transparent 6.5px) right top / 6px var(--lcars-bar-upper) no-repeat,
         linear-gradient(90deg,
           var(--lcars-frame) 0 34%, var(--lcars-background) 34% calc(34% + 4px),
           var(--lcars-deep) calc(34% + 4px) 40%, var(--lcars-background) 40% calc(40% + 4px),
           var(--lcars-frame) calc(40% + 4px) 78%, var(--lcars-background) 78% calc(78% + 4px),
           var(--lcars-aux) calc(78% + 4px) 90%, var(--lcars-background) 90% calc(90% + 4px),
-          var(--lcars-block) calc(90% + 4px) calc(100% - 9px), transparent calc(100% - 9px)) left top / 100% 10px no-repeat,
-        radial-gradient(circle at 0 50%, var(--lcars-aux) 4px, transparent 4.5px) right bottom / 4px 8px no-repeat,
+          var(--lcars-block) calc(90% + 4px) calc(100% - 10px), var(--lcars-background) calc(100% - 10px)) left top / 100% var(--lcars-bar-upper) no-repeat,
+        radial-gradient(circle at 0 50%, var(--lcars-aux) 4px, transparent 4.5px) right bottom / 4px var(--lcars-bar-lower) no-repeat,
         linear-gradient(90deg,
           var(--lcars-frame) 0 20%, var(--lcars-background) 20% calc(20% + 4px),
           var(--lcars-block) calc(20% + 4px) 52%, var(--lcars-background) 52% calc(52% + 4px),
           var(--lcars-warning) calc(52% + 4px) 56%, var(--lcars-background) 56% calc(56% + 4px),
           var(--lcars-deep) calc(56% + 4px) 88%, var(--lcars-background) 88% calc(88% + 4px),
-          var(--lcars-aux) calc(88% + 4px) calc(100% - 8px), transparent calc(100% - 8px)) left bottom / 100% 8px no-repeat;
+          var(--lcars-aux) calc(88% + 4px) calc(100% - 8px), transparent calc(100% - 8px)) left bottom / 100% var(--lcars-bar-lower) no-repeat;
     }
     @media (prefers-reduced-motion: no-preference) {
       .toolbar::before {
         background:
-          linear-gradient(90deg, transparent calc(34% + 4px), var(--lcars-background) calc(34% + 4px) 40%, transparent 40%) left top / 100% 10px no-repeat,
-          linear-gradient(90deg, transparent calc(20% + 4px), var(--lcars-background) calc(20% + 4px) 52%, transparent 52%) left bottom / 100% 8px no-repeat;
+          linear-gradient(90deg, transparent calc(34% + 4px), var(--lcars-background) calc(34% + 4px) 40%, transparent 40%) left top / 100% var(--lcars-bar-upper) no-repeat,
+          linear-gradient(90deg, transparent calc(20% + 4px), var(--lcars-background) calc(20% + 4px) 52%, transparent 52%) left bottom / 100% var(--lcars-bar-lower) no-repeat;
       }
       .toolbar::after {
         background:
-          linear-gradient(90deg, transparent calc(78% + 4px), var(--lcars-background) calc(78% + 4px) 90%, transparent 90%) left top / 100% 10px no-repeat,
-          linear-gradient(90deg, transparent calc(52% + 4px), var(--lcars-background) calc(52% + 4px) 56%, transparent 56%) left bottom / 100% 8px no-repeat;
+          linear-gradient(90deg, transparent calc(78% + 4px), var(--lcars-background) calc(78% + 4px) 90%, transparent 90%) left top / 100% var(--lcars-bar-upper) no-repeat,
+          linear-gradient(90deg, transparent calc(52% + 4px), var(--lcars-background) calc(52% + 4px) 56%, transparent 56%) left bottom / 100% var(--lcars-bar-lower) no-repeat;
       }
     }
 
@@ -2567,8 +2570,8 @@
   ha-badge-border-radius: "18px"
   ha-tooltip-border-radius: "4px"
   # Shape
-  lcars-bar-upper: "9px"
-  lcars-bar-lower: "9px"
+  lcars-bar-upper: "8px"
+  lcars-bar-lower: "8px"
   lcars-elbow: "44px"
   lcars-round-start: "4px"
   lcars-round-end: "4px"
@@ -2660,6 +2663,7 @@
       z-index: 0;
       overflow: visible !important;
       padding-bottom: 14px !important;
+      border-bottom: none !important;
       width: 100% !important;
       text-transform: uppercase;
     }
@@ -2763,7 +2767,7 @@
       border-bottom-width: 0 !important;
     }
     .top-app-bar.has-sub-row .sub-row {
-      margin-bottom: var(--lcars-bars);
+      margin-bottom: calc(var(--lcars-bars) + 5px);
       border-bottom: 0;
     }
     .top-app-bar.has-sub-row .row::before, .top-app-bar.has-sub-row .row::after {
@@ -2823,13 +2827,13 @@
       position: absolute;
       inset-inline: 0;
       bottom: 0;
-      height: 22px;
+      height: calc(var(--lcars-bar-upper) + 4px + var(--lcars-bar-lower));
       pointer-events: none;
       transform: scaleX(var(--scale-direction, 1));
     }
     @media (prefers-reduced-motion: no-preference) {
       .row::before, .row::after {
-        height: 22px;
+        height: calc(var(--lcars-bar-upper) + 4px + var(--lcars-bar-lower));
       }
     }
     @media (min-width: 871px) {
@@ -2838,18 +2842,18 @@
         position: absolute;
         inset-inline-start: 0;
         transform: scaleX(var(--scale-direction, 1));
-        bottom: -18px;
-        width: 18px;
-        height: 58px;
+        bottom: -20px;
+        width: 20px;
+        height: calc(var(--lcars-bar-upper) + 4px + var(--lcars-bar-lower) + 40px);
         pointer-events: none;
         background:
-          radial-gradient(circle at 100% 0, transparent 17.5px, var(--lcars-frame) 18px) left top / 18px 18px no-repeat,
-          radial-gradient(circle at 100% 100%, transparent 17.5px, var(--lcars-frame) 18px) left bottom / 18px 18px no-repeat;
+          radial-gradient(circle at 100% 0, transparent 19.5px, var(--lcars-frame) 20px) left top / 20px 22px no-repeat,
+          radial-gradient(circle at 100% 100%, transparent 19.5px, var(--lcars-frame) 20px) left bottom / 20px 22px no-repeat;
       }
     }
     @media (max-width: 870px) {
       .top-app-bar {
-        --lcars-bars: 14px;
+        --lcars-bars: calc(var(--lcars-bar-upper) + 4px);
       }
       .top-app-bar::after {
         height: var(--lcars-bar-upper);
@@ -2893,13 +2897,13 @@
           var(--lcars-text) calc(10% + 4px) 27%, var(--lcars-background) 27% calc(27% + 4px),
           var(--lcars-deep) calc(27% + 4px) 35%, var(--lcars-background) 35% calc(35% + 4px),
           var(--lcars-muted) calc(35% + 4px) 94%, var(--lcars-background) 94% calc(94% + 4px),
-          var(--lcars-deep) calc(94% + 4px)) left top / 100% 9px no-repeat,
+          var(--lcars-deep) calc(94% + 4px)) left top / 100% var(--lcars-bar-upper) no-repeat,
         linear-gradient(90deg,
           var(--lcars-frame) 0 10%, var(--lcars-background) 10% calc(10% + 4px),
           var(--lcars-text) calc(10% + 4px) 27%, var(--lcars-background) 27% calc(27% + 4px),
           var(--lcars-deep) calc(27% + 4px) 35%, var(--lcars-background) 35% calc(35% + 4px),
           var(--lcars-frame) calc(35% + 4px) 94%, var(--lcars-background) 94% calc(94% + 4px),
-          var(--lcars-deep) calc(94% + 4px)) left bottom / 100% 9px no-repeat;
+          var(--lcars-deep) calc(94% + 4px)) left bottom / 100% var(--lcars-bar-lower) no-repeat;
     }
     .top-app-bar ha-tab-group-tab {
       box-shadow: inset 0 0 0 2px var(--lcars-frame);
@@ -2914,13 +2918,13 @@
     @media (prefers-reduced-motion: no-preference) {
       .row::before {
         background:
-          linear-gradient(90deg, transparent calc(10% + 4px), var(--lcars-background) calc(10% + 4px) 27%, transparent 27%) left top / 100% 9px no-repeat,
-          linear-gradient(90deg, transparent calc(27% + 4px), var(--lcars-background) calc(27% + 4px) 35%, transparent 35%) left bottom / 100% 9px no-repeat;
+          linear-gradient(90deg, transparent calc(10% + 4px), var(--lcars-background) calc(10% + 4px) 27%, transparent 27%) left top / 100% var(--lcars-bar-upper) no-repeat,
+          linear-gradient(90deg, transparent calc(27% + 4px), var(--lcars-background) calc(27% + 4px) 35%, transparent 35%) left bottom / 100% var(--lcars-bar-lower) no-repeat;
       }
       .row::after {
         background:
-          linear-gradient(90deg, transparent calc(27% + 4px), var(--lcars-background) calc(27% + 4px) 35%, transparent 35%) left top / 100% 9px no-repeat,
-          linear-gradient(90deg, transparent calc(10% + 4px), var(--lcars-background) calc(10% + 4px) 27%, transparent 27%) left bottom / 100% 9px no-repeat;
+          linear-gradient(90deg, transparent calc(27% + 4px), var(--lcars-background) calc(27% + 4px) 35%, transparent 35%) left top / 100% var(--lcars-bar-upper) no-repeat,
+          linear-gradient(90deg, transparent calc(10% + 4px), var(--lcars-background) calc(10% + 4px) 27%, transparent 27%) left bottom / 100% var(--lcars-bar-lower) no-repeat;
       }
     }
     @media (max-width: 870px) {
@@ -2936,7 +2940,7 @@
             var(--lcars-text) calc(10% + 4px) 27%, var(--lcars-background) 27% calc(27% + 4px),
             var(--lcars-deep) calc(27% + 4px) 35%, var(--lcars-background) 35% calc(35% + 4px),
             var(--lcars-muted) calc(35% + 4px) 94%, var(--lcars-background) 94% calc(94% + 4px),
-            var(--lcars-deep) calc(94% + 4px)) left top / 100% 9px no-repeat;
+            var(--lcars-deep) calc(94% + 4px)) left top / 100% var(--lcars-bar-upper) no-repeat;
       }
     }
   uix-dialog: |
@@ -3095,7 +3099,7 @@
       border-bottom-width: 0 !important;
     }
     .header.has-sub-row .sub-row {
-      margin-bottom: var(--lcars-bars);
+      margin-bottom: calc(var(--lcars-bars) + 5px);
       border-bottom: 0;
     }
     .header.has-sub-row .toolbar::before, .header.has-sub-row .toolbar::after {
@@ -3155,13 +3159,13 @@
       position: absolute;
       inset-inline: 0;
       bottom: 0;
-      height: 22px;
+      height: calc(var(--lcars-bar-upper) + 4px + var(--lcars-bar-lower));
       pointer-events: none;
       transform: scaleX(var(--scale-direction, 1));
     }
     @media (prefers-reduced-motion: no-preference) {
       .toolbar::before, .toolbar::after {
-        height: 22px;
+        height: calc(var(--lcars-bar-upper) + 4px + var(--lcars-bar-lower));
       }
     }
     @media (min-width: 871px) {
@@ -3170,18 +3174,18 @@
         position: absolute;
         inset-inline-start: 0;
         transform: scaleX(var(--scale-direction, 1));
-        bottom: -18px;
-        width: 18px;
-        height: 58px;
+        bottom: -20px;
+        width: 20px;
+        height: calc(var(--lcars-bar-upper) + 4px + var(--lcars-bar-lower) + 40px);
         pointer-events: none;
         background:
-          radial-gradient(circle at 100% 0, transparent 17.5px, var(--lcars-frame) 18px) left top / 18px 18px no-repeat,
-          radial-gradient(circle at 100% 100%, transparent 17.5px, var(--lcars-frame) 18px) left bottom / 18px 18px no-repeat;
+          radial-gradient(circle at 100% 0, transparent 19.5px, var(--lcars-frame) 20px) left top / 20px 22px no-repeat,
+          radial-gradient(circle at 100% 100%, transparent 19.5px, var(--lcars-frame) 20px) left bottom / 20px 22px no-repeat;
       }
     }
     @media (max-width: 870px) {
       .header {
-        --lcars-bars: 14px;
+        --lcars-bars: calc(var(--lcars-bar-upper) + 4px);
       }
       .header::after {
         height: var(--lcars-bar-upper);
@@ -3225,13 +3229,13 @@
           var(--lcars-text) calc(10% + 4px) 27%, var(--lcars-background) 27% calc(27% + 4px),
           var(--lcars-deep) calc(27% + 4px) 35%, var(--lcars-background) 35% calc(35% + 4px),
           var(--lcars-muted) calc(35% + 4px) 94%, var(--lcars-background) 94% calc(94% + 4px),
-          var(--lcars-deep) calc(94% + 4px)) left top / 100% 9px no-repeat,
+          var(--lcars-deep) calc(94% + 4px)) left top / 100% var(--lcars-bar-upper) no-repeat,
         linear-gradient(90deg,
           var(--lcars-frame) 0 10%, var(--lcars-background) 10% calc(10% + 4px),
           var(--lcars-text) calc(10% + 4px) 27%, var(--lcars-background) 27% calc(27% + 4px),
           var(--lcars-deep) calc(27% + 4px) 35%, var(--lcars-background) 35% calc(35% + 4px),
           var(--lcars-frame) calc(35% + 4px) 94%, var(--lcars-background) 94% calc(94% + 4px),
-          var(--lcars-deep) calc(94% + 4px)) left bottom / 100% 9px no-repeat;
+          var(--lcars-deep) calc(94% + 4px)) left bottom / 100% var(--lcars-bar-lower) no-repeat;
     }
     .header ha-tab-group-tab {
       box-shadow: inset 0 0 0 2px var(--lcars-frame);
@@ -3246,13 +3250,13 @@
     @media (prefers-reduced-motion: no-preference) {
       .toolbar::before {
         background:
-          linear-gradient(90deg, transparent calc(10% + 4px), var(--lcars-background) calc(10% + 4px) 27%, transparent 27%) left top / 100% 9px no-repeat,
-          linear-gradient(90deg, transparent calc(27% + 4px), var(--lcars-background) calc(27% + 4px) 35%, transparent 35%) left bottom / 100% 9px no-repeat;
+          linear-gradient(90deg, transparent calc(10% + 4px), var(--lcars-background) calc(10% + 4px) 27%, transparent 27%) left top / 100% var(--lcars-bar-upper) no-repeat,
+          linear-gradient(90deg, transparent calc(27% + 4px), var(--lcars-background) calc(27% + 4px) 35%, transparent 35%) left bottom / 100% var(--lcars-bar-lower) no-repeat;
       }
       .toolbar::after {
         background:
-          linear-gradient(90deg, transparent calc(27% + 4px), var(--lcars-background) calc(27% + 4px) 35%, transparent 35%) left top / 100% 9px no-repeat,
-          linear-gradient(90deg, transparent calc(10% + 4px), var(--lcars-background) calc(10% + 4px) 27%, transparent 27%) left bottom / 100% 9px no-repeat;
+          linear-gradient(90deg, transparent calc(27% + 4px), var(--lcars-background) calc(27% + 4px) 35%, transparent 35%) left top / 100% var(--lcars-bar-upper) no-repeat,
+          linear-gradient(90deg, transparent calc(10% + 4px), var(--lcars-background) calc(10% + 4px) 27%, transparent 27%) left bottom / 100% var(--lcars-bar-lower) no-repeat;
       }
     }
     @media (max-width: 870px) {
@@ -3268,7 +3272,7 @@
             var(--lcars-text) calc(10% + 4px) 27%, var(--lcars-background) 27% calc(27% + 4px),
             var(--lcars-deep) calc(27% + 4px) 35%, var(--lcars-background) 35% calc(35% + 4px),
             var(--lcars-muted) calc(35% + 4px) 94%, var(--lcars-background) 94% calc(94% + 4px),
-            var(--lcars-deep) calc(94% + 4px)) left top / 100% 9px no-repeat;
+            var(--lcars-deep) calc(94% + 4px)) left top / 100% var(--lcars-bar-upper) no-repeat;
       }
     }
 
@@ -3503,8 +3507,8 @@
   ha-badge-border-radius: "18px"
   ha-tooltip-border-radius: "4px"
   # Shape
-  lcars-bar-upper: "9px"
-  lcars-bar-lower: "9px"
+  lcars-bar-upper: "8px"
+  lcars-bar-lower: "8px"
   lcars-elbow: "52px"
   lcars-round-start: "4px"
   lcars-round-end: "24px"
@@ -3593,6 +3597,7 @@
       z-index: 0;
       overflow: visible !important;
       padding-bottom: 14px !important;
+      border-bottom: none !important;
       width: 100% !important;
       text-transform: uppercase;
     }
@@ -3701,7 +3706,7 @@
       border-bottom-width: 0 !important;
     }
     .top-app-bar.has-sub-row .sub-row {
-      margin-bottom: var(--lcars-bars);
+      margin-bottom: calc(var(--lcars-bars) + 5px);
       border-bottom: 0;
     }
     .top-app-bar.has-sub-row .row::before, .top-app-bar.has-sub-row .row::after {
@@ -3761,13 +3766,13 @@
       position: absolute;
       inset-inline: 0;
       bottom: 0;
-      height: 22px;
+      height: calc(var(--lcars-bar-upper) + 4px + var(--lcars-bar-lower));
       pointer-events: none;
       transform: scaleX(var(--scale-direction, 1));
     }
     @media (prefers-reduced-motion: no-preference) {
       .row::before, .row::after {
-        height: 22px;
+        height: calc(var(--lcars-bar-upper) + 4px + var(--lcars-bar-lower));
       }
     }
     @media (min-width: 871px) {
@@ -3776,18 +3781,18 @@
         position: absolute;
         inset-inline-start: 0;
         transform: scaleX(var(--scale-direction, 1));
-        bottom: -18px;
-        width: 18px;
-        height: 58px;
+        bottom: -20px;
+        width: 20px;
+        height: calc(var(--lcars-bar-upper) + 4px + var(--lcars-bar-lower) + 40px);
         pointer-events: none;
         background:
-          radial-gradient(circle at 100% 0, transparent 17.5px, var(--lcars-frame) 18px) left top / 18px 18px no-repeat,
-          radial-gradient(circle at 100% 100%, transparent 17.5px, var(--lcars-frame) 18px) left bottom / 18px 18px no-repeat;
+          radial-gradient(circle at 100% 0, transparent 19.5px, var(--lcars-frame) 20px) left top / 20px 22px no-repeat,
+          radial-gradient(circle at 100% 100%, transparent 19.5px, var(--lcars-frame) 20px) left bottom / 20px 22px no-repeat;
       }
     }
     @media (max-width: 870px) {
       .top-app-bar {
-        --lcars-bars: 14px;
+        --lcars-bars: calc(var(--lcars-bar-upper) + 4px);
       }
       .top-app-bar::after {
         height: var(--lcars-bar-upper);
@@ -3828,23 +3833,23 @@
           var(--lcars-frame) 0 18%, var(--lcars-background) 18% calc(18% + 4px),
           var(--lcars-active) calc(18% + 4px) 38%, var(--lcars-background) 38% calc(38% + 4px),
           var(--lcars-accent) calc(38% + 4px) 44%, var(--lcars-background) 44% calc(44% + 4px),
-          var(--lcars-frame) calc(44% + 4px)) left top / 100% 9px no-repeat,
+          var(--lcars-frame) calc(44% + 4px)) left top / 100% var(--lcars-bar-upper) no-repeat,
         linear-gradient(90deg,
           var(--lcars-frame) 0 18%, var(--lcars-background) 18% calc(18% + 4px),
           var(--lcars-current) calc(18% + 4px) 38%, var(--lcars-background) 38% calc(38% + 4px),
           var(--lcars-accent) calc(38% + 4px) 44%, var(--lcars-background) 44% calc(44% + 4px),
-          var(--lcars-frame) calc(44% + 4px)) left bottom / 100% 9px no-repeat;
+          var(--lcars-frame) calc(44% + 4px)) left bottom / 100% var(--lcars-bar-lower) no-repeat;
     }
     @media (prefers-reduced-motion: no-preference) {
       .row::before {
         background:
-          linear-gradient(90deg, transparent calc(18% + 4px), var(--lcars-background) calc(18% + 4px) 38%, transparent 38%) left top / 100% 9px no-repeat,
-          linear-gradient(90deg, transparent calc(38% + 4px), var(--lcars-background) calc(38% + 4px) 44%, transparent 44%) left bottom / 100% 9px no-repeat;
+          linear-gradient(90deg, transparent calc(18% + 4px), var(--lcars-background) calc(18% + 4px) 38%, transparent 38%) left top / 100% var(--lcars-bar-upper) no-repeat,
+          linear-gradient(90deg, transparent calc(38% + 4px), var(--lcars-background) calc(38% + 4px) 44%, transparent 44%) left bottom / 100% var(--lcars-bar-lower) no-repeat;
       }
       .row::after {
         background:
-          linear-gradient(90deg, transparent calc(38% + 4px), var(--lcars-background) calc(38% + 4px) 44%, transparent 44%) left top / 100% 9px no-repeat,
-          linear-gradient(90deg, transparent calc(18% + 4px), var(--lcars-background) calc(18% + 4px) 38%, transparent 38%) left bottom / 100% 9px no-repeat;
+          linear-gradient(90deg, transparent calc(38% + 4px), var(--lcars-background) calc(38% + 4px) 44%, transparent 44%) left top / 100% var(--lcars-bar-upper) no-repeat,
+          linear-gradient(90deg, transparent calc(18% + 4px), var(--lcars-background) calc(18% + 4px) 38%, transparent 38%) left bottom / 100% var(--lcars-bar-lower) no-repeat;
       }
     }
     @media (max-width: 870px) {
@@ -3857,7 +3862,7 @@
             var(--lcars-frame) 0 18%, var(--lcars-background) 18% calc(18% + 4px),
             var(--lcars-active) calc(18% + 4px) 38%, var(--lcars-background) 38% calc(38% + 4px),
             var(--lcars-accent) calc(38% + 4px) 44%, var(--lcars-background) 44% calc(44% + 4px),
-            var(--lcars-frame) calc(44% + 4px)) left top / 100% 9px no-repeat;
+            var(--lcars-frame) calc(44% + 4px)) left top / 100% var(--lcars-bar-upper) no-repeat;
       }
     }
   uix-dialog: |
@@ -4016,7 +4021,7 @@
       border-bottom-width: 0 !important;
     }
     .header.has-sub-row .sub-row {
-      margin-bottom: var(--lcars-bars);
+      margin-bottom: calc(var(--lcars-bars) + 5px);
       border-bottom: 0;
     }
     .header.has-sub-row .toolbar::before, .header.has-sub-row .toolbar::after {
@@ -4076,13 +4081,13 @@
       position: absolute;
       inset-inline: 0;
       bottom: 0;
-      height: 22px;
+      height: calc(var(--lcars-bar-upper) + 4px + var(--lcars-bar-lower));
       pointer-events: none;
       transform: scaleX(var(--scale-direction, 1));
     }
     @media (prefers-reduced-motion: no-preference) {
       .toolbar::before, .toolbar::after {
-        height: 22px;
+        height: calc(var(--lcars-bar-upper) + 4px + var(--lcars-bar-lower));
       }
     }
     @media (min-width: 871px) {
@@ -4091,18 +4096,18 @@
         position: absolute;
         inset-inline-start: 0;
         transform: scaleX(var(--scale-direction, 1));
-        bottom: -18px;
-        width: 18px;
-        height: 58px;
+        bottom: -20px;
+        width: 20px;
+        height: calc(var(--lcars-bar-upper) + 4px + var(--lcars-bar-lower) + 40px);
         pointer-events: none;
         background:
-          radial-gradient(circle at 100% 0, transparent 17.5px, var(--lcars-frame) 18px) left top / 18px 18px no-repeat,
-          radial-gradient(circle at 100% 100%, transparent 17.5px, var(--lcars-frame) 18px) left bottom / 18px 18px no-repeat;
+          radial-gradient(circle at 100% 0, transparent 19.5px, var(--lcars-frame) 20px) left top / 20px 22px no-repeat,
+          radial-gradient(circle at 100% 100%, transparent 19.5px, var(--lcars-frame) 20px) left bottom / 20px 22px no-repeat;
       }
     }
     @media (max-width: 870px) {
       .header {
-        --lcars-bars: 14px;
+        --lcars-bars: calc(var(--lcars-bar-upper) + 4px);
       }
       .header::after {
         height: var(--lcars-bar-upper);
@@ -4143,23 +4148,23 @@
           var(--lcars-frame) 0 18%, var(--lcars-background) 18% calc(18% + 4px),
           var(--lcars-active) calc(18% + 4px) 38%, var(--lcars-background) 38% calc(38% + 4px),
           var(--lcars-accent) calc(38% + 4px) 44%, var(--lcars-background) 44% calc(44% + 4px),
-          var(--lcars-frame) calc(44% + 4px)) left top / 100% 9px no-repeat,
+          var(--lcars-frame) calc(44% + 4px)) left top / 100% var(--lcars-bar-upper) no-repeat,
         linear-gradient(90deg,
           var(--lcars-frame) 0 18%, var(--lcars-background) 18% calc(18% + 4px),
           var(--lcars-current) calc(18% + 4px) 38%, var(--lcars-background) 38% calc(38% + 4px),
           var(--lcars-accent) calc(38% + 4px) 44%, var(--lcars-background) 44% calc(44% + 4px),
-          var(--lcars-frame) calc(44% + 4px)) left bottom / 100% 9px no-repeat;
+          var(--lcars-frame) calc(44% + 4px)) left bottom / 100% var(--lcars-bar-lower) no-repeat;
     }
     @media (prefers-reduced-motion: no-preference) {
       .toolbar::before {
         background:
-          linear-gradient(90deg, transparent calc(18% + 4px), var(--lcars-background) calc(18% + 4px) 38%, transparent 38%) left top / 100% 9px no-repeat,
-          linear-gradient(90deg, transparent calc(38% + 4px), var(--lcars-background) calc(38% + 4px) 44%, transparent 44%) left bottom / 100% 9px no-repeat;
+          linear-gradient(90deg, transparent calc(18% + 4px), var(--lcars-background) calc(18% + 4px) 38%, transparent 38%) left top / 100% var(--lcars-bar-upper) no-repeat,
+          linear-gradient(90deg, transparent calc(38% + 4px), var(--lcars-background) calc(38% + 4px) 44%, transparent 44%) left bottom / 100% var(--lcars-bar-lower) no-repeat;
       }
       .toolbar::after {
         background:
-          linear-gradient(90deg, transparent calc(38% + 4px), var(--lcars-background) calc(38% + 4px) 44%, transparent 44%) left top / 100% 9px no-repeat,
-          linear-gradient(90deg, transparent calc(18% + 4px), var(--lcars-background) calc(18% + 4px) 38%, transparent 38%) left bottom / 100% 9px no-repeat;
+          linear-gradient(90deg, transparent calc(38% + 4px), var(--lcars-background) calc(38% + 4px) 44%, transparent 44%) left top / 100% var(--lcars-bar-upper) no-repeat,
+          linear-gradient(90deg, transparent calc(18% + 4px), var(--lcars-background) calc(18% + 4px) 38%, transparent 38%) left bottom / 100% var(--lcars-bar-lower) no-repeat;
       }
     }
     @media (max-width: 870px) {
@@ -4172,7 +4177,7 @@
             var(--lcars-frame) 0 18%, var(--lcars-background) 18% calc(18% + 4px),
             var(--lcars-active) calc(18% + 4px) 38%, var(--lcars-background) 38% calc(38% + 4px),
             var(--lcars-accent) calc(38% + 4px) 44%, var(--lcars-background) 44% calc(44% + 4px),
-            var(--lcars-frame) calc(44% + 4px)) left top / 100% 9px no-repeat;
+            var(--lcars-frame) calc(44% + 4px)) left top / 100% var(--lcars-bar-upper) no-repeat;
       }
     }
 
